@@ -329,6 +329,41 @@ export default function AppBuilder() {
                           ))}
                         </div>
                       </div>
+                      <div>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Workflows</h4>
+                        <div className="space-y-1.5">
+                          {[
+                            { name: "Appointment Reminder Email", active: true },
+                            { name: "New Patient Welcome", active: true },
+                            { name: "Refill Request Notification", active: true },
+                          ].map((wf) => (
+                            <div key={wf.name} className="flex items-center gap-2 text-sm text-gray-700">
+                              <div className="w-1.5 h-1.5 rounded-full bg-green-400 shrink-0" />
+                              <span className="truncate">{wf.name}</span>
+                            </div>
+                          ))}
+                          <div className="text-xs text-gray-400 mt-1">+2 more workflows</div>
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Integrations</h4>
+                        <div className="space-y-1.5">
+                          {[
+                            { name: "Epic EHR", connected: true },
+                            { name: "Stripe", connected: true },
+                            { name: "Twilio", connected: true },
+                            { name: "DocuSign", connected: false },
+                          ].map((intg) => (
+                            <div key={intg.name} className="flex items-center justify-between text-sm">
+                              <span className="text-gray-700">{intg.name}</span>
+                              <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                                <div className={`w-1.5 h-1.5 rounded-full ${intg.connected ? "bg-green-400" : "bg-gray-300"}`} />
+                                {intg.connected ? "Connected" : "Not configured"}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                     <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("data")} data-testid="button-open-data-builder">
                       Open Data Builder <ChevronRight className="h-4 w-4 ml-1" />

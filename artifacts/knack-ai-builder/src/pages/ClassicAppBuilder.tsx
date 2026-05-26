@@ -404,19 +404,64 @@ export default function ClassicAppBuilder() {
                     <p className="text-sm text-muted-foreground">Managed securely by Knack.</p>
                   </CardHeader>
                   <CardContent className="pt-6 flex-1 flex flex-col">
-                    <div className="space-y-2 flex-1">
-                      <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Schema</h4>
-                      {[
-                        { name: "Staff", count: "18 records" },
-                        { name: "Shifts", count: "450 records" },
-                        { name: "Departments", count: "8 records" },
-                        { name: "Leave Requests", count: "12 records" },
-                      ].map((t) => (
-                        <div key={t.name} className="flex items-center justify-between text-sm">
-                          <span className="flex items-center gap-2 text-gray-700"><Table className="h-4 w-4 text-gray-400" /> {t.name}</span>
-                          <span className="text-gray-500">{t.count}</span>
+                    <div className="space-y-4 flex-1">
+                      <div>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Schema</h4>
+                        <div className="space-y-2">
+                          {[
+                            { name: "Staff", count: "18 records" },
+                            { name: "Shifts", count: "450 records" },
+                            { name: "Departments", count: "8 records" },
+                            { name: "Leave Requests", count: "12 records" },
+                          ].map((t) => (
+                            <div key={t.name} className="flex items-center justify-between text-sm">
+                              <span className="flex items-center gap-2 text-gray-700"><Table className="h-4 w-4 text-gray-400" /> {t.name}</span>
+                              <span className="text-gray-500">{t.count}</span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Roles & Access</h4>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {["Staff", "Manager", "Admin"].map((r) => (
+                            <Badge key={r} variant="outline" className="text-xs">{r}</Badge>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Workflows</h4>
+                        <div className="space-y-1.5">
+                          {[
+                            { name: "Shift Reminder SMS", active: true },
+                            { name: "Leave Request Approved", active: true },
+                            { name: "New Staff Welcome Email", active: true },
+                          ].map((wf) => (
+                            <div key={wf.name} className="flex items-center gap-2 text-sm text-gray-700">
+                              <div className="w-1.5 h-1.5 rounded-full bg-green-400 shrink-0" />
+                              <span className="truncate">{wf.name}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Integrations</h4>
+                        <div className="space-y-1.5">
+                          {[
+                            { name: "Twilio", connected: true },
+                            { name: "Microsoft Outlook", connected: true },
+                            { name: "ADP", connected: false },
+                          ].map((intg) => (
+                            <div key={intg.name} className="flex items-center justify-between text-sm">
+                              <span className="text-gray-700">{intg.name}</span>
+                              <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                                <div className={`w-1.5 h-1.5 rounded-full ${intg.connected ? "bg-green-400" : "bg-gray-300"}`} />
+                                {intg.connected ? "Connected" : "Not configured"}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                     <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("data")} data-testid="button-open-data">
                       Open Data Builder <ChevronRight className="h-4 w-4 ml-1" />
