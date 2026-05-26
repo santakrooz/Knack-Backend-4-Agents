@@ -8,13 +8,15 @@ import {
   Table, Users, Settings2, FileCode2, Zap, Plug, GitCommit, CheckCircle2,
   Clock, ExternalLink, ChevronRight, Lock, MonitorPlay, ArrowLeft, LayoutDashboard,
   GitBranch, BookOpen, Key, Globe, Cpu, FileJson, History, ScrollText,
-  UserCog, Link2, AlertTriangle, Layers
+  UserCog, Link2, AlertTriangle, Layers, Plus, Download, MoreHorizontal, Mail, Eye
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 
 type Tab = "overview" | "data" | "frontend" | "deployments" | "settings";
+type DataSection = "tables" | "user-roles" | "permissions" | "workflows" | "integrations" | "api-keys" | "schema-export";
+type OverviewSection = "overview" | "activity";
 
 function SidebarSection({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -65,12 +67,18 @@ function SidebarItem({
 function AppContextSidebar({
   activeTab,
   setActiveTab,
+  activeDataSection,
+  setActiveDataSection,
+  activeOverviewSection,
+  setActiveOverviewSection,
 }: {
   activeTab: Tab;
   setActiveTab: (t: Tab) => void;
+  activeDataSection: DataSection;
+  setActiveDataSection: (s: DataSection) => void;
+  activeOverviewSection: OverviewSection;
+  setActiveOverviewSection: (s: OverviewSection) => void;
 }) {
-  const [expandedTable, setExpandedTable] = useState<string | null>(null);
-
   return (
     <div className="flex flex-col flex-1 overflow-hidden">
       <div className="px-3 pt-4 pb-2 shrink-0">
@@ -95,8 +103,8 @@ function AppContextSidebar({
         {activeTab === "overview" && (
           <>
             <SidebarSection label="App">
-              <SidebarItem icon={LayoutDashboard} label="Overview" active onClick={() => setActiveTab("overview")} />
-              <SidebarItem icon={Activity} label="Activity" onClick={() => setActiveTab("overview")} />
+              <SidebarItem icon={LayoutDashboard} label="Overview" active={activeOverviewSection === "overview"} onClick={() => setActiveOverviewSection("overview")} />
+              <SidebarItem icon={Activity} label="Activity" active={activeOverviewSection === "activity"} onClick={() => setActiveOverviewSection("activity")} />
             </SidebarSection>
             <SidebarSection label="Navigate">
               <SidebarItem icon={Database} label="Data & Workflows" onClick={() => setActiveTab("data")} />
@@ -110,22 +118,22 @@ function AppContextSidebar({
         {activeTab === "data" && (
           <>
             <SidebarSection label="Data">
-              <SidebarItem icon={Layers} label="Tables" active badge="5" />
-              {["Patients", "Appointments", "Staff", "Prescriptions", "Refill Requests"].map((t) => (
+              <SidebarItem icon={Layers} label="Tables" active={activeDataSection === "tables"} badge="5" onClick={() => setActiveDataSection("tables")} />
+              {activeDataSection === "tables" && ["Patients", "Appointments", "Staff", "Prescriptions", "Refill Requests"].map((t) => (
                 <SidebarItem key={t} label={t} sub icon={Table} />
               ))}
             </SidebarSection>
             <SidebarSection label="Access">
-              <SidebarItem icon={Users} label="User Roles" />
-              <SidebarItem icon={UserCog} label="Permissions" />
+              <SidebarItem icon={Users} label="User Roles" active={activeDataSection === "user-roles"} onClick={() => setActiveDataSection("user-roles")} />
+              <SidebarItem icon={UserCog} label="Permissions" active={activeDataSection === "permissions"} onClick={() => setActiveDataSection("permissions")} />
             </SidebarSection>
             <SidebarSection label="Automation">
-              <SidebarItem icon={Zap} label="Workflows" badge="5" />
-              <SidebarItem icon={Plug} label="Integrations" badge="3" />
+              <SidebarItem icon={Zap} label="Workflows" active={activeDataSection === "workflows"} badge="5" onClick={() => setActiveDataSection("workflows")} />
+              <SidebarItem icon={Plug} label="Integrations" active={activeDataSection === "integrations"} badge="3" onClick={() => setActiveDataSection("integrations")} />
             </SidebarSection>
             <SidebarSection label="Developer">
-              <SidebarItem icon={Key} label="API Keys" />
-              <SidebarItem icon={FileJson} label="Schema Export" />
+              <SidebarItem icon={Key} label="API Keys" active={activeDataSection === "api-keys"} onClick={() => setActiveDataSection("api-keys")} />
+              <SidebarItem icon={FileJson} label="Schema Export" active={activeDataSection === "schema-export"} onClick={() => setActiveDataSection("schema-export")} />
             </SidebarSection>
           </>
         )}
@@ -194,12 +202,14 @@ function AppContextSidebar({
 export default function AppBuilder() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const [hipaaEnabled, setHipaaEnabled] = useState(true);
+  const [activeDataSection, setActiveDataSection] = useState<DataSection>("tables");
+  const [activeOverviewSection, setActiveOverviewSection] = useState<OverviewSection>("overview");
 
   const tabTriggerClass =
     "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 h-14 font-medium text-gray-500 data-[state=active]:text-primary transition-none";
 
   return (
-    <AppLayout sidebarContent={<AppContextSidebar activeTab={activeTab} setActiveTab={setActiveTab} />}>
+    <AppLayout sidebarContent={<AppContextSidebar activeTab={activeTab} setActiveTab={setActiveTab} activeDataSection={activeDataSection} setActiveDataSection={setActiveDataSection} activeOverviewSection={activeOverviewSection} setActiveOverviewSection={setActiveOverviewSection} />}>
       <div className="flex flex-col h-full bg-gray-50">
 
         {/* App Header */}
@@ -241,7 +251,48 @@ export default function AppBuilder() {
         <div className="flex-1 overflow-auto p-6 md:p-8">
 
           {/* ── OVERVIEW ── */}
-          {activeTab === "overview" && (
+          {activeTab === "overview" && activeOverviewSection === "activity" && (
+            <div className="max-w-3xl mx-auto space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-bold text-gray-900">Activity</h2>
+                  <p className="text-sm text-gray-500 mt-0.5">All changes and events for Patient Portal</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  {["All", "Data", "Frontend", "Deployments"].map((f) => (
+                    <button key={f} className={`text-xs px-3 py-1.5 rounded-full border font-medium transition-colors ${f === "All" ? "bg-primary text-white border-primary" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"}`}>{f}</button>
+                  ))}
+                </div>
+              </div>
+              <Card className="border-gray-200 shadow-sm">
+                <CardContent className="p-0">
+                  {[
+                    { icon: Terminal, iconBg: "bg-purple-100", iconColor: "text-purple-600", title: "Frontend deployment successful", detail: "Commit 8f4a2b1 — Updated appointment scheduler UI to calendar view", actor: "Claude Code", time: "2 hours ago", tag: "Frontend" },
+                    { icon: Database, iconBg: "bg-blue-100", iconColor: "text-blue-600", title: "Schema updated — Appointments table", detail: "Added 'status' field (Single Choice: Scheduled, Completed, Cancelled)", actor: "Mike Swindell", time: "3 hours ago", tag: "Data" },
+                    { icon: Zap, iconBg: "bg-yellow-100", iconColor: "text-yellow-600", title: "Automation triggered — Appointment Reminder Email", detail: "Sent to 12 patients with appointments tomorrow", actor: "System", time: "5 hours ago", tag: "Data" },
+                    { icon: Users, iconBg: "bg-green-100", iconColor: "text-green-600", title: "New user registered — Patients role", detail: "sarah.chen@email.com added to Patient Portal", actor: "System", time: "6 hours ago", tag: "Data" },
+                    { icon: Terminal, iconBg: "bg-purple-100", iconColor: "text-purple-600", title: "Frontend deployment successful", detail: "Commit 3c9e51d — Added patient search and filter to dashboard", actor: "Claude Code", time: "5 hours ago", tag: "Frontend" },
+                    { icon: Rocket, iconBg: "bg-green-100", iconColor: "text-green-600", title: "App created", detail: "Initialized Patient Portal with Claude Code build path", actor: "Mike Swindell", time: "1 day ago", tag: "Deployments" },
+                    { icon: Key, iconBg: "bg-gray-100", iconColor: "text-gray-600", title: "New API key created — Production", detail: "Key prefix: knack_live_pk_•••••••••", actor: "Mike Swindell", time: "1 day ago", tag: "Data" },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                      <div className={`${item.iconBg} p-2 rounded-full shrink-0 mt-0.5`}><item.icon className={`h-4 w-4 ${item.iconColor}`} /></div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-sm font-medium text-gray-900">{item.title}</span>
+                          <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">{item.tag}</span>
+                        </div>
+                        <p className="text-xs text-gray-500 mt-0.5 truncate">{item.detail}</p>
+                        <p className="text-xs text-gray-400 mt-1">{item.actor} · {item.time}</p>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeTab === "overview" && activeOverviewSection === "overview" && (
             <div className="max-w-7xl mx-auto space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
@@ -516,138 +567,353 @@ export default function AppBuilder() {
           {/* ── DATA & WORKFLOWS ── */}
           {activeTab === "data" && (
             <div className="max-w-5xl mx-auto space-y-6">
-              <div className="grid grid-cols-3 gap-6">
-                <div className="col-span-2 space-y-4">
+
+              {/* Tables */}
+              {activeDataSection === "tables" && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">Tables</h2>
+                      <p className="text-sm text-gray-500 mt-0.5">5 tables · 444 total records</p>
+                    </div>
+                    <Button size="sm" className="gap-1.5 text-sm"><Plus className="h-4 w-4" /> New Table</Button>
+                  </div>
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="bg-gray-50/50 border-b pb-4">
-                      <div className="flex items-center justify-between">
-                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
-                          <Table className="h-4 w-4" /> Tables
-                        </CardTitle>
-                        <span className="text-xs text-gray-400">5 tables · 444 total records</span>
-                      </div>
-                    </CardHeader>
                     <CardContent className="p-0">
                       {[
-                        { name: "Patients", records: 47, fields: 14, description: "Patient demographics and contact info" },
-                        { name: "Appointments", records: 312, fields: 11, description: "Scheduled visits linked to patients and staff" },
-                        { name: "Staff", records: 18, fields: 9, description: "Physicians, nurses, and admin users" },
-                        { name: "Prescriptions", records: 63, fields: 8, description: "Medications tied to patient records" },
-                        { name: "Refill Requests", records: 4, fields: 6, description: "Pending medication refill submissions" },
+                        { name: "Patients", records: 47, fields: 14, description: "Patient demographics and contact info", updated: "2h ago" },
+                        { name: "Appointments", records: 312, fields: 11, description: "Scheduled visits linked to patients and staff", updated: "3h ago" },
+                        { name: "Staff", records: 18, fields: 9, description: "Physicians, nurses, and admin users", updated: "1d ago" },
+                        { name: "Prescriptions", records: 63, fields: 8, description: "Medications tied to patient records", updated: "2d ago" },
+                        { name: "Refill Requests", records: 4, fields: 6, description: "Pending medication refill submissions", updated: "3d ago" },
                       ].map((table, i) => (
-                        <div key={i} className="flex items-center gap-4 px-5 py-3.5 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer group">
-                          <div className="bg-gray-100 group-hover:bg-primary/10 p-1.5 rounded transition-colors">
+                        <div key={i} className="flex items-center gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer group">
+                          <div className="bg-gray-100 group-hover:bg-primary/10 p-2 rounded-lg transition-colors shrink-0">
                             <Table className="h-4 w-4 text-gray-500 group-hover:text-primary transition-colors" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="text-sm font-medium text-gray-900">{table.name}</div>
-                            <div className="text-xs text-gray-500 truncate">{table.description}</div>
+                            <div className="text-sm font-semibold text-gray-900">{table.name}</div>
+                            <div className="text-xs text-gray-500 truncate mt-0.5">{table.description}</div>
                           </div>
-                          <div className="flex items-center gap-4 text-xs text-gray-400 shrink-0">
-                            <span><span className="font-medium text-gray-700">{table.records}</span> records</span>
-                            <span><span className="font-medium text-gray-700">{table.fields}</span> fields</span>
+                          <div className="flex items-center gap-6 text-xs text-gray-400 shrink-0">
+                            <div className="text-center">
+                              <div className="font-semibold text-gray-800 text-sm">{table.records}</div>
+                              <div>records</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="font-semibold text-gray-800 text-sm">{table.fields}</div>
+                              <div>fields</div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-gray-400">Updated</div>
+                              <div className="text-gray-600 font-medium">{table.updated}</div>
+                            </div>
                           </div>
-                          <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 transition-colors" />
+                          <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 transition-colors ml-2" />
                         </div>
                       ))}
                     </CardContent>
                   </Card>
+                </>
+              )}
 
+              {/* User Roles */}
+              {activeDataSection === "user-roles" && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">User Roles</h2>
+                      <p className="text-sm text-gray-500 mt-0.5">Control who can access your app and what they can do</p>
+                    </div>
+                    <Button size="sm" className="gap-1.5 text-sm"><Plus className="h-4 w-4" /> New Role</Button>
+                  </div>
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="bg-gray-50/50 border-b pb-4">
-                      <div className="flex items-center justify-between">
-                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
-                          <Zap className="h-4 w-4 text-yellow-500" /> Automations
-                        </CardTitle>
-                        <span className="text-xs text-gray-400">5 active</span>
-                      </div>
-                    </CardHeader>
                     <CardContent className="p-0">
                       {[
-                        { name: "Appointment Reminder Email", trigger: "24h before Appointment Date", active: true },
-                        { name: "New Patient Welcome", trigger: "Patient record created", active: true },
-                        { name: "Refill Request Notification", trigger: "Refill Request submitted", active: true },
-                        { name: "Staff Shift Alert", trigger: "Appointment assigned to Staff", active: false },
-                      ].map((flow, i) => (
-                        <div key={i} className="flex items-center gap-4 px-5 py-3.5 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer">
-                          <div className={`w-2 h-2 rounded-full shrink-0 ${flow.active ? "bg-green-400" : "bg-gray-300"}`} />
+                        { role: "Admin", users: 3, color: "bg-red-100 text-red-700", description: "Full access to all records, settings, and billing", permissions: ["All tables", "All settings", "Billing", "User management"] },
+                        { role: "Staff", users: 15, color: "bg-blue-100 text-blue-700", description: "Can view and edit patient records and appointments", permissions: ["Patients", "Appointments", "Prescriptions"] },
+                        { role: "Patients", users: 47, color: "bg-gray-100 text-gray-700", description: "Can only view and update their own records", permissions: ["Own records only", "Refill Requests"] },
+                      ].map((r, i) => (
+                        <div key={i} className="flex items-start gap-4 px-5 py-5 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer group">
+                          <div className={`text-xs font-semibold px-2.5 py-1 rounded-full ${r.color} shrink-0 mt-0.5`}>{r.role}</div>
                           <div className="flex-1 min-w-0">
-                            <div className="text-sm font-medium text-gray-900">{flow.name}</div>
-                            <div className="text-xs text-gray-500">Trigger: {flow.trigger}</div>
+                            <div className="text-sm font-semibold text-gray-900 mb-1">{r.role}</div>
+                            <div className="text-xs text-gray-500 mb-2">{r.description}</div>
+                            <div className="flex flex-wrap gap-1.5">
+                              {r.permissions.map((p) => (
+                                <span key={p} className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium">{p}</span>
+                              ))}
+                            </div>
                           </div>
-                          <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${flow.active ? "bg-green-50 text-green-700" : "bg-gray-100 text-gray-500"}`}>
-                            {flow.active ? "Active" : "Paused"}
+                          <div className="flex items-center gap-3 shrink-0">
+                            <span className="text-xs text-gray-500 font-medium">{r.users} users</span>
+                            <Button variant="outline" size="sm" className="text-xs h-7">Edit</Button>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                  <div className="bg-blue-50 border border-blue-100 rounded-xl px-5 py-4 flex items-start gap-3">
+                    <ShieldCheck className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
+                    <div className="text-xs text-blue-700 leading-relaxed">
+                      <span className="font-semibold">HIPAA Note:</span> User roles are enforced server-side. Patients can never access other patients' records regardless of URL manipulation.
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* Permissions */}
+              {activeDataSection === "permissions" && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">Permissions</h2>
+                      <p className="text-sm text-gray-500 mt-0.5">Define what each role can do to each table</p>
+                    </div>
+                  </div>
+                  <Card className="border-gray-200 shadow-sm overflow-hidden">
+                    <CardContent className="p-0">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="bg-gray-50 border-b">
+                            <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 w-40">Table</th>
+                            {["Admin", "Staff", "Patients"].map((role) => (
+                              <th key={role} className="text-center px-4 py-3" colSpan={4}>
+                                <span className="text-xs font-semibold text-gray-700">{role}</span>
+                                <div className="flex justify-center gap-3 mt-1">
+                                  {["View", "Create", "Edit", "Delete"].map((a) => (
+                                    <span key={a} className="text-[9px] text-gray-400 w-8">{a}</span>
+                                  ))}
+                                </div>
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {[
+                            { table: "Patients", admin: [true,true,true,true], staff: [true,true,true,false], patients: [true,false,true,false] },
+                            { table: "Appointments", admin: [true,true,true,true], staff: [true,true,true,true], patients: [true,true,false,false] },
+                            { table: "Staff", admin: [true,true,true,true], staff: [true,false,false,false], patients: [false,false,false,false] },
+                            { table: "Prescriptions", admin: [true,true,true,true], staff: [true,true,true,false], patients: [true,false,false,false] },
+                            { table: "Refill Requests", admin: [true,true,true,true], staff: [true,false,true,true], patients: [true,true,false,false] },
+                          ].map((row) => (
+                            <tr key={row.table} className="border-b last:border-0 hover:bg-gray-50 transition-colors">
+                              <td className="px-5 py-3.5 text-sm font-medium text-gray-800">{row.table}</td>
+                              {[row.admin, row.staff, row.patients].map((perms, gi) => (
+                                <td key={gi} className="px-4 py-3.5" colSpan={4}>
+                                  <div className="flex justify-center gap-3">
+                                    {perms.map((allowed, pi) => (
+                                      <div key={pi} className={`w-8 flex justify-center`}>
+                                        {allowed
+                                          ? <CheckCircle2 className="h-4 w-4 text-green-500" />
+                                          : <div className="h-4 w-4 rounded-full border-2 border-gray-200" />}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </CardContent>
+                  </Card>
+                </>
+              )}
+
+              {/* Workflows */}
+              {activeDataSection === "workflows" && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">Workflows</h2>
+                      <p className="text-sm text-gray-500 mt-0.5">Automate actions when data changes</p>
+                    </div>
+                    <Button size="sm" className="gap-1.5 text-sm"><Plus className="h-4 w-4" /> New Workflow</Button>
+                  </div>
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardContent className="p-0">
+                      {[
+                        { name: "Appointment Reminder Email", trigger: "Appointments · 24h before Date", action: "Send Email", lastRun: "2h ago", active: true },
+                        { name: "New Patient Welcome", trigger: "Patients · Record created", action: "Send Email", lastRun: "5h ago", active: true },
+                        { name: "Refill Request Notification", trigger: "Refill Requests · Record created", action: "Send Email + SMS", lastRun: "1d ago", active: true },
+                        { name: "Staff Shift Alert", trigger: "Appointments · Assigned to Staff", action: "Send Notification", lastRun: "2d ago", active: false },
+                        { name: "Patient Record Audit Log", trigger: "Patients · Record edited", action: "Write to Audit Log", lastRun: "3h ago", active: true },
+                      ].map((wf, i) => (
+                        <div key={i} className="flex items-center gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer">
+                          <div className={`w-2 h-2 rounded-full shrink-0 ${wf.active ? "bg-green-400" : "bg-gray-300"}`} />
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm font-semibold text-gray-900">{wf.name}</div>
+                            <div className="flex items-center gap-2 mt-0.5">
+                              <span className="text-xs text-gray-500">Trigger: {wf.trigger}</span>
+                              <span className="text-gray-300">·</span>
+                              <span className="text-xs text-gray-500">Action: {wf.action}</span>
+                            </div>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <div className="text-[10px] text-gray-400">Last run</div>
+                            <div className="text-xs text-gray-600 font-medium">{wf.lastRun}</div>
+                          </div>
+                          <span className={`text-xs font-medium px-2.5 py-1 rounded-full shrink-0 ${wf.active ? "bg-green-50 text-green-700" : "bg-gray-100 text-gray-500"}`}>
+                            {wf.active ? "Active" : "Paused"}
                           </span>
                         </div>
                       ))}
                     </CardContent>
                   </Card>
-                </div>
+                </>
+              )}
 
-                <div className="col-span-1 space-y-4">
-                  <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="bg-gray-50/50 border-b pb-4">
-                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
-                        <Users className="h-4 w-4" /> User Roles
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="pt-4 space-y-3">
-                      {[
-                        { role: "Admin", users: 3, access: "Full access", color: "bg-red-50 text-red-700" },
-                        { role: "Staff", users: 15, access: "Records + scheduling", color: "bg-blue-50 text-blue-700" },
-                        { role: "Patients", users: 47, access: "Own records only", color: "bg-gray-100 text-gray-700" },
-                      ].map((r, i) => (
-                        <div key={i} className="flex items-center justify-between py-2 border-b last:border-0">
-                          <div>
-                            <div className="text-sm font-medium text-gray-900">{r.role}</div>
-                            <div className="text-xs text-gray-400">{r.access}</div>
+              {/* Integrations */}
+              {activeDataSection === "integrations" && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">Integrations</h2>
+                      <p className="text-sm text-gray-500 mt-0.5">Connect Patient Portal to third-party services</p>
+                    </div>
+                    <Button variant="outline" size="sm" className="gap-1.5 text-sm"><Plus className="h-4 w-4" /> Browse Integrations</Button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {[
+                      { name: "Epic EHR", description: "Sync patient records bi-directionally with Epic's clinical system", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: Database, iconBg: "bg-green-100 text-green-700" },
+                      { name: "Stripe Billing", description: "Process co-pays and billing for appointments and services", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: ShieldCheck, iconBg: "bg-blue-100 text-blue-700" },
+                      { name: "Twilio SMS", description: "Send appointment reminders and notifications via text message", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: Mail, iconBg: "bg-purple-100 text-purple-700" },
+                      { name: "DocuSign", description: "Collect patient consent forms and HIPAA authorizations electronically", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", icon: FileJson, iconBg: "bg-gray-100 text-gray-500" },
+                    ].map((intg, i) => (
+                      <Card key={i} className="border-gray-200 shadow-sm">
+                        <CardContent className="pt-5 pb-5 px-5">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className={`p-2.5 rounded-lg ${intg.iconBg}`}><intg.icon className="h-5 w-5" /></div>
+                            <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${intg.statusColor}`}>{intg.status}</span>
                           </div>
-                          <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${r.color}`}>{r.users} users</span>
+                          <div className="text-sm font-semibold text-gray-900 mb-1">{intg.name}</div>
+                          <div className="text-xs text-gray-500 mb-4 leading-relaxed">{intg.description}</div>
+                          <Button variant={intg.status === "Connected" ? "outline" : "default"} size="sm" className="w-full text-xs">
+                            {intg.status === "Connected" ? "Manage" : "Connect"}
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {/* API Keys */}
+              {activeDataSection === "api-keys" && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">API Keys</h2>
+                      <p className="text-sm text-gray-500 mt-0.5">Authenticate external requests to the Knack REST API</p>
+                    </div>
+                    <Button size="sm" className="gap-1.5 text-sm"><Plus className="h-4 w-4" /> Create API Key</Button>
+                  </div>
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardContent className="p-0">
+                      {[
+                        { name: "Production API Key", prefix: "knack_live_pk_a8f2••••••••", created: "May 14, 2026", lastUsed: "2h ago", env: "Production" },
+                        { name: "Development API Key", prefix: "knack_test_pk_c3b9••••••••", created: "May 14, 2026", lastUsed: "1d ago", env: "Development" },
+                      ].map((key, i) => (
+                        <div key={i} className="flex items-center gap-4 px-5 py-5 border-b last:border-0">
+                          <div className="bg-gray-100 p-2 rounded-lg shrink-0"><Key className="h-4 w-4 text-gray-500" /></div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-0.5">
+                              <span className="text-sm font-semibold text-gray-900">{key.name}</span>
+                              <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${key.env === "Production" ? "bg-green-50 text-green-700" : "bg-blue-50 text-blue-700"}`}>{key.env}</span>
+                            </div>
+                            <div className="font-mono text-xs text-gray-400 bg-gray-50 px-2 py-1 rounded mt-1 inline-block">{key.prefix}</div>
+                          </div>
+                          <div className="text-right text-xs text-gray-500 shrink-0 space-y-0.5">
+                            <div>Created {key.created}</div>
+                            <div>Last used {key.lastUsed}</div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <Button variant="outline" size="sm" className="h-8 w-8 p-0"><Copy className="h-3.5 w-3.5" /></Button>
+                            <Button variant="outline" size="sm" className="text-xs h-8 text-red-600 hover:text-red-700 hover:bg-red-50">Revoke</Button>
+                          </div>
                         </div>
                       ))}
                     </CardContent>
                   </Card>
+                  <div className="bg-amber-50 border border-amber-100 rounded-xl px-5 py-4 flex items-start gap-3">
+                    <AlertTriangle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                    <div className="text-xs text-amber-700 leading-relaxed">
+                      <span className="font-semibold">Keep your API keys secret.</span> Never expose them in client-side code or public repositories. Rotate keys immediately if compromised.
+                    </div>
+                  </div>
+                </>
+              )}
 
+              {/* Schema Export */}
+              {activeDataSection === "schema-export" && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">Schema Export</h2>
+                      <p className="text-sm text-gray-500 mt-0.5">Export your database schema for documentation or migrations</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button variant="outline" size="sm" className="gap-1.5 text-sm"><Download className="h-4 w-4" /> Download JSON</Button>
+                      <Button variant="outline" size="sm" className="gap-1.5 text-sm"><Download className="h-4 w-4" /> Download CSV</Button>
+                    </div>
+                  </div>
                   <Card className="border-gray-200 shadow-sm">
                     <CardHeader className="bg-gray-50/50 border-b pb-4">
-                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
-                        <Plug className="h-4 w-4" /> Integrations
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="pt-4 space-y-3">
-                      {[
-                        { name: "Epic EHR", status: "Connected", dot: "bg-green-400" },
-                        { name: "Stripe Billing", status: "Connected", dot: "bg-green-400" },
-                        { name: "Twilio SMS", status: "Connected", dot: "bg-green-400" },
-                        { name: "DocuSign", status: "Not configured", dot: "bg-gray-300" },
-                      ].map((intg, i) => (
-                        <div key={i} className="flex items-center justify-between py-2 border-b last:border-0">
-                          <span className="text-sm text-gray-800">{intg.name}</span>
-                          <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                            <div className={`w-1.5 h-1.5 rounded-full ${intg.dot}`} />
-                            {intg.status}
-                          </div>
-                        </div>
-                      ))}
-                      <Button variant="outline" size="sm" className="w-full mt-2 text-xs gap-1.5" data-testid="button-add-integration">
-                        <Plug className="h-3 w-3" /> Add Integration
-                      </Button>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="border-gray-200 shadow-sm bg-gray-50/50">
-                    <CardContent className="pt-5 pb-5">
-                      <div className="flex items-start gap-3">
-                        <Lock className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 mb-1">HIPAA Compliant</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">All data is encrypted at rest and in transit. Hosted in Amazon's HIPAA-eligible infrastructure.</div>
-                        </div>
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                          <FileJson className="h-4 w-4" /> patient_portal_schema.json
+                        </CardTitle>
+                        <Button variant="ghost" size="sm" className="text-xs gap-1.5 h-7"><Copy className="h-3 w-3" /> Copy</Button>
                       </div>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      <pre className="text-xs text-gray-600 font-mono p-5 overflow-auto bg-gray-50 rounded-b-xl leading-relaxed">{`{
+  "app": "Patient Portal",
+  "version": "1.0.0",
+  "generated": "2026-05-26T00:00:00Z",
+  "tables": [
+    {
+      "name": "patients",
+      "records": 47,
+      "fields": [
+        { "key": "first_name", "type": "Short Text", "required": true },
+        { "key": "last_name", "type": "Short Text", "required": true },
+        { "key": "date_of_birth", "type": "Date", "required": true },
+        { "key": "email", "type": "Email", "required": true },
+        { "key": "phone", "type": "Phone", "required": false },
+        { "key": "primary_physician", "type": "Connection → staff", "required": false },
+        { "key": "hipaa_consent", "type": "Yes/No", "required": true }
+      ]
+    },
+    {
+      "name": "appointments",
+      "records": 312,
+      "fields": [
+        { "key": "patient", "type": "Connection → patients", "required": true },
+        { "key": "staff", "type": "Connection → staff", "required": true },
+        { "key": "date_time", "type": "Date/Time", "required": true },
+        { "key": "status", "type": "Single Choice", "options": ["Scheduled","Completed","Cancelled"] },
+        { "key": "notes", "type": "Paragraph Text", "required": false }
+      ]
+    },
+    {
+      "name": "staff",
+      "records": 18,
+      "fields": [
+        { "key": "name", "type": "Name", "required": true },
+        { "key": "role", "type": "Single Choice", "options": ["Physician","Nurse","Admin"] },
+        { "key": "email", "type": "Email", "required": true },
+        { "key": "department", "type": "Short Text", "required": false }
+      ]
+    }
+  ]
+}`}</pre>
                     </CardContent>
                   </Card>
-                </div>
-              </div>
+                </>
+              )}
+
             </div>
           )}
 
