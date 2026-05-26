@@ -776,15 +776,19 @@ export default function AppBuilder() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     {[
-                      { name: "Epic EHR", description: "Sync patient records bi-directionally with Epic's clinical system", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: Database, iconBg: "bg-green-100 text-green-700" },
-                      { name: "Stripe Billing", description: "Process co-pays and billing for appointments and services", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: ShieldCheck, iconBg: "bg-blue-100 text-blue-700" },
-                      { name: "Twilio SMS", description: "Send appointment reminders and notifications via text message", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: Mail, iconBg: "bg-purple-100 text-purple-700" },
-                      { name: "DocuSign", description: "Collect patient consent forms and HIPAA authorizations electronically", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", icon: FileJson, iconBg: "bg-gray-100 text-gray-500" },
+                      { name: "Epic EHR", description: "Sync patient records bi-directionally with Epic's clinical system", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#C8102E]", logoText: "Epic", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
+                      { name: "Stripe", description: "Process co-pays and billing for appointments and services", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F6F9FC]", logoSlug: "stripe/635BFF" },
+                      { name: "Twilio", description: "Send appointment reminders and notifications via text message", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
+                      { name: "DocuSign", description: "Collect patient consent forms and HIPAA authorizations electronically", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", logoBg: "bg-[#F0F4FF]", logoSlug: "docusign/4C00FF" },
                     ].map((intg, i) => (
                       <Card key={i} className="border-gray-200 shadow-sm">
                         <CardContent className="pt-5 pb-5 px-5">
                           <div className="flex items-start justify-between mb-3">
-                            <div className={`p-2.5 rounded-lg ${intg.iconBg}`}><intg.icon className="h-5 w-5" /></div>
+                            <div className={`rounded-xl ${intg.logoBg} w-11 h-11 flex items-center justify-center shrink-0`}>
+                              {intg.logoSlug
+                                ? <img src={`https://cdn.simpleicons.org/${intg.logoSlug}`} alt={intg.name} className="h-5 w-5" />
+                                : <span className={intg.logoTextColor}>{intg.logoText}</span>}
+                            </div>
                             <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${intg.statusColor}`}>{intg.status}</span>
                           </div>
                           <div className="text-sm font-semibold text-gray-900 mb-1">{intg.name}</div>

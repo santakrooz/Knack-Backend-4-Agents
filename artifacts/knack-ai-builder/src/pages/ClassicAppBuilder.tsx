@@ -851,14 +851,18 @@ export default function ClassicAppBuilder() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     {[
-                      { name: "Twilio SMS", description: "Send shift reminders and leave notifications to staff via SMS", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: Phone, iconBg: "bg-purple-100 text-purple-700" },
-                      { name: "Outlook Calendar", description: "Sync approved shifts and leave to staff Outlook calendars automatically", status: "Connected", statusColor: "bg-green-50 text-green-700", icon: Calendar, iconBg: "bg-blue-100 text-blue-700" },
-                      { name: "ADP Payroll", description: "Export approved shifts directly to ADP for payroll processing", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", icon: Database, iconBg: "bg-gray-100 text-gray-500" },
+                      { name: "Twilio", description: "Send shift reminders and leave notifications to staff via SMS", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
+                      { name: "Microsoft Outlook", description: "Sync approved shifts and leave to staff Outlook calendars automatically", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F0F6FF]", logoSlug: "microsoftoutlook/0078D4" },
+                      { name: "ADP", description: "Export approved shifts directly to ADP for payroll processing", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", logoBg: "bg-[#CC0000]", logoText: "ADP", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
                     ].map((intg, i) => (
                       <Card key={i} className="border-gray-200 shadow-sm">
                         <CardContent className="pt-5 pb-5 px-5">
                           <div className="flex items-start justify-between mb-3">
-                            <div className={`p-2.5 rounded-lg ${intg.iconBg}`}><intg.icon className="h-5 w-5" /></div>
+                            <div className={`rounded-xl ${intg.logoBg} w-11 h-11 flex items-center justify-center shrink-0`}>
+                              {intg.logoSlug
+                                ? <img src={`https://cdn.simpleicons.org/${intg.logoSlug}`} alt={intg.name} className="h-5 w-5" />
+                                : <span className={intg.logoTextColor}>{intg.logoText}</span>}
+                            </div>
                             <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${intg.statusColor}`}>{intg.status}</span>
                           </div>
                           <div className="text-sm font-semibold text-gray-900 mb-1">{intg.name}</div>
