@@ -105,8 +105,8 @@ function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage }: 
               <SidebarItem icon={Activity} label="Activity" />
             </SidebarSection>
             <SidebarSection label="Navigate">
-              <SidebarItem icon={FileText} label="Pages" onClick={() => setActiveTab("pages")} />
               <SidebarItem icon={Database} label="Data & Workflows" onClick={() => setActiveTab("data")} />
+              <SidebarItem icon={FileText} label="Pages" onClick={() => setActiveTab("pages")} />
               <SidebarItem icon={Palette} label="Themes" onClick={() => setActiveTab("themes")} />
               <SidebarItem icon={Rocket} label="Deployments" onClick={() => setActiveTab("deployments")} />
               <SidebarItem icon={Settings2} label="Settings" onClick={() => setActiveTab("settings")} />
@@ -324,8 +324,8 @@ export default function ClassicAppBuilder() {
           <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
             <TabsList className="bg-transparent h-14 p-0 space-x-6 border-none">
               <TabsTrigger value="overview" className={tabTriggerClass} data-testid="tab-overview">Overview</TabsTrigger>
-              <TabsTrigger value="pages" className={tabTriggerClass} data-testid="tab-pages">Pages</TabsTrigger>
               <TabsTrigger value="data" className={tabTriggerClass} data-testid="tab-data">Data & Workflows</TabsTrigger>
+              <TabsTrigger value="pages" className={tabTriggerClass} data-testid="tab-pages">Pages</TabsTrigger>
               <TabsTrigger value="themes" className={tabTriggerClass} data-testid="tab-themes">Themes</TabsTrigger>
               <TabsTrigger value="deployments" className={tabTriggerClass} data-testid="tab-deployments">Deployments</TabsTrigger>
               <TabsTrigger value="settings" className={tabTriggerClass} data-testid="tab-settings">Settings</TabsTrigger>
@@ -592,21 +592,6 @@ export default function ClassicAppBuilder() {
           {/* ── DATA & WORKFLOWS ── */}
           {activeTab === "data" && (
             <div className="max-w-5xl mx-auto space-y-6">
-              <div className="flex items-center justify-between bg-white border rounded-xl px-5 py-4 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <div className="bg-gray-100 p-2 rounded-lg">
-                    <Database className="h-5 w-5 text-gray-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-gray-900 text-sm">Knack Data Builder</div>
-                    <div className="text-xs text-gray-500">Tables · Access · Automations · Integrations</div>
-                  </div>
-                </div>
-                <Button className="gap-2 bg-primary hover:bg-primary/90 text-white" data-testid="button-open-builder">
-                  Open Full Builder <ExternalLink className="h-4 w-4" />
-                </Button>
-              </div>
-
               <div className="grid grid-cols-3 gap-6">
                 <div className="col-span-2 space-y-4">
                   <Card className="border-gray-200 shadow-sm">

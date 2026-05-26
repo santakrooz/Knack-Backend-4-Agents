@@ -13,7 +13,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-type Tab = "overview" | "backend" | "frontend" | "deployments" | "settings";
+type Tab = "overview" | "data" | "frontend" | "deployments" | "settings";
 
 function SidebarSection({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -98,7 +98,7 @@ function AppContextSidebar({
               <SidebarItem icon={Activity} label="Activity" onClick={() => setActiveTab("overview")} />
             </SidebarSection>
             <SidebarSection label="Navigate">
-              <SidebarItem icon={Database} label="Backend" onClick={() => setActiveTab("backend")} />
+              <SidebarItem icon={Database} label="Data & Workflows" onClick={() => setActiveTab("data")} />
               <SidebarItem icon={Code2} label="Frontend" onClick={() => setActiveTab("frontend")} />
               <SidebarItem icon={Rocket} label="Deployments" onClick={() => setActiveTab("deployments")} />
               <SidebarItem icon={Settings2} label="Settings" onClick={() => setActiveTab("settings")} />
@@ -106,7 +106,7 @@ function AppContextSidebar({
           </>
         )}
 
-        {activeTab === "backend" && (
+        {activeTab === "data" && (
           <>
             <SidebarSection label="Data">
               <SidebarItem icon={Layers} label="Tables" active badge="5" />
@@ -227,7 +227,7 @@ export default function AppBuilder() {
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as Tab)} className="w-full">
             <TabsList className="bg-transparent h-14 p-0 space-x-6 border-none">
               <TabsTrigger value="overview" className={tabTriggerClass} data-testid="tab-overview">Overview</TabsTrigger>
-              <TabsTrigger value="backend" className={tabTriggerClass} data-testid="tab-backend">Backend (Data & Workflows)</TabsTrigger>
+              <TabsTrigger value="data" className={tabTriggerClass} data-testid="tab-data">Data & Workflows</TabsTrigger>
               <TabsTrigger value="frontend" className={tabTriggerClass} data-testid="tab-frontend">Frontend (Claude Code)</TabsTrigger>
               <TabsTrigger value="deployments" className={tabTriggerClass} data-testid="tab-deployments">Deployments</TabsTrigger>
               <TabsTrigger value="settings" className={tabTriggerClass} data-testid="tab-settings">Settings</TabsTrigger>
@@ -277,7 +277,7 @@ export default function AppBuilder() {
                         </div>
                       </div>
                     </div>
-                    <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("backend")} data-testid="button-open-data-builder">
+                    <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("data")} data-testid="button-open-data-builder">
                       Open Data Builder <ChevronRight className="h-4 w-4 ml-1" />
                     </Button>
                   </CardContent>
@@ -511,24 +511,9 @@ export default function AppBuilder() {
             </div>
           )}
 
-          {/* ── BACKEND ── */}
-          {activeTab === "backend" && (
+          {/* ── DATA & WORKFLOWS ── */}
+          {activeTab === "data" && (
             <div className="max-w-5xl mx-auto space-y-6">
-              <div className="flex items-center justify-between bg-white border rounded-xl px-5 py-4 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <div className="bg-gray-100 p-2 rounded-lg">
-                    <Database className="h-5 w-5 text-gray-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-gray-900 text-sm">Knack Backend</div>
-                    <div className="text-xs text-gray-500">Database · Users · Workflows · Integrations</div>
-                  </div>
-                </div>
-                <Button className="gap-2 bg-primary hover:bg-primary/90 text-white" data-testid="button-open-knack-builder">
-                  Open Knack Builder <ExternalLink className="h-4 w-4" />
-                </Button>
-              </div>
-
               <div className="grid grid-cols-3 gap-6">
                 <div className="col-span-2 space-y-4">
                   <Card className="border-gray-200 shadow-sm">
