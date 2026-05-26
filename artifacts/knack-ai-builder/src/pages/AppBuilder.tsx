@@ -408,7 +408,7 @@ export default function AppBuilder() {
                     <Code2 className="h-5 w-5 text-purple-600" />
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900 text-sm">Claude Code Frontend</div>
+                    <div className="font-semibold text-gray-900 text-base">Claude Code Frontend</div>
                     <div className="text-xs text-gray-500">TypeScript · React · Tailwind CSS</div>
                   </div>
                 </div>
@@ -428,8 +428,8 @@ export default function AppBuilder() {
               <div className="grid grid-cols-3 gap-6">
                 <div className="col-span-1 space-y-4">
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                         <Github className="h-4 w-4" /> GitHub Repository
                       </CardTitle>
                     </CardHeader>
@@ -446,8 +446,8 @@ export default function AppBuilder() {
                   </Card>
 
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-sm font-semibold text-gray-700">Continue Building</CardTitle>
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
+                      <CardTitle className="text-base font-semibold text-gray-800">Continue Building</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       <p className="text-xs text-gray-500 leading-relaxed">
@@ -467,9 +467,9 @@ export default function AppBuilder() {
 
                 <div className="col-span-2">
                   <Card className="border-gray-200 shadow-sm h-full">
-                    <CardHeader className="border-b pb-4">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                           <GitCommit className="h-4 w-4" /> Commit History
                         </CardTitle>
                         <span className="text-xs text-gray-400">Synced from GitHub</span>
@@ -517,9 +517,9 @@ export default function AppBuilder() {
               <div className="grid grid-cols-3 gap-6">
                 <div className="col-span-2 space-y-4">
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                           <Table className="h-4 w-4" /> Tables
                         </CardTitle>
                         <span className="text-xs text-gray-400">5 tables · 444 total records</span>
@@ -552,9 +552,9 @@ export default function AppBuilder() {
                   </Card>
 
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                           <Zap className="h-4 w-4 text-yellow-500" /> Automations
                         </CardTitle>
                         <span className="text-xs text-gray-400">5 active</span>
@@ -584,8 +584,8 @@ export default function AppBuilder() {
 
                 <div className="col-span-1 space-y-4">
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
-                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                         <Users className="h-4 w-4" /> User Roles
                       </CardTitle>
                     </CardHeader>
@@ -607,8 +607,8 @@ export default function AppBuilder() {
                   </Card>
 
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
-                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                         <Plug className="h-4 w-4" /> Integrations
                       </CardTitle>
                     </CardHeader>
@@ -658,7 +658,7 @@ export default function AppBuilder() {
                     <Rocket className="h-5 w-5 text-blue-600" />
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900 text-sm">Deployments</div>
+                    <div className="font-semibold text-gray-900 text-base">Deployments</div>
                     <div className="text-xs text-gray-500">HIPAA-compliant · Knack hosted</div>
                   </div>
                 </div>
@@ -673,9 +673,9 @@ export default function AppBuilder() {
                   { env: "Staging", url: "staging.knack.com/patient-portal", status: "Live", statusClass: "bg-blue-50 text-blue-700 border-blue-200", dot: "bg-blue-400", lastDeploy: "3 hours ago", commit: "3c9e51d" },
                 ].map((e, i) => (
                   <Card key={i} className="col-span-1 border-gray-200 shadow-sm">
-                    <CardHeader className="pb-3 border-b">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-sm font-semibold text-gray-800">{e.env}</CardTitle>
+                        <CardTitle className="text-base font-semibold text-gray-800">{e.env}</CardTitle>
                         <Badge className={`text-xs border ${e.statusClass}`}>{e.status}</Badge>
                       </div>
                     </CardHeader>
@@ -697,15 +697,15 @@ export default function AppBuilder() {
                 ))}
                 <Card className="col-span-1 border-gray-200 shadow-sm bg-gray-50/50 flex flex-col items-center justify-center text-center p-6">
                   <ShieldCheck className="h-8 w-8 text-green-500 mb-3" />
-                  <div className="text-sm font-semibold text-gray-800 mb-1">HIPAA Compliant</div>
+                  <div className="text-base font-semibold text-gray-800 mb-1">HIPAA Compliant</div>
                   <div className="text-xs text-gray-500 leading-relaxed">AWS HIPAA-eligible infrastructure. BAA in place.</div>
                   <button className="text-xs text-primary font-medium mt-3 hover:underline">View Audit Log</button>
                 </Card>
               </div>
 
               <Card className="border-gray-200 shadow-sm">
-                <CardHeader className="border-b pb-4">
-                  <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                <CardHeader className="bg-gray-50/50 border-b pb-4">
+                  <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                     <History className="h-4 w-4" /> Deploy History
                   </CardTitle>
                 </CardHeader>
@@ -759,8 +759,8 @@ export default function AppBuilder() {
                 }
               ].map((group) => (
                 <Card key={group.section} className="border-gray-200 shadow-sm">
-                  <CardHeader className="border-b pb-4">
-                    <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                       <group.icon className="h-4 w-4" /> {group.section}
                     </CardTitle>
                   </CardHeader>
@@ -779,8 +779,8 @@ export default function AppBuilder() {
               ))}
 
               <Card className="border-red-200 shadow-sm">
-                <CardHeader className="border-b pb-4">
-                  <CardTitle className="text-sm font-semibold text-red-600 flex items-center gap-2">
+                <CardHeader className="bg-gray-50/50 border-b pb-4">
+                  <CardTitle className="text-base font-semibold text-red-600 flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4" /> Danger Zone
                   </CardTitle>
                 </CardHeader>

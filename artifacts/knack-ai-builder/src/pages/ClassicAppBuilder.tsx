@@ -595,9 +595,9 @@ export default function ClassicAppBuilder() {
               <div className="grid grid-cols-3 gap-6">
                 <div className="col-span-2 space-y-4">
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                           <Table className="h-4 w-4" /> Tables
                         </CardTitle>
                         <span className="text-xs text-gray-400">4 tables · 488 total records</span>
@@ -629,9 +629,9 @@ export default function ClassicAppBuilder() {
                   </Card>
 
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                           <Zap className="h-4 w-4 text-yellow-500" /> Automations
                         </CardTitle>
                         <span className="text-xs text-gray-400">3 active</span>
@@ -660,8 +660,8 @@ export default function ClassicAppBuilder() {
 
                 <div className="col-span-1 space-y-4">
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
-                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                         <Users className="h-4 w-4" /> User Roles
                       </CardTitle>
                     </CardHeader>
@@ -683,8 +683,8 @@ export default function ClassicAppBuilder() {
                   </Card>
 
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="border-b pb-4">
-                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <CardHeader className="bg-gray-50/50 border-b pb-4">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                         <Plug className="h-4 w-4" /> Integrations
                       </CardTitle>
                     </CardHeader>
@@ -793,8 +793,8 @@ export default function ClassicAppBuilder() {
 
               {/* Color palette preview */}
               <Card className="border-gray-200 shadow-sm">
-                <CardHeader className="border-b pb-4">
-                  <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                <CardHeader className="bg-gray-50/50 border-b pb-4">
+                  <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                     <Palette className="h-4 w-4" /> Active Theme: My Custom Theme
                   </CardTitle>
                 </CardHeader>
@@ -861,9 +861,9 @@ export default function ClassicAppBuilder() {
 
               <div className="grid grid-cols-3 gap-4">
                 <Card className="col-span-1 border-gray-200 shadow-sm">
-                  <CardHeader className="pb-3 border-b">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
                     <div className="flex items-center justify-between">
-                      <CardTitle className="text-sm font-semibold text-gray-800">Production</CardTitle>
+                      <CardTitle className="text-base font-semibold text-gray-800">Production</CardTitle>
                       <Badge className="text-xs border bg-green-50 text-green-700 border-green-200">Live</Badge>
                     </div>
                   </CardHeader>
@@ -891,8 +891,8 @@ export default function ClassicAppBuilder() {
               </div>
 
               <Card className="border-gray-200 shadow-sm">
-                <CardHeader className="border-b pb-4">
-                  <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                <CardHeader className="bg-gray-50/50 border-b pb-4">
+                  <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                     <History className="h-4 w-4" /> Publish History
                   </CardTitle>
                 </CardHeader>
@@ -939,8 +939,8 @@ export default function ClassicAppBuilder() {
                 }
               ].map((group) => (
                 <Card key={group.section} className="border-gray-200 shadow-sm">
-                  <CardHeader className="border-b pb-4">
-                    <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
                       <group.icon className="h-4 w-4" /> {group.section}
                     </CardTitle>
                   </CardHeader>
@@ -959,8 +959,8 @@ export default function ClassicAppBuilder() {
               ))}
 
               <Card className="border-red-200 shadow-sm">
-                <CardHeader className="border-b pb-4">
-                  <CardTitle className="text-sm font-semibold text-red-600 flex items-center gap-2">
+                <CardHeader className="bg-gray-50/50 border-b pb-4">
+                  <CardTitle className="text-base font-semibold text-red-600 flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4" /> Danger Zone
                   </CardTitle>
                 </CardHeader>
