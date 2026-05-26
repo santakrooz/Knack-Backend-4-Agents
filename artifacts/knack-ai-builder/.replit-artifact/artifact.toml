@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Knack AI Builder"
+version = "1.0.0"
+id = "artifacts/knack-ai-builder"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20416
+
+[services.development]
+run = "pnpm --filter @workspace/knack-ai-builder run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/knack-ai-builder", "run", "build" ]
+publicDir = "artifacts/knack-ai-builder/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20416"
+BASE_PATH = "/"
