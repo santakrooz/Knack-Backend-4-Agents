@@ -1,13 +1,11 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Terminal, MonitorPlay, Github, Database, Code2, Rocket, ShieldCheck, Activity, Copy, ArrowRight, Table, Users, Settings2, FileCode2 } from "lucide-react";
+import { Terminal, Github, Database, Code2, Rocket, ShieldCheck, Activity, Copy, ArrowRight, Table, Users, Settings2, FileCode2, Zap, Plug, GitCommit, CheckCircle2, Clock, ExternalLink, ChevronRight, Lock, MonitorPlay } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import builderScreenshot from "@assets/image_1779832356967.png";
-import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function AppBuilder() {
   const [, setLocation] = useLocation();
@@ -252,107 +250,282 @@ export default function AppBuilder() {
           )}
 
           {activeTab === "frontend" && (
-            <div className="h-full flex flex-col border rounded-xl overflow-hidden bg-white">
-              <div className="bg-gray-900 text-gray-200 px-4 py-3 flex justify-between items-center border-b border-gray-800">
-                <div className="flex items-center gap-2">
-                  <Terminal className="h-4 w-4 text-purple-400" />
-                  <span className="font-medium text-sm tracking-wide">Claude Code Integration</span>
+            <div className="max-w-5xl mx-auto space-y-6">
+
+              {/* Status bar */}
+              <div className="flex items-center justify-between bg-white border rounded-xl px-5 py-4 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <div className="bg-purple-100 p-2 rounded-lg">
+                    <Code2 className="h-5 w-5 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-gray-900 text-sm">Claude Code Frontend</div>
+                    <div className="text-xs text-gray-500">TypeScript · React · Tailwind CSS</div>
+                  </div>
                 </div>
-                <div className="flex gap-2">
-                  <Badge variant="outline" className="border-gray-700 bg-gray-800 text-gray-300">TypeScript</Badge>
-                  <Badge variant="outline" className="border-gray-700 bg-gray-800 text-gray-300">React</Badge>
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg font-medium">
+                    <CheckCircle2 className="h-4 w-4" /> Deployed
+                  </div>
+                  <Button variant="outline" size="sm" className="gap-2" data-testid="button-view-live">
+                    <MonitorPlay className="h-4 w-4" /> View Live App
+                  </Button>
+                  <Button size="sm" className="bg-[#111] hover:bg-[#222] text-white gap-2" data-testid="button-open-claude">
+                    <Terminal className="h-4 w-4" /> Open in Claude Code
+                  </Button>
                 </div>
               </div>
-              
-              <div className="flex-1 flex overflow-hidden">
-                {/* File Tree Left */}
-                <div className="w-64 border-r border-gray-200 bg-gray-50/50 p-4 overflow-y-auto">
-                  <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Repository Files</div>
-                  <div className="space-y-1 font-mono text-sm text-gray-700">
-                    <div className="flex items-center gap-2 py-1"><div className="w-4">📁</div> src</div>
-                    <div className="flex items-center gap-2 py-1 pl-4"><div className="w-4">📁</div> components</div>
-                    <div className="flex items-center gap-2 py-1 pl-8 text-gray-500"><div className="w-4">📄</div> Button.tsx</div>
-                    <div className="flex items-center gap-2 py-1 pl-8 text-gray-500"><div className="w-4">📄</div> AppointmentCard.tsx</div>
-                    <div className="flex items-center gap-2 py-1 pl-4"><div className="w-4">📁</div> pages</div>
-                    <div className="flex items-center gap-2 py-1 pl-8 text-gray-500"><div className="w-4">📄</div> Dashboard.tsx</div>
-                    <div className="flex items-center gap-2 py-1 pl-8 text-purple-600 bg-purple-50 rounded"><div className="w-4">📄</div> Scheduler.tsx</div>
-                    <div className="flex items-center gap-2 py-1 pl-4 text-gray-500"><div className="w-4">📄</div> App.tsx</div>
-                    <div className="flex items-center gap-2 py-1"><div className="w-4">📄</div> package.json</div>
-                    <div className="flex items-center gap-2 py-1"><div className="w-4">📄</div> tailwind.config.js</div>
-                  </div>
+
+              <div className="grid grid-cols-3 gap-6">
+
+                {/* Left: GitHub + how to continue */}
+                <div className="col-span-1 space-y-4">
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <Github className="h-4 w-4" /> GitHub Repository
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-gray-900">mikeswi/patient-portal</span>
+                        <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-xs border-0">Connected</Badge>
+                      </div>
+                      <div className="text-xs text-gray-500">Default branch: <span className="font-mono text-gray-700">main</span></div>
+                      <Button variant="outline" size="sm" className="w-full gap-2 text-xs" data-testid="button-open-github">
+                        <ExternalLink className="h-3 w-3" /> Open on GitHub
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-sm font-semibold text-gray-700">Continue Building</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <p className="text-xs text-gray-500 leading-relaxed">
+                        Open Claude Code in your terminal or claude.ai and add the Knack MCP to give Claude access to your backend schema.
+                      </p>
+                      <div className="bg-gray-900 rounded-lg p-3 font-mono text-xs text-green-400 relative group" data-testid="code-mcp-command">
+                        <div className="text-gray-500 mb-1 text-[10px]"># In your terminal</div>
+                        <div>claude mcp add knack-mcp</div>
+                        <button className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-white" data-testid="button-copy-mcp">
+                          <Copy className="h-3 w-3" />
+                        </button>
+                      </div>
+                      <p className="text-xs text-gray-400">
+                        Claude will automatically read your Knack schema and build type-safe API calls for you.
+                      </p>
+                    </CardContent>
+                  </Card>
                 </div>
 
-                {/* Right Area Split */}
-                <div className="flex-1 flex flex-col">
-                  {/* Live Preview Area */}
-                  <div className="flex-1 bg-gray-100 flex items-center justify-center relative p-8">
-                    <div className="absolute top-4 left-4 bg-white/80 backdrop-blur text-xs px-3 py-1 rounded-full shadow-sm border font-medium text-gray-600">
-                      Live Preview
-                    </div>
-                    <div className="w-full max-w-2xl bg-white rounded-lg shadow-xl border border-gray-200 h-[400px] overflow-hidden flex flex-col">
-                      <div className="h-10 bg-gray-50 border-b flex items-center px-4 gap-2">
-                        <div className="flex gap-1.5">
-                          <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                          <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-                          <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                {/* Right: Commit history */}
+                <div className="col-span-2">
+                  <Card className="border-gray-200 shadow-sm h-full">
+                    <CardHeader className="border-b pb-4">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                          <GitCommit className="h-4 w-4" /> Commit History
+                        </CardTitle>
+                        <span className="text-xs text-gray-400">Synced from GitHub</span>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      {[
+                        { hash: "8f4a2b1", message: "Updated appointment scheduler UI to calendar view", author: "Claude Code", time: "2 hours ago", deployed: true },
+                        { hash: "3c9e51d", message: "Added patient search and filter to dashboard", author: "Claude Code", time: "5 hours ago", deployed: true },
+                        { hash: "a17f883", message: "Connected Patients table to appointment booking form", author: "Claude Code", time: "1 day ago", deployed: true },
+                        { hash: "d204cc7", message: "Initial scaffold: Patient Portal frontend", author: "Knack AI", time: "1 day ago", deployed: true },
+                      ].map((commit, i) => (
+                        <div key={i} className="flex items-start gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                          <div className="mt-0.5 shrink-0">
+                            {commit.deployed
+                              ? <CheckCircle2 className="h-4 w-4 text-green-500" />
+                              : <Clock className="h-4 w-4 text-yellow-500" />}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm font-medium text-gray-900 truncate">{commit.message}</div>
+                            <div className="text-xs text-gray-500 mt-0.5 flex items-center gap-2">
+                              <span className="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-[10px] text-gray-600">{commit.hash}</span>
+                              <span>{commit.author}</span>
+                              <span>·</span>
+                              <span>{commit.time}</span>
+                            </div>
+                          </div>
+                          {commit.deployed && (
+                            <Badge className="shrink-0 bg-green-50 text-green-700 border-green-200 hover:bg-green-50 text-xs font-normal">
+                              Deployed
+                            </Badge>
+                          )}
                         </div>
-                        <div className="mx-auto bg-white border rounded text-[10px] text-gray-400 px-10 py-1 font-mono">
-                          localhost:5173/scheduler
-                        </div>
-                      </div>
-                      <div className="flex-1 p-6 flex flex-col items-center justify-center text-gray-400">
-                        <div className="w-16 h-16 bg-gray-100 rounded-full mb-4 flex items-center justify-center">
-                          <MonitorPlay className="h-8 w-8 text-gray-300" />
-                        </div>
-                        <p>App preview running...</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Terminal / Chat Context */}
-                  <div className="h-64 border-t bg-white flex flex-col">
-                    <div className="px-4 py-2 border-b bg-gray-50 text-xs font-semibold text-gray-500 uppercase flex justify-between items-center">
-                      <span>Claude Code Instructions</span>
-                      <Button variant="ghost" size="sm" className="h-6 text-xs text-purple-600">Open Full Log</Button>
-                    </div>
-                    <div className="flex-1 p-4 font-mono text-sm overflow-y-auto space-y-4">
-                      <div className="flex gap-3 text-gray-600">
-                        <div className="text-gray-400 shrink-0">14:02:11</div>
-                        <div><span className="text-blue-600 font-bold">User:</span> Update the appointment scheduler UI to use a calendar view instead of a list. Use react-day-picker.</div>
-                      </div>
-                      <div className="flex gap-3 text-gray-800">
-                        <div className="text-gray-400 shrink-0">14:02:15</div>
-                        <div><span className="text-purple-600 font-bold">Claude:</span> I'll update the scheduler to use a calendar view.
-                        <br/>1. Installing `react-day-picker` and `date-fns`...
-                        <br/>2. Modifying `src/pages/Scheduler.tsx`...
-                        <br/>3. Rebuilding Tailwind styles...</div>
-                      </div>
-                      <div className="flex gap-3 text-green-600">
-                        <div className="text-gray-400 shrink-0">14:02:45</div>
-                        <div>✓ Changes committed and synced to Knack staging environment.</div>
-                      </div>
-                    </div>
-                    <div className="p-3 border-t bg-gray-50 flex items-center gap-3">
-                      <Input placeholder="Tell Claude what to build next..." className="font-mono text-sm h-10" />
-                      <Button className="bg-[#111] hover:bg-[#222] text-white">Send</Button>
-                    </div>
-                  </div>
+                      ))}
+                    </CardContent>
+                  </Card>
                 </div>
               </div>
+
             </div>
           )}
 
           {activeTab === "backend" && (
-            <div className="h-full flex flex-col items-center justify-center rounded-xl border-2 border-dashed bg-gray-50/50 p-6 text-center">
-              <div className="flex items-center gap-2 mb-4">
-                <Database className="h-6 w-6 text-gray-500" />
-                <h3 className="text-xl font-bold text-gray-900">Knack Backend Builder</h3>
+            <div className="max-w-5xl mx-auto space-y-6">
+
+              {/* Top bar */}
+              <div className="flex items-center justify-between bg-white border rounded-xl px-5 py-4 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <div className="bg-gray-100 p-2 rounded-lg">
+                    <Database className="h-5 w-5 text-gray-600" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-gray-900 text-sm">Knack Backend</div>
+                    <div className="text-xs text-gray-500">Database · Users · Workflows · Integrations</div>
+                  </div>
+                </div>
+                <Button className="gap-2 bg-primary hover:bg-primary/90 text-white" data-testid="button-open-knack-builder">
+                  Open Knack Builder <ExternalLink className="h-4 w-4" />
+                </Button>
               </div>
-              <p className="text-gray-500 max-w-md mb-6 text-sm">
-                Managing tables, records, user roles, and backend workflows inside the Knack environment.
-              </p>
-              <div className="w-full max-w-5xl rounded-lg shadow-lg overflow-hidden border border-gray-200">
-                <img src={builderScreenshot} alt="Knack Visual Builder" className="w-full h-auto object-contain" />
+
+              <div className="grid grid-cols-3 gap-6">
+
+                {/* Tables */}
+                <div className="col-span-2 space-y-4">
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="border-b pb-4">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                          <Table className="h-4 w-4" /> Tables
+                        </CardTitle>
+                        <span className="text-xs text-gray-400">5 tables · 444 total records</span>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      {[
+                        { name: "Patients", records: 47, fields: 14, description: "Patient demographics and contact info" },
+                        { name: "Appointments", records: 312, fields: 11, description: "Scheduled visits linked to patients and staff" },
+                        { name: "Staff", records: 18, fields: 9, description: "Physicians, nurses, and admin users" },
+                        { name: "Prescriptions", records: 63, fields: 8, description: "Medications tied to patient records" },
+                        { name: "Refill Requests", records: 4, fields: 6, description: "Pending medication refill submissions" },
+                      ].map((table, i) => (
+                        <div key={i} className="flex items-center gap-4 px-5 py-3.5 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer group">
+                          <div className="bg-gray-100 group-hover:bg-primary/10 p-1.5 rounded transition-colors">
+                            <Table className="h-4 w-4 text-gray-500 group-hover:text-primary transition-colors" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm font-medium text-gray-900">{table.name}</div>
+                            <div className="text-xs text-gray-500 truncate">{table.description}</div>
+                          </div>
+                          <div className="flex items-center gap-4 text-xs text-gray-400 shrink-0">
+                            <span><span className="font-medium text-gray-700">{table.records}</span> records</span>
+                            <span><span className="font-medium text-gray-700">{table.fields}</span> fields</span>
+                          </div>
+                          <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 transition-colors" />
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Workflows */}
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="border-b pb-4">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                          <Zap className="h-4 w-4 text-yellow-500" /> Automations
+                        </CardTitle>
+                        <span className="text-xs text-gray-400">5 active</span>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      {[
+                        { name: "Appointment Reminder Email", trigger: "24h before Appointment Date", active: true },
+                        { name: "New Patient Welcome", trigger: "Patient record created", active: true },
+                        { name: "Refill Request Notification", trigger: "Refill Request submitted", active: true },
+                        { name: "Staff Shift Alert", trigger: "Appointment assigned to Staff", active: false },
+                      ].map((flow, i) => (
+                        <div key={i} className="flex items-center gap-4 px-5 py-3.5 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer">
+                          <div className={`w-2 h-2 rounded-full shrink-0 ${flow.active ? "bg-green-400" : "bg-gray-300"}`} />
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm font-medium text-gray-900">{flow.name}</div>
+                            <div className="text-xs text-gray-500">Trigger: {flow.trigger}</div>
+                          </div>
+                          <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${flow.active ? "bg-green-50 text-green-700" : "bg-gray-100 text-gray-500"}`}>
+                            {flow.active ? "Active" : "Paused"}
+                          </span>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right column: Roles + Integrations */}
+                <div className="col-span-1 space-y-4">
+
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="border-b pb-4">
+                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <Users className="h-4 w-4" /> User Roles
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-4 space-y-3">
+                      {[
+                        { role: "Admin", users: 3, access: "Full access", color: "bg-red-50 text-red-700" },
+                        { role: "Staff", users: 15, access: "Records + scheduling", color: "bg-blue-50 text-blue-700" },
+                        { role: "Patients", users: 47, access: "Own records only", color: "bg-gray-100 text-gray-700" },
+                      ].map((r, i) => (
+                        <div key={i} className="flex items-center justify-between py-2 border-b last:border-0">
+                          <div>
+                            <div className="text-sm font-medium text-gray-900">{r.role}</div>
+                            <div className="text-xs text-gray-400">{r.access}</div>
+                          </div>
+                          <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${r.color}`}>
+                            {r.users} users
+                          </span>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="border-b pb-4">
+                      <CardTitle className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                        <Plug className="h-4 w-4" /> Integrations
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-4 space-y-3">
+                      {[
+                        { name: "Epic EHR", status: "Connected", dot: "bg-green-400" },
+                        { name: "Stripe Billing", status: "Connected", dot: "bg-green-400" },
+                        { name: "Twilio SMS", status: "Connected", dot: "bg-green-400" },
+                        { name: "DocuSign", status: "Not configured", dot: "bg-gray-300" },
+                      ].map((intg, i) => (
+                        <div key={i} className="flex items-center justify-between py-2 border-b last:border-0">
+                          <span className="text-sm text-gray-800">{intg.name}</span>
+                          <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                            <div className={`w-1.5 h-1.5 rounded-full ${intg.dot}`} />
+                            {intg.status}
+                          </div>
+                        </div>
+                      ))}
+                      <Button variant="outline" size="sm" className="w-full mt-2 text-xs gap-1.5" data-testid="button-add-integration">
+                        <Plug className="h-3 w-3" /> Add Integration
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-gray-200 shadow-sm bg-gray-50/50">
+                    <CardContent className="pt-5 pb-5">
+                      <div className="flex items-start gap-3">
+                        <Lock className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                        <div>
+                          <div className="text-xs font-semibold text-gray-800 mb-1">HIPAA Compliant</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">All data is encrypted at rest and in transit. Hosted in Amazon's HIPAA-eligible infrastructure.</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                </div>
               </div>
             </div>
           )}
