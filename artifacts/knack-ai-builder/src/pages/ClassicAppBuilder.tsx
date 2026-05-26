@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
 
 type Tab = "overview" | "pages" | "data" | "themes" | "deployments" | "settings";
 
@@ -277,6 +278,7 @@ function PageTypeLabel({ type }: { type: string }) {
 
 export default function ClassicAppBuilder() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const [hipaaEnabled, setHipaaEnabled] = useState(true);
   const [activePage, setActivePage] = useState("Dashboard");
 
   const tabTriggerClass =
@@ -863,7 +865,12 @@ export default function ClassicAppBuilder() {
                 <Card className="col-span-1 border-gray-200 shadow-sm">
                   <CardHeader className="bg-gray-50/50 border-b pb-4">
                     <div className="flex items-center justify-between">
-                      <CardTitle className="text-base font-semibold text-gray-800">Production</CardTitle>
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                        <div className="bg-green-50 p-1.5 rounded-md">
+                          <Globe className="h-4 w-4 text-green-600" />
+                        </div>
+                        Production
+                      </CardTitle>
                       <Badge className="text-xs border bg-green-50 text-green-700 border-green-200">Live</Badge>
                     </div>
                   </CardHeader>
@@ -882,11 +889,36 @@ export default function ClassicAppBuilder() {
                   </CardContent>
                 </Card>
 
-                <Card className="col-span-2 border-gray-200 shadow-sm flex flex-col items-center justify-center text-center p-8 bg-gray-50/50">
-                  <ShieldCheck className="h-10 w-10 text-green-500 mb-3" />
-                  <div className="text-sm font-semibold text-gray-800 mb-1">HIPAA Compliant Hosting</div>
-                  <div className="text-xs text-gray-500 leading-relaxed max-w-xs">AWS HIPAA-eligible infrastructure. Business Associate Agreement (BAA) in place. All ePHI encrypted at rest and in transit.</div>
-                  <button className="text-xs text-primary font-medium mt-4 hover:underline">View Audit Log</button>
+                <Card className="col-span-2 border-gray-200 shadow-sm">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                        <div className="bg-green-50 p-1.5 rounded-md">
+                          <ShieldCheck className="h-4 w-4 text-green-600" />
+                        </div>
+                        HIPAA Compliant Hosting
+                      </CardTitle>
+                      <Switch checked={hipaaEnabled} onCheckedChange={setHipaaEnabled} />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-4">
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        "AWS HIPAA-eligible infrastructure",
+                        "Business Associate Agreement (BAA)",
+                        "ePHI encrypted at rest and in transit",
+                        "Audit logging enabled",
+                        "Access controls and user roles",
+                        "Automatic security updates",
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-2 text-xs text-gray-600">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                    <button className="text-xs text-primary font-medium mt-4 hover:underline block">View Audit Log</button>
+                  </CardContent>
                 </Card>
               </div>
 

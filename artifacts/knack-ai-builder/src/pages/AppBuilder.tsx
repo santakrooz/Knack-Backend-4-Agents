@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
 
 type Tab = "overview" | "data" | "frontend" | "deployments" | "settings";
 
@@ -192,6 +193,7 @@ function AppContextSidebar({
 
 export default function AppBuilder() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const [hipaaEnabled, setHipaaEnabled] = useState(true);
 
   const tabTriggerClass =
     "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 h-14 font-medium text-gray-500 data-[state=active]:text-primary transition-none";
@@ -669,13 +671,18 @@ export default function AppBuilder() {
 
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { env: "Production", url: "apps.knack.com/patient-portal", status: "Live", statusClass: "bg-green-50 text-green-700 border-green-200", dot: "bg-green-400", lastDeploy: "2 hours ago via Claude Code", commit: "8f4a2b1" },
-                  { env: "Staging", url: "staging.knack.com/patient-portal", status: "Live", statusClass: "bg-blue-50 text-blue-700 border-blue-200", dot: "bg-blue-400", lastDeploy: "3 hours ago", commit: "3c9e51d" },
+                  { env: "Production", icon: Globe, iconClass: "text-green-600", iconBg: "bg-green-50", url: "apps.knack.com/patient-portal", status: "Live", statusClass: "bg-green-50 text-green-700 border-green-200", lastDeploy: "2 hours ago via Claude Code", commit: "8f4a2b1" },
+                  { env: "Staging", icon: GitBranch, iconClass: "text-blue-600", iconBg: "bg-blue-50", url: "staging.knack.com/patient-portal", status: "Live", statusClass: "bg-blue-50 text-blue-700 border-blue-200", lastDeploy: "3 hours ago", commit: "3c9e51d" },
                 ].map((e, i) => (
                   <Card key={i} className="col-span-1 border-gray-200 shadow-sm">
                     <CardHeader className="bg-gray-50/50 border-b pb-4">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-base font-semibold text-gray-800">{e.env}</CardTitle>
+                        <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                          <div className={`${e.iconBg} p-1.5 rounded-md`}>
+                            <e.icon className={`h-4 w-4 ${e.iconClass}`} />
+                          </div>
+                          {e.env}
+                        </CardTitle>
                         <Badge className={`text-xs border ${e.statusClass}`}>{e.status}</Badge>
                       </div>
                     </CardHeader>
@@ -695,11 +702,32 @@ export default function AppBuilder() {
                     </CardContent>
                   </Card>
                 ))}
-                <Card className="col-span-1 border-gray-200 shadow-sm bg-gray-50/50 flex flex-col items-center justify-center text-center p-6">
-                  <ShieldCheck className="h-8 w-8 text-green-500 mb-3" />
-                  <div className="text-base font-semibold text-gray-800 mb-1">HIPAA Compliant</div>
-                  <div className="text-xs text-gray-500 leading-relaxed">AWS HIPAA-eligible infrastructure. BAA in place.</div>
-                  <button className="text-xs text-primary font-medium mt-3 hover:underline">View Audit Log</button>
+                <Card className="col-span-1 border-gray-200 shadow-sm">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                        <div className="bg-green-50 p-1.5 rounded-md">
+                          <ShieldCheck className="h-4 w-4 text-green-600" />
+                        </div>
+                        HIPAA Compliant
+                      </CardTitle>
+                      <Switch checked={hipaaEnabled} onCheckedChange={setHipaaEnabled} />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-4 space-y-2.5">
+                    {[
+                      "AWS HIPAA-eligible infrastructure",
+                      "Business Associate Agreement (BAA)",
+                      "ePHI encrypted at rest and in transit",
+                      "Audit logging enabled",
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-gray-600">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                        {item}
+                      </div>
+                    ))}
+                    <button className="text-xs text-primary font-medium pt-1 hover:underline block">View Audit Log</button>
+                  </CardContent>
                 </Card>
               </div>
 
