@@ -341,6 +341,35 @@ export default function ClassicAppBuilder() {
             <div className="max-w-7xl mx-auto space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
+                {/* Data card */}
+                <Card className="border-gray-200 shadow-sm flex flex-col">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="flex items-center text-lg gap-2 text-gray-800">
+                      <Database className="h-5 w-5 text-gray-500" /> Data & Workflows
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground">Managed securely by Knack.</p>
+                  </CardHeader>
+                  <CardContent className="pt-6 flex-1 flex flex-col">
+                    <div className="space-y-2 flex-1">
+                      <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Schema</h4>
+                      {[
+                        { name: "Staff", count: "18 records" },
+                        { name: "Shifts", count: "450 records" },
+                        { name: "Departments", count: "8 records" },
+                        { name: "Leave Requests", count: "12 records" },
+                      ].map((t) => (
+                        <div key={t.name} className="flex items-center justify-between text-sm">
+                          <span className="flex items-center gap-2 text-gray-700"><Table className="h-4 w-4 text-gray-400" /> {t.name}</span>
+                          <span className="text-gray-500">{t.count}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("data")} data-testid="button-open-data">
+                      Open Data Builder <ChevronRight className="h-4 w-4 ml-1" />
+                    </Button>
+                  </CardContent>
+                </Card>
+
                 {/* Pages card */}
                 <Card className="border-gray-200 shadow-sm flex flex-col">
                   <CardHeader className="bg-gray-50/50 border-b pb-4">
@@ -372,35 +401,6 @@ export default function ClassicAppBuilder() {
                     </div>
                     <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("pages")} data-testid="button-open-pages">
                       Open Page Builder <ChevronRight className="h-4 w-4 ml-1" />
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                {/* Data card */}
-                <Card className="border-gray-200 shadow-sm flex flex-col">
-                  <CardHeader className="bg-gray-50/50 border-b pb-4">
-                    <CardTitle className="flex items-center text-lg gap-2 text-gray-800">
-                      <Database className="h-5 w-5 text-gray-500" /> Data & Workflows
-                    </CardTitle>
-                    <p className="text-sm text-muted-foreground">Managed securely by Knack.</p>
-                  </CardHeader>
-                  <CardContent className="pt-6 flex-1 flex flex-col">
-                    <div className="space-y-2 flex-1">
-                      <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Schema</h4>
-                      {[
-                        { name: "Staff", count: "18 records" },
-                        { name: "Shifts", count: "450 records" },
-                        { name: "Departments", count: "8 records" },
-                        { name: "Leave Requests", count: "12 records" },
-                      ].map((t) => (
-                        <div key={t.name} className="flex items-center justify-between text-sm">
-                          <span className="flex items-center gap-2 text-gray-700"><Table className="h-4 w-4 text-gray-400" /> {t.name}</span>
-                          <span className="text-gray-500">{t.count}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("data")} data-testid="button-open-data">
-                      Open Data Builder <ChevronRight className="h-4 w-4 ml-1" />
                     </Button>
                   </CardContent>
                 </Card>

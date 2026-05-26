@@ -247,7 +247,7 @@ export default function AppBuilder() {
                 <Card className="border-gray-200 shadow-sm flex flex-col">
                   <CardHeader className="bg-gray-50/50 border-b pb-4">
                     <CardTitle className="flex items-center text-lg gap-2 text-gray-800">
-                      <Database className="h-5 w-5 text-gray-500" /> Backend (Knack)
+                      <Database className="h-5 w-5 text-gray-500" /> Data & Workflows
                     </CardTitle>
                     <p className="text-sm text-muted-foreground">Managed securely by Knack.</p>
                   </CardHeader>
