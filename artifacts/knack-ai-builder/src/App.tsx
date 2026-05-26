@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/Dashboard";
 import CreateApp from "@/pages/CreateApp";
 import AppBuilder from "@/pages/AppBuilder";
+import ClassicAppBuilder from "@/pages/ClassicAppBuilder";
 
 const queryClient = new QueryClient();
 
@@ -14,8 +15,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/create" component={CreateApp} />
+      <Route path="/app/cc/:id" component={AppBuilder} />
+      <Route path="/app/classic/:id" component={ClassicAppBuilder} />
       <Route path="/app/:id" component={AppBuilder} />
-      <Route path="/app/:id/:tab" component={AppBuilder} />
       <Route component={NotFound} />
     </Switch>
   );

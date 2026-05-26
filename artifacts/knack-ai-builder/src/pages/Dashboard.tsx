@@ -86,8 +86,10 @@ export default function Dashboard() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {mockApps.map((app) => (
-                <TableRow key={app.id} className="group cursor-pointer hover:bg-gray-50/50 transition-colors" onClick={() => setLocation(`/app/${app.id}`)}>
+              {mockApps.map((app) => {
+                const appPath = app.type === 'claude-code' ? `/app/cc/${app.id}` : `/app/classic/${app.id}`;
+                return (
+                <TableRow key={app.id} className="group cursor-pointer hover:bg-gray-50/50 transition-colors" onClick={() => setLocation(appPath)}>
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       {app.name}
@@ -104,7 +106,7 @@ export default function Dashboard() {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
-                      <Button variant="outline" size="sm" className="h-8" onClick={() => setLocation(`/app/${app.id}`)}>
+                      <Button variant="outline" size="sm" className="h-8" onClick={() => setLocation(appPath)}>
                         {app.type === 'claude-code' ? <FileCode2 className="h-4 w-4 mr-1.5" /> : <Settings className="h-4 w-4 mr-1.5" />}
                         Builder
                       </Button>
@@ -127,7 +129,8 @@ export default function Dashboard() {
                     </div>
                   </TableCell>
                 </TableRow>
-              ))}
+              );
+              })}
             </TableBody>
           </Table>
         </div>

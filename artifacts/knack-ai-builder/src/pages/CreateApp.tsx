@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github } from "lucide-react";
+import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function CreateApp() {
@@ -15,13 +15,17 @@ export default function CreateApp() {
   const [buildPath, setBuildPath] = useState<"claude" | "classic" | null>(null);
   const [appName, setAppName] = useState("Patient Portal");
   const [connectGithub, setConnectGithub] = useState(true);
+  const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
 
   const nextStep = () => setStep(s => Math.min(3, s + 1));
   const prevStep = () => setStep(s => Math.max(1, s - 1));
 
   const handleCreate = () => {
-    // Navigate to the new app dashboard
-    setLocation("/app/1");
+    if (buildPath === "classic") {
+      setLocation("/app/classic/2");
+    } else {
+      setLocation("/app/cc/1");
+    }
   };
 
   return (
@@ -216,6 +220,9 @@ export default function CreateApp() {
                 className="bg-white rounded-2xl shadow-lg border p-8 md:p-12 mx-auto max-w-2xl"
               >
                 <div className="text-center mb-8">
+                  <div className={`inline-flex items-center justify-center p-3 rounded-full mb-4 ${buildPath === 'claude' ? 'bg-purple-100 text-purple-600' : 'bg-primary/10 text-primary'}`}>
+                    {buildPath === 'claude' ? <Terminal size={28} /> : <LayoutGrid size={28} />}
+                  </div>
                   <h1 className="text-3xl font-bold text-gray-900 mb-3">Set Up Your Project</h1>
                   <p className="text-gray-500 text-lg">Just a few final details to get started.</p>
                 </div>
@@ -264,6 +271,40 @@ export default function CreateApp() {
                           </p>
                         </motion.div>
                       )}
+                    </div>
+                  )}
+
+                  {buildPath === 'classic' && (
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="text-base font-semibold text-gray-900 block mb-1">Start from a template</Label>
+                        <p className="text-sm text-gray-500 mb-4">Pick a starting point — you can change everything in the builder.</p>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { id: "blank", label: "Blank App", desc: "Start from scratch", icon: FileText },
+                            { id: "scheduling", label: "Staff Scheduling", desc: "Shifts, staff, and leave requests", icon: Users },
+                            { id: "intake", label: "Patient Intake", desc: "Forms, records, and appointments", icon: FileText },
+                            { id: "reporting", label: "Operations Dashboard", desc: "Charts, tables, and KPIs", icon: BarChart3 },
+                          ].map((tpl) => (
+                            <button
+                              key={tpl.id}
+                              onClick={() => setSelectedTemplate(tpl.id)}
+                              className={`relative text-left p-4 rounded-xl border-2 transition-all ${
+                                selectedTemplate === tpl.id
+                                  ? 'border-primary bg-primary/5 shadow-sm'
+                                  : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                              }`}
+                            >
+                              {selectedTemplate === tpl.id && (
+                                <CheckCircle2 className="absolute top-3 right-3 h-4 w-4 text-primary" />
+                              )}
+                              <tpl.icon className={`h-6 w-6 mb-2 ${selectedTemplate === tpl.id ? 'text-primary' : 'text-gray-400'}`} />
+                              <div className="font-semibold text-sm text-gray-900">{tpl.label}</div>
+                              <div className="text-xs text-gray-500 mt-0.5">{tpl.desc}</div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   )}
 
