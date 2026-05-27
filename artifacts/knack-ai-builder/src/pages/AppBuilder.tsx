@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { AIChatPanel } from "@/components/chat/AIChatPanel";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -1361,6 +1362,7 @@ export default function AppBuilder() {
 
         </div>
       </div>
+      <AIChatPanel appName="Patient Portal" mode="claude" />
     </AppLayout>
   );
 }
