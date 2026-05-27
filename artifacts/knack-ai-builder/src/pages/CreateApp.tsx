@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3, Sparkles, Shield, Zap, Globe, Wand2 } from "lucide-react";
+import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3, Sparkles, Shield, Zap, Globe, Wand2, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import SetupWizard from "@/components/SetupWizard";
 
@@ -20,6 +20,8 @@ export default function CreateApp() {
   const [connectGithub, setConnectGithub] = useState(true);
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [showSetup, setShowSetup] = useState(false);
+  const [githubAuthed, setGithubAuthed] = useState(false);
+  const [githubAuthOpen, setGithubAuthOpen] = useState(false);
 
   const nextStep = () => setStep(s => Math.min(3, s + 1));
   const prevStep = () => setStep(s => Math.max(1, s - 1));
@@ -380,12 +382,15 @@ export default function CreateApp() {
                       <div className="flex items-center justify-between">
                         <div className="space-y-1">
                           <Label className="text-base font-semibold text-gray-900 flex items-center gap-2">
-                            Connect GitHub <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded font-bold ${buildPath === "lovable" ? "bg-pink-100 text-pink-700" : "bg-purple-100 text-purple-700"}`}>Required</span>
+                            Connect GitHub{" "}
+                            <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded font-bold ${buildPath === "lovable" ? "bg-pink-50 text-pink-600 border border-pink-200" : "bg-purple-50 text-purple-600 border border-purple-200"}`}>
+                              Recommended
+                            </span>
                           </Label>
                           <p className="text-sm text-gray-500">
                             {buildPath === "lovable"
                               ? "Knack commits your scaffold to GitHub, then Lovable imports and builds from it."
-                              : "Keep your AI-generated frontend in sync with Knack."}
+                              : "Claude Code commits your generated frontend to GitHub and Knack deploys from your repo."}
                           </p>
                         </div>
                         <Switch checked={connectGithub} onCheckedChange={setConnectGithub} />
@@ -394,20 +399,40 @@ export default function CreateApp() {
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
-                          className="pt-4 border-t border-gray-200"
+                          className="pt-4 border-t border-gray-200 space-y-3"
                         >
-                          <p className="text-sm text-gray-600 mb-4">
-                            {buildPath === "lovable"
-                              ? "Knack will push KNACK.md, knack.config.json, and a React scaffold to your repo. Lovable imports the repo and starts building immediately."
-                              : "GitHub keeps your Claude Code frontend in sync with your Knack app. Claude Code commits changes, and Knack deploys from your repo automatically."}
-                          </p>
-                          <Button variant="outline" className="w-full h-11 bg-white hover:bg-gray-50 text-gray-900">
-                            <Github className="mr-2 h-5 w-5" />
-                            Connect GitHub Account
-                          </Button>
-                          <p className="text-xs text-gray-500 mt-4 text-center">
-                            Don't have GitHub? You can skip this and connect later.
-                          </p>
+                          {!githubAuthed ? (
+                            <>
+                              <p className="text-sm text-gray-600">
+                                {buildPath === "lovable"
+                                  ? "Knack will push KNACK.md, knack.config.json, and a React scaffold to your repo. Lovable imports the repo and starts building immediately."
+                                  : "GitHub keeps your Claude Code frontend in sync with your Knack app. Claude Code commits changes and Knack deploys automatically."}
+                              </p>
+                              <Button
+                                variant="outline"
+                                className="w-full h-11 bg-white hover:bg-gray-50 text-gray-900"
+                                onClick={() => setGithubAuthOpen(true)}
+                              >
+                                <Github className="mr-2 h-5 w-5" />
+                                Connect GitHub Account
+                              </Button>
+                              <p className="text-xs text-gray-500 text-center">
+                                Don't have GitHub? You can skip this and connect later.
+                              </p>
+                            </>
+                          ) : (
+                            <div className="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-4 py-3">
+                              <CheckCircle2 size={18} className="text-green-500 shrink-0" />
+                              <div>
+                                <div className="text-sm font-semibold text-green-800">Connected as @mikeswindell</div>
+                                <div className="text-xs text-green-600">
+                                  {buildPath === "lovable"
+                                    ? "Lovable will use this account to import your repo"
+                                    : "Claude Code will commit to repositories in this account"}
+                                </div>
+                              </div>
+                            </div>
+                          )}
                         </motion.div>
                       )}
                     </div>
@@ -472,7 +497,73 @@ export default function CreateApp() {
         onClose={() => setShowSetup(false)}
         mode={buildPath === "lovable" ? "lovable" : "claude"}
         onOpenClaude={handleSetupComplete}
+        githubAccountConnected={githubAuthed}
       />
+
+      {/* Mock GitHub OAuth dialog */}
+      {githubAuthOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm">
+          <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+            <div className="bg-[#24292f] px-5 py-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Github size={18} className="text-white" />
+                <span className="text-white font-semibold text-sm">GitHub</span>
+              </div>
+              <button onClick={() => setGithubAuthOpen(false)} className="text-white/50 hover:text-white transition-colors">
+                <X size={15} />
+              </button>
+            </div>
+            <div className="px-6 py-6 space-y-5">
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#24292f] flex items-center justify-center shadow">
+                    <Github size={19} className="text-white" />
+                  </div>
+                  <span className="text-gray-300 text-xl font-light">+</span>
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-pink-600 flex items-center justify-center shadow">
+                    <Asterisk size={16} className="text-white" />
+                  </div>
+                </div>
+                <h2 className="font-bold text-gray-900 text-base">Authorize Knack</h2>
+                <p className="text-sm text-gray-500 mt-1 leading-snug">
+                  Knack by Knack Technologies, Inc. wants to access your GitHub account.
+                </p>
+              </div>
+
+              <div className="border border-gray-200 rounded-xl divide-y divide-gray-100 bg-gray-50/50">
+                {[
+                  { label: "Repositories", detail: "Read and write access to your repositories" },
+                  { label: "Commit status", detail: "Read and write commit statuses" },
+                  { label: "Workflow", detail: "Update GitHub Actions workflow files" },
+                ].map((p) => (
+                  <div key={p.label} className="px-4 py-3 flex items-start gap-3">
+                    <CheckCircle2 size={13} className="text-green-500 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-semibold text-gray-800">{p.label}</div>
+                      <div className="text-[11px] text-gray-500 mt-0.5">{p.detail}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-2">
+                <Button
+                  className="w-full bg-[#2da44e] hover:bg-[#2c974b] text-white h-10 font-semibold text-sm"
+                  onClick={() => { setGithubAuthed(true); setGithubAuthOpen(false); }}
+                >
+                  Authorize Knack
+                </Button>
+                <Button variant="outline" className="w-full h-10 text-sm text-gray-700" onClick={() => setGithubAuthOpen(false)}>
+                  Cancel
+                </Button>
+              </div>
+              <p className="text-[11px] text-gray-400 text-center leading-relaxed">
+                Authorizing will redirect to <span className="font-mono text-gray-500">knack.com</span>. You can revoke access at any time in GitHub Settings.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

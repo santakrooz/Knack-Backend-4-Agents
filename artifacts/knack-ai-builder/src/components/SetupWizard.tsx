@@ -30,9 +30,10 @@ interface Props {
   onClose: () => void;
   onOpenClaude: (prompt: string) => void;
   mode?: "claude" | "lovable";
+  githubAccountConnected?: boolean;
 }
 
-export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claude" }: Props) {
+export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claude", githubAccountConnected = false }: Props) {
   const [phase, setPhase] = useState<Phase>("github");
   const [githubConnecting, setGithubConnecting] = useState(false);
   const [githubConnected, setGithubConnected] = useState(false);
@@ -127,10 +128,29 @@ export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claud
                   <Github size={20} className="text-white" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-gray-900 text-base">Connect your GitHub repository</h2>
-                  <p className="text-sm text-gray-500">Claude will commit your generated frontend code here automatically.</p>
+                  <h2 className="font-bold text-gray-900 text-base">
+                    {mode === "lovable"
+                      ? "Connect your Lovable GitHub repository"
+                      : "Connect your Claude Code GitHub repository"}
+                  </h2>
+                  <p className="text-sm text-gray-500">
+                    {mode === "lovable"
+                      ? "Knack will push your scaffold here, then Lovable imports and builds from it automatically."
+                      : "Knack commits your scaffold here. Claude Code reads it automatically via CLAUDE.md."}
+                  </p>
                 </div>
               </div>
+
+              {/* If GitHub account was already connected in step 3, show account badge */}
+              {githubAccountConnected && (
+                <div className="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-4 py-2.5">
+                  <CheckCircle2 size={15} className="text-green-500 shrink-0" />
+                  <div>
+                    <div className="text-xs font-semibold text-green-800">GitHub account connected — @mikeswindell</div>
+                    <div className="text-[11px] text-green-600">Select a repository below to continue</div>
+                  </div>
+                </div>
+              )}
 
               {!githubConnected ? (
                 <div className="space-y-3">
@@ -148,7 +168,9 @@ export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claud
                     </div>
                     <div className="flex items-center gap-2 text-xs text-gray-400">
                       <Shield size={11} className="text-green-500" />
-                      {mode === "lovable" ? "Lovable will import this repo and build from it automatically" : "Claude will create a branch and open a PR for each change"}
+                      {mode === "lovable"
+                        ? "Lovable will import this repo and build from it automatically"
+                        : "Claude Code will commit to feature branches and open PRs for each change"}
                     </div>
                   </div>
                   <Button
@@ -157,9 +179,9 @@ export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claud
                     disabled={githubConnecting}
                   >
                     {githubConnecting ? (
-                      <><Loader2 size={14} className="animate-spin" /> Connecting to GitHub…</>
+                      <><Loader2 size={14} className="animate-spin" /> Connecting to repo…</>
                     ) : (
-                      <><Github size={14} /> Connect to GitHub</>
+                      <><Github size={14} /> Connect to repo</>
                     )}
                   </Button>
                   <button
@@ -175,7 +197,11 @@ export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claud
                     <CheckCircle2 size={18} className="text-green-500 shrink-0" />
                     <div>
                       <div className="text-sm font-semibold text-green-800">Connected: {repoValue}</div>
-                      <div className="text-xs text-green-600">Default branch: main · Claude will push to feature branches</div>
+                      <div className="text-xs text-green-600">
+                        {mode === "lovable"
+                          ? "Default branch: main · Lovable will import and build from this repo"
+                          : "Default branch: main · Claude Code will push to feature branches"}
+                      </div>
                     </div>
                   </div>
                   <Button
