@@ -11,6 +11,9 @@ import PatientPortalLive from "@/pages/PatientPortalLive";
 import StaffSchedulingLive from "@/pages/StaffSchedulingLive";
 import KnackAIBuilder from "@/pages/KnackAIBuilder";
 import LovableAppBuilder from "@/pages/LovableAppBuilder";
+import AccountPage from "@/pages/AccountPage";
+import SecurityPage from "@/pages/SecurityPage";
+import BillingPage from "@/pages/BillingPage";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +22,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/create" component={CreateApp} />
+      <Route path="/account" component={AccountPage} />
+      <Route path="/security" component={SecurityPage} />
+      <Route path="/billing" component={BillingPage} />
       <Route path="/app/ai/:id/live" component={PatientPortalLive} />
       <Route path="/app/cc/:id/live" component={PatientPortalLive} />
       <Route path="/app/lovable/:id/live" component={PatientPortalLive} />
