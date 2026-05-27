@@ -834,8 +834,8 @@ export default function AppBuilder() {
                     {[
                       { name: "Epic EHR", description: "Sync patient records bi-directionally with Epic's clinical system", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#C8102E]", logoText: "Epic", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
                       { name: "Stripe", description: "Process co-pays and billing for appointments and services", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F6F9FC]", logoSlug: "stripe/635BFF" },
-                      { name: "Twilio", description: "Send appointment reminders and notifications via text message", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
-                      { name: "DocuSign", description: "Collect patient consent forms and HIPAA authorizations electronically", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", logoBg: "bg-[#F0F4FF]", logoSlug: "docusign/4C00FF" },
+                      { name: "Twilio", description: "Send appointment reminders and notifications via text message", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F22F46]", logoText: "Tw", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
+                      { name: "DocuSign", description: "Collect patient consent forms and HIPAA authorizations electronically", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", logoBg: "bg-[#4C00FF]", logoText: "DS", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
                     ].map((intg, i) => (
                       <Card key={i} className="border-gray-200 shadow-sm">
                         <CardContent className="pt-5 pb-5 px-5">

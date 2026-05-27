@@ -917,8 +917,8 @@ export default function ClassicAppBuilder() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     {[
-                      { name: "Twilio", description: "Send shift reminders and leave notifications to staff via SMS", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
-                      { name: "Microsoft Outlook", description: "Sync approved shifts and leave to staff Outlook calendars automatically", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F0F6FF]", logoSlug: "microsoftoutlook/0078D4" },
+                      { name: "Twilio", description: "Send shift reminders and leave notifications to staff via SMS", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F22F46]", logoText: "Tw", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
+                      { name: "Microsoft Outlook", description: "Sync approved shifts and leave to staff Outlook calendars automatically", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#0078D4]", logoText: "OL", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
                       { name: "ADP", description: "Export approved shifts directly to ADP for payroll processing", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", logoBg: "bg-[#CC0000]", logoText: "ADP", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
                     ].map((intg, i) => (
                       <Card key={i} className="border-gray-200 shadow-sm">
