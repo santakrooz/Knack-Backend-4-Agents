@@ -466,7 +466,7 @@ export default function AppBuilder() {
 
           {/* ── OVERVIEW ── */}
           {activeTab === "overview" && activeOverviewSection === "activity" && (
-            <div className="max-w-3xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xl font-bold text-gray-900">Activity</h2>
@@ -724,7 +724,7 @@ export default function AppBuilder() {
 
           {/* ── FRONTEND ── */}
           {activeTab === "frontend" && (
-            <div className="max-w-5xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6">
               <div className="flex items-center justify-between bg-white border rounded-xl px-5 py-4 shadow-sm">
                 <div className="flex items-center gap-3">
                   <div className="bg-purple-100 p-2 rounded-lg">
@@ -838,7 +838,7 @@ export default function AppBuilder() {
 
           {/* ── DATA & WORKFLOWS ── */}
           {activeTab === "data" && (
-            <div className="max-w-5xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6">
 
               {/* Tables */}
               {activeDataSection === "tables" && !activeTable && (
@@ -1382,7 +1382,7 @@ export default function AppBuilder() {
 
           {/* ── SETTINGS ── */}
           {activeTab === "settings" && (
-            <div className="max-w-2xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6">
               {[
                 {
                   section: "General",

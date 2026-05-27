@@ -1076,7 +1076,7 @@ export default function KnackAIBuilder() {
             )}
 
             {activeTab === "overview" && activeOverviewSection === "activity" && (
-              <div className="max-w-3xl mx-auto space-y-4">
+              <div className="max-w-4xl mx-auto space-y-6">
                 <h2 className="text-xl font-bold text-gray-900">Activity</h2>
                 <Card className="border-gray-200 shadow-sm">
                   <CardContent className="p-0">
@@ -1281,7 +1281,7 @@ export default function KnackAIBuilder() {
             )}
 
             {activeTab === "data" && activeDataSection === "api-keys" && (
-              <div className="max-w-3xl mx-auto space-y-6">
+              <div className="max-w-4xl mx-auto space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-bold text-gray-900">API Keys</h2>
@@ -1575,7 +1575,7 @@ export default function KnackAIBuilder() {
 
             {/* SETTINGS */}
             {activeTab === "settings" && (
-              <div className="max-w-3xl mx-auto space-y-6">
+              <div className="max-w-4xl mx-auto space-y-6">
                 <h2 className="text-xl font-bold text-gray-900">Settings</h2>
                 <Card className="border-gray-200 shadow-sm">
                   <CardHeader className="border-b"><CardTitle className="text-base text-gray-800">General</CardTitle></CardHeader>
