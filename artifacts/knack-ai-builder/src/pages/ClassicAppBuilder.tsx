@@ -540,8 +540,8 @@ export default function ClassicAppBuilder() {
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {[
-                      { name: "Twilio", desc: "SMS shift reminders", connected: true, logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
-                      { name: "Microsoft Outlook", desc: "Calendar sync", connected: true, logoBg: "bg-[#F0F6FF]", logoSlug: "microsoftoutlook/0078D4" },
+                      { name: "Twilio", desc: "SMS shift reminders", connected: true, logoBg: "bg-[#F22F46]", logoText: "Tw", logoTextColor: "text-white text-[9px] font-black" },
+                      { name: "Microsoft Outlook", desc: "Calendar sync", connected: true, logoBg: "bg-[#0078D4]", logoText: "OL", logoTextColor: "text-white text-[9px] font-black" },
                       { name: "GitHub", desc: "Source control", connected: true, logoBg: "bg-gray-900", logoSlug: "github/ffffff" },
                       { name: "ADP", desc: "Payroll export", connected: false, logoBg: "bg-gray-100", logoText: "ADP", logoTextColor: "text-gray-500 text-[9px] font-black" },
                     ].map((intg) => (

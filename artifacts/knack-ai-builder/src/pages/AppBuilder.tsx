@@ -458,9 +458,9 @@ export default function AppBuilder() {
                     {[
                       { name: "Epic EHR", desc: "Patient record sync", connected: true, logoBg: "bg-[#C8102E]", logoText: "Epic", logoTextColor: "text-white text-[9px] font-black" },
                       { name: "Stripe", desc: "Co-pay billing", connected: true, logoBg: "bg-[#F6F9FC]", logoSlug: "stripe/635BFF" },
-                      { name: "Twilio", desc: "SMS notifications", connected: true, logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
+                      { name: "Twilio", desc: "SMS notifications", connected: true, logoBg: "bg-[#F22F46]", logoText: "Tw", logoTextColor: "text-white text-[9px] font-black" },
                       { name: "GitHub", desc: "Source control", connected: true, logoBg: "bg-gray-900", logoSlug: "github/ffffff" },
-                      { name: "DocuSign", desc: "Consent forms", connected: false, logoBg: "bg-[#F0F4FF]", logoSlug: "docusign/4C00FF" },
+                      { name: "DocuSign", desc: "Consent forms", connected: false, logoBg: "bg-[#4C00FF]", logoText: "DS", logoTextColor: "text-white text-[9px] font-black" },
                     ].map((intg) => (
                       <div key={intg.name} className={`flex items-center gap-2.5 p-2.5 rounded-lg border ${intg.connected ? "border-gray-200 bg-white" : "border-dashed border-gray-200 bg-gray-50/50 opacity-60"}`}>
                         <div className={`rounded-lg ${intg.logoBg} w-8 h-8 flex items-center justify-center shrink-0`}>
