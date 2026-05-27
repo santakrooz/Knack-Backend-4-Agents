@@ -355,9 +355,11 @@ export default function AppBuilder() {
               </span>
               Live App Ready
             </div>
-            <Button variant="outline" className="border-gray-200 text-gray-700 bg-white shadow-sm" data-testid="button-view-live-app">
-              <MonitorPlay className="w-4 h-4 mr-2" /> View Live App
-            </Button>
+            <Link href="/app/cc/1/live">
+              <Button variant="outline" className="border-gray-200 text-gray-700 bg-white shadow-sm" data-testid="button-view-live-app">
+                <MonitorPlay className="w-4 h-4 mr-2" /> View Live App
+              </Button>
+            </Link>
           </div>
         </header>
 
@@ -556,7 +558,7 @@ export default function AppBuilder() {
                         <div className="space-y-3">
                           <div>
                             <div className="text-xs text-gray-500 mb-1">Production URL</div>
-                            <a href="#" className="text-sm font-medium text-blue-600 hover:underline">apps.knack.com/patient-portal</a>
+                            <Link href="/app/cc/1/live" className="text-sm font-medium text-blue-600 hover:underline">apps.knack.com/patient-portal</Link>
                           </div>
                           <div>
                             <div className="text-xs text-gray-500 mb-1">Last Deployed</div>
@@ -652,9 +654,11 @@ export default function AppBuilder() {
                   <div className="flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg font-medium">
                     <CheckCircle2 className="h-4 w-4" /> Deployed
                   </div>
-                  <Button variant="outline" size="sm" className="gap-2" data-testid="button-view-live">
-                    <MonitorPlay className="h-4 w-4" /> View Live App
-                  </Button>
+                  <Link href="/app/cc/1/live">
+                    <Button variant="outline" size="sm" className="gap-2" data-testid="button-view-live">
+                      <MonitorPlay className="h-4 w-4" /> View Live App
+                    </Button>
+                  </Link>
                   <Button size="sm" className="bg-[#111] hover:bg-[#222] text-white gap-2" data-testid="button-open-claude">
                     <Terminal className="h-4 w-4" /> Open in Claude Code
                   </Button>
@@ -1217,7 +1221,7 @@ export default function AppBuilder() {
                     <CardContent className="pt-4 space-y-3">
                       <div>
                         <div className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">URL</div>
-                        <a href="#" className="text-xs font-medium text-blue-600 hover:underline truncate block">{e.url}</a>
+                        <Link href={e.env === "Production" ? "/app/cc/1/live" : "#"} className="text-xs font-medium text-blue-600 hover:underline truncate block">{e.url}</Link>
                       </div>
                       <div>
                         <div className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Last Deploy</div>

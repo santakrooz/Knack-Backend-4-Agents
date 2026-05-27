@@ -7,6 +7,8 @@ import Dashboard from "@/pages/Dashboard";
 import CreateApp from "@/pages/CreateApp";
 import AppBuilder from "@/pages/AppBuilder";
 import ClassicAppBuilder from "@/pages/ClassicAppBuilder";
+import PatientPortalLive from "@/pages/PatientPortalLive";
+import StaffSchedulingLive from "@/pages/StaffSchedulingLive";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +17,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/create" component={CreateApp} />
+      <Route path="/app/cc/:id/live" component={PatientPortalLive} />
+      <Route path="/app/classic/:id/live" component={StaffSchedulingLive} />
       <Route path="/app/cc/:id" component={AppBuilder} />
       <Route path="/app/classic/:id" component={ClassicAppBuilder} />
       <Route path="/app/:id" component={AppBuilder} />

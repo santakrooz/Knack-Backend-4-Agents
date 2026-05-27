@@ -425,9 +425,11 @@ export default function ClassicAppBuilder() {
               </span>
               Live App Ready
             </div>
-            <Button variant="outline" className="border-gray-200 text-gray-700 bg-white shadow-sm" data-testid="button-view-live-classic">
-              <MonitorPlay className="w-4 h-4 mr-2" /> View Live App
-            </Button>
+            <Link href="/app/classic/2/live">
+              <Button variant="outline" className="border-gray-200 text-gray-700 bg-white shadow-sm" data-testid="button-view-live-classic">
+                <MonitorPlay className="w-4 h-4 mr-2" /> View Live App
+              </Button>
+            </Link>
           </div>
         </header>
 
@@ -612,7 +614,7 @@ export default function ClassicAppBuilder() {
                         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Live Environment</h4>
                         <div>
                           <div className="text-xs text-gray-500 mb-1">Production URL</div>
-                          <a href="#" className="text-sm font-medium text-blue-600 hover:underline">apps.knack.com/staff-scheduling</a>
+                          <Link href="/app/classic/2/live" className="text-sm font-medium text-blue-600 hover:underline">apps.knack.com/staff-scheduling</Link>
                         </div>
                         <div className="mt-3">
                           <div className="text-xs text-gray-500 mb-1">Last Published</div>
@@ -1385,15 +1387,17 @@ export default function ClassicAppBuilder() {
                   <CardContent className="pt-4 space-y-3">
                     <div>
                       <div className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">URL</div>
-                      <a href="#" className="text-xs font-medium text-blue-600 hover:underline truncate block">apps.knack.com/staff-scheduling</a>
+                      <Link href="/app/classic/2/live" className="text-xs font-medium text-blue-600 hover:underline truncate block">apps.knack.com/staff-scheduling</Link>
                     </div>
                     <div>
                       <div className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Last Published</div>
                       <div className="text-xs text-gray-700">Yesterday at 3:14 PM</div>
                     </div>
-                    <Button variant="outline" size="sm" className="w-full text-xs gap-1.5 mt-2">
-                      <ExternalLink className="h-3 w-3" /> Open
-                    </Button>
+                    <Link href="/app/classic/2/live">
+                      <Button variant="outline" size="sm" className="w-full text-xs gap-1.5 mt-2">
+                        <ExternalLink className="h-3 w-3" /> Open
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
 
