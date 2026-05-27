@@ -6,7 +6,8 @@ import {
   Home, AlertCircle, ArrowUpRight, MonitorPlay, Rocket, Settings2,
   Layers, FileJson, History, ScrollText, UserCog, Key, Link2, AlertTriangle,
   LayoutDashboard, Activity, Table, Lock, ArrowLeft, Terminal, Code2,
-  GitBranch, GitCommit, BookOpen, Cpu, Asterisk, ShieldCheck,
+  GitBranch, GitCommit, BookOpen, Cpu, Asterisk, ShieldCheck, Settings, Github,
+  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -1210,14 +1211,179 @@ export default function KnackAIBuilder() {
               </div>
             )}
 
-            {activeTab === "data" && (activeDataSection === "permissions" || activeDataSection === "integrations" || activeDataSection === "api-keys") && (
+            {activeTab === "data" && (activeDataSection === "permissions" || activeDataSection === "api-keys") && (
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">{activeDataSection === "permissions" ? "Permissions" : activeDataSection === "integrations" ? "Integrations" : "API Keys"}</h2>
+                <h2 className="text-xl font-bold text-gray-900 mb-4">{activeDataSection === "permissions" ? "Permissions" : "API Keys"}</h2>
                 <Card className="border-gray-200 shadow-sm p-8 flex items-center justify-center">
-                  <p className="text-sm text-gray-400">Configure {activeDataSection === "permissions" ? "object and field-level permissions per role" : activeDataSection === "integrations" ? "Albato-powered integrations (EHR, billing, scheduling)" : "API keys for external access"} here.</p>
+                  <p className="text-sm text-gray-400">Configure {activeDataSection === "permissions" ? "object and field-level permissions per role" : "API keys for external access"} here.</p>
                 </Card>
               </div>
             )}
+
+            {activeTab === "data" && activeDataSection === "integrations" && (() => {
+              type Intg = { logo: React.ReactNode; name: string; desc: string; connected: boolean; since?: string };
+              const IntgRow = ({ logo, name, desc, connected, since }: Intg) => (
+                <div className="flex items-center gap-4 px-5 py-3.5 border-b last:border-0 hover:bg-gray-50/60 transition-colors group">
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border border-gray-100 shadow-sm bg-white overflow-hidden">
+                    {logo}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-gray-900">{name}</span>
+                      {connected
+                        ? <span className="inline-flex items-center gap-1 text-[10px] font-medium text-green-700 bg-green-50 border border-green-200 rounded-full px-2 py-0.5"><span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" />Connected</span>
+                        : <span className="inline-flex items-center gap-1 text-[10px] font-medium text-gray-500 bg-gray-50 border border-gray-200 rounded-full px-2 py-0.5">Not connected</span>
+                      }
+                    </div>
+                    <div className="text-xs text-gray-400 truncate">{connected && since ? `Connected ${since} · ` : ""}{desc}</div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {!connected && <Button variant="outline" size="sm" className="text-xs h-7 px-3">Connect</Button>}
+                    <button className="w-7 h-7 flex items-center justify-center rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors" title={`Configure ${name}`}>
+                      <Settings size={14} />
+                    </button>
+                  </div>
+                </div>
+              );
+
+              const sections: Array<{ label: string; items: Intg[] }> = [
+                {
+                  label: "Healthcare",
+                  items: [
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#E31837"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">E</text></svg>,
+                      name: "Epic Systems",
+                      desc: "EHR patient records, scheduling & clinical data sync",
+                      connected: true, since: "Jan 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#003087"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="700" fill="white" fontFamily="Arial">HL7</text></svg>,
+                      name: "HL7 FHIR",
+                      desc: "FHIR R4 standard — interoperable health data exchange",
+                      connected: true, since: "Jan 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#00A3E0"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="700" fill="white" fontFamily="Arial">DS</text></svg>,
+                      name: "DrChrono",
+                      desc: "EHR, e-prescriptions and patient intake forms",
+                      connected: false,
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#F5A623"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="800" fill="white" fontFamily="Arial">ZH</text></svg>,
+                      name: "Zocdoc",
+                      desc: "Online appointment booking and patient intake",
+                      connected: false,
+                    },
+                  ],
+                },
+                {
+                  label: "Communications & Payments",
+                  items: [
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#F22F46"/><path d="M10 10h16v16H10z" fill="none"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">T</text></svg>,
+                      name: "Twilio",
+                      desc: "SMS appointment reminders, 2FA and patient alerts",
+                      connected: true, since: "Feb 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#1A82E2"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="700" fill="white" fontFamily="Arial">SG</text></svg>,
+                      name: "SendGrid",
+                      desc: "Transactional email — notifications, summaries, recalls",
+                      connected: true, since: "Feb 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#635BFF"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">S</text></svg>,
+                      name: "Stripe",
+                      desc: "Co-pay collection, billing portal and invoicing",
+                      connected: true, since: "Mar 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#003087"/><text x="18" y="25" textAnchor="middle" fontSize="9" fontWeight="700" fill="white" fontFamily="Arial">PayPal</text></svg>,
+                      name: "PayPal",
+                      desc: "Alternative payment method for patient billing",
+                      connected: false,
+                    },
+                  ],
+                },
+                {
+                  label: "Productivity & SaaS",
+                  items: [
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#4A154B"/><g transform="translate(8,8)"><rect x="0" y="8" width="4" height="9" rx="2" fill="#E01E5A"/><rect x="6" y="0" width="4" height="15" rx="2" fill="#36C5F0"/><rect x="12" y="5" width="4" height="12" rx="2" fill="#2EB67D"/><rect x="0" y="0" width="4" height="6" rx="2" fill="#ECB22E"/></g></svg>,
+                      name: "Slack",
+                      desc: "Staff alerts, on-call notifications and care team pings",
+                      connected: true, since: "Feb 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#0052CC"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="700" fill="white" fontFamily="Arial">SF</text></svg>,
+                      name: "Salesforce",
+                      desc: "Sync patient leads, referrals and provider CRM data",
+                      connected: false,
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#FF4A00"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">Z</text></svg>,
+                      name: "Zapier",
+                      desc: "Automate workflows across 6,000+ apps without code",
+                      connected: false,
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#0078D4"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="700" fill="white" fontFamily="Arial">M</text></svg>,
+                      name: "Microsoft Teams",
+                      desc: "Care team messaging and video telehealth sessions",
+                      connected: false,
+                    },
+                  ],
+                },
+                {
+                  label: "Developer & Infrastructure",
+                  items: [
+                    {
+                      logo: <div className="w-full h-full flex items-center justify-center bg-gray-900 rounded-lg"><Github size={18} className="text-white" /></div>,
+                      name: "GitHub",
+                      desc: "Source control, CI/CD and automated deployment triggers",
+                      connected: true, since: "Jan 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#FF9900"/><text x="18" y="25" textAnchor="middle" fontSize="10" fontWeight="800" fill="white" fontFamily="Arial">AWS</text></svg>,
+                      name: "AWS S3",
+                      desc: "HIPAA-compliant document and imaging file storage",
+                      connected: true, since: "Jan 2025",
+                    },
+                    {
+                      logo: <svg viewBox="0 0 36 36" className="w-6 h-6"><rect width="36" height="36" rx="6" fill="#4285F4"/><text x="18" y="25" textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="Arial">GCP</text></svg>,
+                      name: "Google Cloud",
+                      desc: "Cloud storage and Vision API for document scanning",
+                      connected: false,
+                    },
+                  ],
+                },
+              ];
+
+              return (
+                <div className="max-w-4xl mx-auto space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-900">Integrations</h2>
+                      <p className="text-sm text-gray-400 mt-0.5">6 connected · 9 available</p>
+                    </div>
+                    <Button variant="outline" size="sm" className="gap-1.5 text-xs">
+                      <ExternalLink size={13} /> Browse marketplace
+                    </Button>
+                  </div>
+                  {sections.map((sec) => (
+                    <Card key={sec.label} className="border-gray-200 shadow-sm overflow-hidden">
+                      <div className="px-5 py-2.5 bg-gray-50 border-b flex items-center justify-between">
+                        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{sec.label}</h3>
+                        <span className="text-[10px] text-gray-400">{sec.items.filter((i) => i.connected).length}/{sec.items.length} connected</span>
+                      </div>
+                      <div>
+                        {sec.items.map((item) => <IntgRow key={item.name} {...item} />)}
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              );
+            })()}
 
             {/* DEPLOYMENTS */}
             {activeTab === "deployments" && (
