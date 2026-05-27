@@ -208,8 +208,6 @@ function KnackAISidebar({
       { kind: "btn", icon: History, label: "Chat History" },
       { kind: "div" },
       { kind: "btn", icon: Layers, label: "Pages" },
-      { kind: "btn", icon: Zap, label: "Workflows" },
-      { kind: "btn", icon: Database, label: "Schema" },
       { kind: "div" },
       { kind: "btn", icon: Rocket, label: "Deployments", onClick: () => setActiveTab("deployments") },
       { kind: "btn", icon: Key, label: "Environment Vars" },
@@ -325,8 +323,6 @@ function KnackAISidebar({
             </SidebarSection>
             <SidebarSection label="Generated">
               <SidebarItem icon={Layers} label="Pages" badge="5" />
-              <SidebarItem icon={Zap} label="Workflows" badge="3" />
-              <SidebarItem icon={Database} label="Schema" badge="5" />
             </SidebarSection>
             <SidebarSection label="Build">
               <SidebarItem icon={Rocket} label="Deployments" onClick={() => setActiveTab("deployments")} />
@@ -879,25 +875,39 @@ export default function KnackAIBuilder() {
 
             {/* OVERVIEW */}
             {activeTab === "overview" && activeOverviewSection === "overview" && (
-              <div className="max-w-7xl mx-auto space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="max-w-7xl mx-auto space-y-5">
+
+                {/* Top row — 3 equal cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+                  {/* Data & Workflows */}
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="bg-gray-50/50 border-b pb-4">
-                      <CardTitle className="flex items-center text-base gap-2 text-gray-800"><Database className="h-4 w-4 text-gray-500" /> Data & Workflows</CardTitle>
+                    <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
+                      <CardTitle className="flex items-center text-sm gap-2 text-gray-800"><Database className="h-4 w-4 text-gray-500" /> Data & Workflows</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-4 space-y-3">
+                    <CardContent className="pt-3 px-4 pb-4 space-y-3">
                       <div>
-                        <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Schema</h4>
+                        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Schema</h4>
                         {[{ name: "Patients", n: "47 records" }, { name: "Appointments", n: "312 records" }, { name: "Staff", n: "18 records" }].map((t) => (
-                          <div key={t.name} className="flex items-center justify-between text-sm mb-1.5">
-                            <span className="flex items-center gap-2 text-gray-700"><Table className="h-3.5 w-3.5 text-gray-400" /> {t.name}</span>
-                            <span className="text-gray-400 text-xs">{t.n}</span>
+                          <div key={t.name} className="flex items-center justify-between mb-1">
+                            <span className="flex items-center gap-1.5 text-xs text-gray-700"><Table className="h-3 w-3 text-gray-400" /> {t.name}</span>
+                            <span className="text-gray-400 text-[10px]">{t.n}</span>
                           </div>
                         ))}
-                        <button className="text-xs text-primary font-medium mt-1 hover:underline" onClick={() => setActiveTab("data")}>View all 5 tables</button>
+                        <button className="text-[10px] text-primary font-medium mt-1 hover:underline" onClick={() => setActiveTab("data")}>View all 5 tables</button>
                       </div>
-                      <div className="border-t pt-3">
-                        <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Roles</h4>
+                      <div className="border-t pt-2.5">
+                        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Workflows</h4>
+                        {[{ name: "Appointment Reminder", trigger: "24h before" }, { name: "Refill Approval Chain", trigger: "On request" }, { name: "New Patient Welcome", trigger: "On signup" }].map((w) => (
+                          <div key={w.name} className="flex items-center justify-between mb-1">
+                            <span className="flex items-center gap-1.5 text-xs text-gray-700"><Zap className="h-3 w-3 text-yellow-500" /> {w.name}</span>
+                            <span className="text-gray-400 text-[10px]">{w.trigger}</span>
+                          </div>
+                        ))}
+                        <button className="text-[10px] text-primary font-medium mt-1 hover:underline" onClick={() => { setActiveDataSection("workflows"); setActiveTab("data"); }}>View all 5 workflows</button>
+                      </div>
+                      <div className="border-t pt-2.5">
+                        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Roles</h4>
                         <div className="flex gap-1.5 flex-wrap">
                           {[{ r: "Patients", c: "bg-blue-50 text-blue-700 border-blue-200" }, { r: "Staff", c: "bg-green-50 text-green-700 border-green-200" }, { r: "Admin", c: "bg-purple-50 text-purple-700 border-purple-200" }].map((x) => (
                             <span key={x.r} className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${x.c}`}>{x.r}</span>
@@ -907,43 +917,76 @@ export default function KnackAIBuilder() {
                     </CardContent>
                   </Card>
 
-                  <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="bg-gradient-to-br from-violet-50 to-pink-50 border-b pb-4">
-                      <CardTitle className="flex items-center text-base gap-2 text-violet-800"><Sparkles className="h-4 w-4 text-violet-500" /> Frontend (Knack AI)</CardTitle>
+                  {/* Frontend — mini app preview */}
+                  <Card className="border-gray-200 shadow-sm overflow-hidden">
+                    <CardHeader className="bg-gradient-to-br from-violet-50 to-pink-50 border-b pb-3 pt-4 px-4">
+                      <CardTitle className="flex items-center justify-between text-sm gap-2 text-violet-800">
+                        <span className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-violet-500" /> Frontend (Knack AI)</span>
+                        <button onClick={() => setActiveTab("frontend")} className="text-[10px] text-violet-600 font-semibold hover:underline flex items-center gap-1"><Sparkles size={10} /> Edit</button>
+                      </CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-4 space-y-3">
-                      <div className="space-y-2">
-                        {["Dashboard", "My Appointments", "My Prescriptions", "Refill Requests", "Messages"].map((p) => (
-                          <div key={p} className="flex items-center justify-between text-sm">
-                            <span className="flex items-center gap-2 text-gray-700"><Layers className="h-3.5 w-3.5 text-gray-400" />{p}</span>
-                            <CheckCircle2 size={13} className="text-green-500" />
-                          </div>
-                        ))}
+                    <CardContent className="p-0">
+                      {/* Mini browser chrome */}
+                      <div className="bg-gray-100 border-b px-3 py-1.5 flex items-center gap-2">
+                        <div className="flex gap-1"><div className="w-2 h-2 rounded-full bg-red-400" /><div className="w-2 h-2 rounded-full bg-yellow-400" /><div className="w-2 h-2 rounded-full bg-green-400" /></div>
+                        <div className="flex-1 bg-white rounded text-[9px] text-gray-400 px-2 py-0.5 truncate">apps.knack.com/patient-portal</div>
                       </div>
-                      <div className="border-t pt-3">
-                        <button onClick={() => setActiveTab("frontend")} className="text-xs text-violet-600 font-semibold hover:underline flex items-center gap-1">
-                          <Sparkles size={11} /> Open AI Chat
-                        </button>
+                      {/* Mini app content */}
+                      <div className="bg-white p-0 flex" style={{ height: 160 }}>
+                        {/* Sidebar */}
+                        <div className="w-24 bg-gray-50 border-r flex flex-col py-2 shrink-0">
+                          <div className="px-2 mb-2">
+                            <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center mb-0.5"><span className="text-white text-[7px] font-bold">AH</span></div>
+                            <div className="text-[7px] font-semibold text-gray-700 leading-tight">Acme Healthcare</div>
+                            <div className="text-[6px] text-gray-400">Patient Portal</div>
+                          </div>
+                          {[{ label: "Dashboard", active: true }, { label: "Appointments", active: false }, { label: "Prescriptions", active: false }, { label: "Refills", active: false }, { label: "Messages", active: false }].map((item) => (
+                            <div key={item.label} className={`mx-1.5 px-1.5 py-0.5 rounded text-[7px] mb-0.5 font-medium ${item.active ? "bg-blue-500 text-white" : "text-gray-500"}`}>{item.label}</div>
+                          ))}
+                        </div>
+                        {/* Main content */}
+                        <div className="flex-1 p-2 overflow-hidden">
+                          <div className="text-[8px] font-bold text-gray-800 mb-1">Welcome back, Sarah</div>
+                          <div className="text-[6px] text-gray-400 mb-2">Health summary — May 27, 2026</div>
+                          <div className="bg-red-50 border border-red-200 rounded px-1.5 py-1 mb-2 flex items-center gap-1">
+                            <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                            <span className="text-[6px] text-red-700 font-medium truncate">Refill needed: Atorvastatin 20mg</span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-1 mb-2">
+                            {[{ n: "2", l: "Appts" }, { n: "4", l: "Rx" }, { n: "1", l: "Messages" }].map((s) => (
+                              <div key={s.l} className="bg-gray-50 rounded p-1 text-center">
+                                <div className="text-[9px] font-bold text-gray-800">{s.n}</div>
+                                <div className="text-[6px] text-gray-400">{s.l}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="bg-blue-500 rounded p-1.5">
+                            <div className="text-[6px] font-semibold text-blue-100 uppercase tracking-wide mb-0.5">Next Appointment</div>
+                            <div className="text-[7px] font-bold text-white">Dr. Elena Reyes</div>
+                            <div className="text-[6px] text-blue-200">Internal Medicine · Jun 3</div>
+                          </div>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
 
+                  {/* Deployments */}
                   <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="bg-gray-50/50 border-b pb-4">
-                      <CardTitle className="flex items-center text-base gap-2 text-gray-800"><Rocket className="h-4 w-4 text-gray-500" /> Deployments</CardTitle>
+                    <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
+                      <CardTitle className="flex items-center text-sm gap-2 text-gray-800"><Rocket className="h-4 w-4 text-gray-500" /> Deployments</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-4 space-y-3">
+                    <CardContent className="pt-3 px-4 pb-4 space-y-3">
                       <div className="flex items-center gap-2 p-2.5 bg-green-50 rounded-lg border border-green-200">
                         <CheckCircle2 size={14} className="text-green-600 shrink-0" />
                         <div><div className="text-xs font-semibold text-green-800">Production — Live</div><div className="text-[10px] text-green-600">Deployed 2h ago</div></div>
                       </div>
-                      {[{ l: "Region", v: "US-East (HIPAA)" }, { l: "BAA", v: "Active" }, { l: "SSL", v: "Valid" }].map((r) => (
-                        <div key={r.l} className="flex items-center justify-between text-sm">
+                      {[{ l: "Region", v: "US-East (HIPAA)" }, { l: "BAA", v: "Active" }, { l: "SSL", v: "Valid" }, { l: "Uptime", v: "99.98%" }].map((r) => (
+                        <div key={r.l} className="flex items-center justify-between">
                           <span className="text-gray-500 text-xs">{r.l}</span><span className="font-medium text-gray-800 text-xs">{r.v}</span>
                         </div>
                       ))}
                       <Link href="/app/ai/1/live">
-                        <Button variant="outline" size="sm" className="w-full gap-1.5 mt-2 text-xs">
+                        <Button variant="outline" size="sm" className="w-full gap-1.5 mt-1 text-xs">
                           <MonitorPlay size={12} /> View Live App
                         </Button>
                       </Link>
@@ -951,18 +994,73 @@ export default function KnackAIBuilder() {
                   </Card>
                 </div>
 
+                {/* Second row — Pages + Integrations */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
+                      <CardTitle className="flex items-center justify-between text-sm text-gray-800">
+                        <span className="flex items-center gap-2"><Layers className="h-4 w-4 text-gray-500" /> Pages</span>
+                        <span className="text-[10px] font-normal text-gray-400">5 pages generated</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-3 px-4 pb-4">
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                        {[
+                          { name: "Dashboard", role: "All users" },
+                          { name: "My Appointments", role: "Patients" },
+                          { name: "My Prescriptions", role: "Patients" },
+                          { name: "Refill Requests", role: "Patients" },
+                          { name: "Messages", role: "All users" },
+                        ].map((p) => (
+                          <div key={p.name} className="flex items-center justify-between">
+                            <span className="flex items-center gap-1.5 text-xs text-gray-700"><CheckCircle2 size={11} className="text-green-500 shrink-0" />{p.name}</span>
+                            <span className="text-[10px] text-gray-400">{p.role}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <button className="text-[10px] text-primary font-medium mt-3 hover:underline" onClick={() => setActiveTab("frontend")}>Edit in Frontend tab</button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-gray-200 shadow-sm">
+                    <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
+                      <CardTitle className="flex items-center justify-between text-sm text-gray-800">
+                        <span className="flex items-center gap-2"><Plug className="h-4 w-4 text-gray-500" /> Integrations</span>
+                        <span className="text-[10px] font-normal text-gray-400">3 active</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-3 px-4 pb-4 space-y-2">
+                      {[
+                        { name: "Twilio SMS", desc: "Appointment reminders & alerts", status: "Active", sc: "bg-green-50 text-green-700 border-green-200" },
+                        { name: "SendGrid Email", desc: "Automated patient email workflows", status: "Active", sc: "bg-green-50 text-green-700 border-green-200" },
+                        { name: "Stripe Payments", desc: "Co-pay & billing portal", status: "Active", sc: "bg-green-50 text-green-700 border-green-200" },
+                      ].map((intg) => (
+                        <div key={intg.name} className="flex items-center justify-between py-1.5 border-b last:border-0">
+                          <div>
+                            <div className="text-xs font-medium text-gray-800">{intg.name}</div>
+                            <div className="text-[10px] text-gray-400">{intg.desc}</div>
+                          </div>
+                          <span className={`text-[9px] font-medium px-2 py-0.5 rounded-full border ${intg.sc}`}>{intg.status}</span>
+                        </div>
+                      ))}
+                      <button className="text-[10px] text-primary font-medium mt-1 hover:underline" onClick={() => { setActiveDataSection("integrations"); setActiveTab("data"); }}>Manage integrations</button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Recent Activity */}
                 <Card className="border-gray-200 shadow-sm">
-                  <CardHeader className="border-b pb-3">
-                    <CardTitle className="text-base text-gray-800 flex items-center gap-2"><Activity className="h-4 w-4 text-gray-500" /> Recent Activity</CardTitle>
+                  <CardHeader className="border-b pb-3 pt-4 px-4">
+                    <CardTitle className="text-sm text-gray-800 flex items-center gap-2"><Activity className="h-4 w-4 text-gray-500" /> Recent Activity</CardTitle>
                   </CardHeader>
                   <CardContent className="p-0">
                     {[
                       { icon: Sparkles, ib: "bg-violet-100", ic: "text-violet-600", title: "Appointment card updated via Knack AI", detail: 'UI change: blue card background + "Get Directions" button added', time: "Just now" },
                       { icon: Zap, ib: "bg-yellow-100", ic: "text-yellow-600", title: "Refill approval workflow added", detail: "Two-step physician approval chain configured", time: "1 min ago" },
                       { icon: Database, ib: "bg-blue-100", ic: "text-blue-600", title: "Schema updated — Refill Requests table", detail: "Added Approval Status, Reviewed By, Review Notes fields", time: "1 min ago" },
-                      { icon: CheckCircle2, ib: "bg-green-100", ic: "text-green-600", title: "App built and deployed by Knack AI", detail: "5 tables · 3 roles · 3 workflows · 5 pages generated", time: "4 min ago" },
+                      { icon: CheckCircle2, ib: "bg-green-100", ic: "text-green-600", title: "App built and deployed by Knack AI", detail: "5 tables · 3 roles · 5 workflows · 5 pages generated", time: "4 min ago" },
                     ].map((item, i) => (
-                      <div key={i} className="flex items-start gap-3 px-5 py-3.5 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                      <div key={i} className="flex items-start gap-3 px-5 py-3 border-b last:border-0 hover:bg-gray-50 transition-colors">
                         <div className={`${item.ib} p-2 rounded-full shrink-0`}><item.icon className={`h-3.5 w-3.5 ${item.ic}`} /></div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-gray-900">{item.title}</p>
