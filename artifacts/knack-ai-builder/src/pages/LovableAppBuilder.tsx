@@ -420,11 +420,6 @@ export default function LovableAppBuilder() {
                 <div className="flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg font-medium">
                   <CheckCircle2 className="h-4 w-4" /> Deployed
                 </div>
-                <Link href="/app/lovable/9/live">
-                  <Button variant="outline" size="sm" className="gap-2">
-                    <MonitorPlay className="h-4 w-4" /> View Live App
-                  </Button>
-                </Link>
                 <Button
                   size="sm"
                   className="gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
