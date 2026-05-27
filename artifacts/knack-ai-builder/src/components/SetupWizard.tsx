@@ -22,15 +22,17 @@ const BUILD_STEPS = [
   { label: "Generating API keys & MCP config", detail: "Read + write scopes" },
 ];
 
-const STEP_LABELS = ["Connect GitHub", "Build Backend", "Open in Claude"];
+const STEP_LABELS_CLAUDE = ["Connect GitHub", "Build Backend", "Open in Claude"];
+const STEP_LABELS_LOVABLE = ["Connect GitHub", "Build Backend", "Open in Lovable"];
 
 interface Props {
   open: boolean;
   onClose: () => void;
   onOpenClaude: (prompt: string) => void;
+  mode?: "claude" | "lovable";
 }
 
-export default function SetupWizard({ open, onClose, onOpenClaude }: Props) {
+export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claude" }: Props) {
   const [phase, setPhase] = useState<Phase>("github");
   const [githubConnecting, setGithubConnecting] = useState(false);
   const [githubConnected, setGithubConnected] = useState(false);
@@ -69,6 +71,7 @@ export default function SetupWizard({ open, onClose, onOpenClaude }: Props) {
   const CLAUDE_PROMPT =
     "Build the Patient Portal frontend. I need: Dashboard with health summary and upcoming appointments, My Appointments page with booking + reschedule, My Prescriptions with refill status tracking, Refill Requests flow connected to the Knack workflow, and a secure Messages page (PHI-compliant, no localStorage). Connect to the Knack backend using the MCP. Stack: React + TypeScript + Tailwind CSS + shadcn/ui.";
 
+  const STEP_LABELS = mode === "lovable" ? STEP_LABELS_LOVABLE : STEP_LABELS_CLAUDE;
   const phaseIndex = phase === "github" ? 0 : phase === "building" ? 1 : 2;
 
   if (!open) return null;
@@ -78,14 +81,16 @@ export default function SetupWizard({ open, onClose, onOpenClaude }: Props) {
       <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
 
         {/* Header */}
-        <div className="bg-gradient-to-r from-gray-900 to-gray-800 px-6 py-4 flex items-center justify-between">
+        <div className={`px-6 py-4 flex items-center justify-between ${mode === "lovable" ? "bg-gradient-to-r from-pink-600 to-violet-700" : "bg-gradient-to-r from-gray-900 to-gray-800"}`}>
           <div className="flex items-center gap-3">
             <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center">
               <Asterisk size={15} className="text-white" />
             </div>
-            <span className="text-white font-semibold text-sm">Knack for Claude — Setup</span>
+            <span className="text-white font-semibold text-sm">
+              {mode === "lovable" ? "Knack for Lovable — Setup" : "Knack for Claude — Setup"}
+            </span>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+          <button onClick={onClose} className="text-white/60 hover:text-white transition-colors">
             <X size={16} />
           </button>
         </div>
@@ -295,21 +300,33 @@ export default function SetupWizard({ open, onClose, onOpenClaude }: Props) {
               </div>
 
               {/* CTAs */}
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  className="flex-1 gap-2 border-gray-200 text-gray-700 hover:bg-gray-50"
-                  onClick={onClose}
-                >
-                  <Github size={14} /> View on GitHub
-                </Button>
-                <Button
-                  className="flex-1 bg-gray-900 hover:bg-gray-800 text-white gap-2"
-                  onClick={() => onOpenClaude(CLAUDE_PROMPT)}
-                >
-                  <MonitorPlay size={14} /> Preview Claude session
-                </Button>
-              </div>
+              {mode === "claude" ? (
+                <div className="flex gap-2">
+                  <Button variant="outline" className="flex-1 gap-2 border-gray-200 text-gray-700 hover:bg-gray-50" onClick={onClose}>
+                    <Github size={14} /> View on GitHub
+                  </Button>
+                  <Button className="flex-1 bg-gray-900 hover:bg-gray-800 text-white gap-2" onClick={() => onOpenClaude(CLAUDE_PROMPT)}>
+                    <MonitorPlay size={14} /> Preview Claude session
+                  </Button>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <p className="text-[11px] text-gray-400 leading-relaxed">
+                    No terminal needed — Lovable runs entirely in your browser. Clicking below imports your repo and connects to your Knack backend automatically via <span className="font-mono text-gray-500">KNACK.md</span>.
+                  </p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" className="flex-1 gap-2 border-gray-200 text-gray-700 hover:bg-gray-50" onClick={onClose}>
+                      <Github size={14} /> View on GitHub
+                    </Button>
+                    <Button
+                      className="flex-1 gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
+                      onClick={() => onOpenClaude(CLAUDE_PROMPT)}
+                    >
+                      <MonitorPlay size={14} /> Open in Lovable
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

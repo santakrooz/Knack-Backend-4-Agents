@@ -5,10 +5,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3, Sparkles, Shield, Zap, Globe } from "lucide-react";
+import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3, Sparkles, Shield, Zap, Globe, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-type BuildPath = "knack-ai" | "claude" | "classic" | null;
+type BuildPath = "knack-ai" | "claude" | "lovable" | "classic" | null;
 
 export default function CreateApp() {
   const [, setLocation] = useLocation();
@@ -27,6 +27,8 @@ export default function CreateApp() {
       setLocation("/app/classic/2");
     } else if (buildPath === "claude") {
       setLocation("/app/cc/1");
+    } else if (buildPath === "lovable") {
+      setLocation("/app/lovable/9");
     } else {
       setLocation("/app/ai/1");
     }
@@ -36,6 +38,8 @@ export default function CreateApp() {
     ? "bg-gradient-to-br from-violet-600 to-pink-600"
     : buildPath === "claude"
     ? "bg-purple-600"
+    : buildPath === "lovable"
+    ? "bg-gradient-to-br from-pink-600 to-violet-600"
     : "bg-primary";
 
   return (
@@ -177,8 +181,8 @@ export default function CreateApp() {
                     </div>
                   </motion.div>
 
-                  {/* Cards 2 & 3: side by side */}
-                  <div className="grid md:grid-cols-2 gap-4">
+                  {/* Cards 2, 3 & 4: three columns */}
+                  <div className="grid md:grid-cols-3 gap-4">
 
                     {/* Card 2: Knack for Claude */}
                     <motion.div
@@ -214,7 +218,41 @@ export default function CreateApp() {
                       </div>
                     </motion.div>
 
-                    {/* Card 3: Knack Classic */}
+                    {/* Card 3: Knack for Lovable */}
+                    <motion.div
+                      whileHover={{ y: -2 }}
+                      className={`relative p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col bg-white overflow-hidden ${
+                        buildPath === "lovable"
+                          ? "border-pink-500 shadow-[0_8px_30px_rgb(236,72,153,0.15)] ring-1 ring-pink-500/50"
+                          : "border-gray-200 hover:border-pink-300 shadow-sm hover:shadow-md"
+                      }`}
+                      onClick={() => setBuildPath("lovable")}
+                    >
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-pink-500 to-violet-600 text-white flex items-center justify-center shrink-0">
+                          <Wand2 size={20} />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-lg font-bold text-gray-900 mb-0.5">Knack for Lovable</h3>
+                          <p className="text-pink-600 text-sm font-medium">Lovable + Knack Backend</p>
+                        </div>
+                        {buildPath === "lovable" && <CheckCircle2 className="h-5 w-5 text-pink-600 shrink-0" />}
+                      </div>
+                      <p className="text-gray-600 text-sm mb-4 flex-1">
+                        Use Lovable's browser-based AI editor to build a React frontend. Knack provides the HIPAA-compliant backend via GitHub. No terminal needed — build and ship entirely from your browser.
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        <span className="px-2 py-0.5 bg-pink-50 text-pink-700 rounded text-xs font-medium">Browser-based</span>
+                        <span className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium">React + Tailwind</span>
+                        <span className="px-2 py-0.5 bg-green-50 text-green-700 rounded text-xs font-medium">HIPAA hosted</span>
+                        <span className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">GitHub sync</span>
+                      </div>
+                      <div className="pt-3 border-t border-gray-100 text-xs text-gray-500 font-medium">
+                        Best for: Developers who prefer a visual AI editor over the terminal
+                      </div>
+                    </motion.div>
+
+                    {/* Card 4: Knack Classic */}
                     <motion.div
                       whileHover={{ y: -2 }}
                       className={`relative p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col bg-white overflow-hidden ${
@@ -275,8 +313,13 @@ export default function CreateApp() {
                 className="bg-white rounded-2xl shadow-lg border p-8 md:p-12 mx-auto max-w-2xl"
               >
                 <div className="text-center mb-8">
-                  <div className={`inline-flex items-center justify-center p-3 rounded-full mb-4 ${buildPath === "knack-ai" ? "bg-violet-100 text-violet-600" : buildPath === "claude" ? "bg-purple-100 text-purple-600" : "bg-primary/10 text-primary"}`}>
-                    {buildPath === "knack-ai" ? <Sparkles size={28} /> : buildPath === "claude" ? <Terminal size={28} /> : <LayoutGrid size={28} />}
+                  <div className={`inline-flex items-center justify-center p-3 rounded-full mb-4 ${
+                    buildPath === "knack-ai" ? "bg-violet-100 text-violet-600" :
+                    buildPath === "claude" ? "bg-purple-100 text-purple-600" :
+                    buildPath === "lovable" ? "bg-pink-100 text-pink-600" :
+                    "bg-primary/10 text-primary"
+                  }`}>
+                    {buildPath === "knack-ai" ? <Sparkles size={28} /> : buildPath === "claude" ? <Terminal size={28} /> : buildPath === "lovable" ? <Wand2 size={28} /> : <LayoutGrid size={28} />}
                   </div>
                   <h1 className="text-3xl font-bold text-gray-900 mb-3">Set Up Your Project</h1>
                   <p className="text-gray-500 text-lg">Just a few final details to get started.</p>
@@ -320,14 +363,18 @@ export default function CreateApp() {
                     </div>
                   )}
 
-                  {buildPath === "claude" && (
+                  {(buildPath === "claude" || buildPath === "lovable") && (
                     <div className="border rounded-xl p-6 bg-gray-50/50 space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="space-y-1">
                           <Label className="text-base font-semibold text-gray-900 flex items-center gap-2">
-                            Connect GitHub <span className="bg-purple-100 text-purple-700 text-[10px] uppercase px-1.5 py-0.5 rounded font-bold">Recommended</span>
+                            Connect GitHub <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded font-bold ${buildPath === "lovable" ? "bg-pink-100 text-pink-700" : "bg-purple-100 text-purple-700"}`}>Required</span>
                           </Label>
-                          <p className="text-sm text-gray-500">Keep your AI-generated frontend in sync.</p>
+                          <p className="text-sm text-gray-500">
+                            {buildPath === "lovable"
+                              ? "Knack commits your scaffold to GitHub, then Lovable imports and builds from it."
+                              : "Keep your AI-generated frontend in sync with Knack."}
+                          </p>
                         </div>
                         <Switch checked={connectGithub} onCheckedChange={setConnectGithub} />
                       </div>
@@ -338,7 +385,9 @@ export default function CreateApp() {
                           className="pt-4 border-t border-gray-200"
                         >
                           <p className="text-sm text-gray-600 mb-4">
-                            GitHub keeps your Claude Code frontend in sync with your Knack app. Claude Code commits changes, and Knack deploys from your repo automatically.
+                            {buildPath === "lovable"
+                              ? "Knack will push KNACK.md, knack.config.json, and a React scaffold to your repo. Lovable imports the repo and starts building immediately."
+                              : "GitHub keeps your Claude Code frontend in sync with your Knack app. Claude Code commits changes, and Knack deploys from your repo automatically."}
                           </p>
                           <Button variant="outline" className="w-full h-11 bg-white hover:bg-gray-50 text-gray-900">
                             <Github className="mr-2 h-5 w-5" />

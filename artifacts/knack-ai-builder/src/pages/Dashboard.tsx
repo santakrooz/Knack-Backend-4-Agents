@@ -29,17 +29,20 @@ const mockApps = [
   { id: "6", name: "Student Certification Tracker", records: "600", storage: "8 MB", tasks: "450", description: "CPR and training certifications", type: "classic" },
   { id: "7", name: "Seminar Registration System", records: "2,100", storage: "40 MB", tasks: "5,000", description: "Hospital event registrations", type: "claude-code" },
   { id: "8", name: "Vacation Rental Manager", records: "150", storage: "22 MB", tasks: "800", description: "Corporate housing management", type: "classic" },
+  { id: "9", name: "Patient Intake Portal", records: "512", storage: "18 MB", tasks: "3,200", description: "Digital intake forms and onboarding", type: "lovable" },
 ];
 
 function appPath(app: typeof mockApps[0]) {
   if (app.type === "ai") return `/app/ai/${app.id}`;
   if (app.type === "claude-code") return `/app/cc/${app.id}`;
+  if (app.type === "lovable") return `/app/lovable/${app.id}`;
   return `/app/classic/${app.id}`;
 }
 
 function livePath(app: typeof mockApps[0]) {
   if (app.type === "ai") return `/app/ai/${app.id}/live`;
   if (app.type === "claude-code") return `/app/cc/${app.id}/live`;
+  if (app.type === "lovable") return `/app/lovable/${app.id}/live`;
   return `/app/classic/${app.id}/live`;
 }
 
@@ -55,6 +58,13 @@ function TypeBadge({ type }: { type: string }) {
     return (
       <Badge variant="secondary" className="bg-purple-100 text-purple-700 hover:bg-purple-100 border-purple-200 border text-[10px] px-1.5 py-0">
         Knack for Claude
+      </Badge>
+    );
+  }
+  if (type === "lovable") {
+    return (
+      <Badge variant="secondary" className="bg-pink-100 text-pink-700 hover:bg-pink-100 border-pink-200 border text-[10px] px-1.5 py-0">
+        Knack for Lovable
       </Badge>
     );
   }
