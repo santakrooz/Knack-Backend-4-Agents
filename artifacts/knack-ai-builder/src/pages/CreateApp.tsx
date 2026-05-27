@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3, Sparkles, Shield, Zap, Globe, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import SetupWizard from "@/components/SetupWizard";
 
 type BuildPath = "knack-ai" | "claude" | "lovable" | "classic" | null;
 
@@ -18,6 +19,7 @@ export default function CreateApp() {
   const [appName, setAppName] = useState("Patient Portal");
   const [connectGithub, setConnectGithub] = useState(true);
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
+  const [showSetup, setShowSetup] = useState(false);
 
   const nextStep = () => setStep(s => Math.min(3, s + 1));
   const prevStep = () => setStep(s => Math.max(1, s - 1));
@@ -26,11 +28,20 @@ export default function CreateApp() {
     if (buildPath === "classic") {
       setLocation("/app/classic/2");
     } else if (buildPath === "claude") {
-      setLocation("/app/cc/1");
+      setShowSetup(true);
     } else if (buildPath === "lovable") {
-      setLocation("/app/lovable/9");
+      setShowSetup(true);
     } else {
       setLocation("/app/ai/1");
+    }
+  };
+
+  const handleSetupComplete = (_prompt: string) => {
+    setShowSetup(false);
+    if (buildPath === "lovable") {
+      setLocation("/app/lovable/9?sim=1");
+    } else {
+      setLocation("/app/cc/1?sim=1");
     }
   };
 
@@ -43,6 +54,7 @@ export default function CreateApp() {
     : "bg-primary";
 
   return (
+    <>
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <header className="h-16 border-b bg-white flex items-center px-6 sticky top-0 z-10">
         <div className="flex items-center gap-2 text-primary cursor-pointer" onClick={() => setLocation("/")}>
@@ -455,5 +467,12 @@ export default function CreateApp() {
         </div>
       </main>
     </div>
+      <SetupWizard
+        open={showSetup}
+        onClose={() => setShowSetup(false)}
+        mode={buildPath === "lovable" ? "lovable" : "claude"}
+        onOpenClaude={handleSetupComplete}
+      />
+    </>
   );
 }

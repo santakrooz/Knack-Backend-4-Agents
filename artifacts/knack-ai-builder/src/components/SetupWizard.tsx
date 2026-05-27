@@ -148,7 +148,7 @@ export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claud
                     </div>
                     <div className="flex items-center gap-2 text-xs text-gray-400">
                       <Shield size={11} className="text-green-500" />
-                      Claude will create a branch and open a PR for each change
+                      {mode === "lovable" ? "Lovable will import this repo and build from it automatically" : "Claude will create a branch and open a PR for each change"}
                     </div>
                   </div>
                   <Button
@@ -162,6 +162,12 @@ export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claud
                       <><Github size={14} /> Connect to GitHub</>
                     )}
                   </Button>
+                  <button
+                    className="w-full text-xs text-gray-400 hover:text-gray-600 transition-colors py-1"
+                    onClick={() => setPhase("building")}
+                  >
+                    Skip for now — connect GitHub later
+                  </button>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -226,7 +232,7 @@ export default function SetupWizard({ open, onClose, onOpenClaude, mode = "claud
                     className="w-full bg-gray-900 hover:bg-gray-800 text-white gap-2"
                     onClick={() => setPhase("ready")}
                   >
-                    Continue to Claude <ArrowRight size={14} />
+                    {mode === "lovable" ? "Continue to Lovable" : "Continue to Claude"} <ArrowRight size={14} />
                   </Button>
                 </div>
               )}

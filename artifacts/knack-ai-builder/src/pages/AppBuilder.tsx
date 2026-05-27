@@ -423,6 +423,12 @@ export default function AppBuilder() {
     setClaudeInitialPrompt(prompt);
     setClaudeModalOpen(true);
   };
+
+  React.useEffect(() => {
+    if (!window.location.search.includes("sim=1")) return;
+    const timer = setTimeout(() => setClaudeModalOpen(true), 400);
+    return () => clearTimeout(timer);
+  }, []);
   const [hipaaEnabled, setHipaaEnabled] = useState(true);
   const [activeDataSection, setActiveDataSection] = useState<DataSection>("tables");
   const [activeOverviewSection, setActiveOverviewSection] = useState<OverviewSection>("overview");

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,12 @@ export default function LovableAppBuilder() {
     setLovablePrompt(prompt);
     setLovableOpen(true);
   };
+
+  useEffect(() => {
+    if (!window.location.search.includes("sim=1")) return;
+    const timer = setTimeout(() => setLovableOpen(true), 400);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <AppLayout>
