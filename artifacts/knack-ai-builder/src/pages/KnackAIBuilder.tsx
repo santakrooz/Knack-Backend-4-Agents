@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { AppLayout } from "@/components/layout/AppLayout";
+import { AppLayout, useSidebar } from "@/components/layout/AppLayout";
 import { Switch } from "@/components/ui/switch";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -178,6 +178,38 @@ function KnackAISidebar({
   activeOverviewSection: OverviewSection; setActiveOverviewSection: (s: OverviewSection) => void;
   activeTable: string | null; setActiveTable: (t: string | null) => void;
 }) {
+  const { collapsed } = useSidebar();
+
+  const tabIcons: Array<{ icon: React.ElementType; label: string; tab: Tab }> = [
+    { icon: LayoutDashboard, label: "Overview", tab: "overview" },
+    { icon: Database, label: "Data & Workflows", tab: "data" },
+    { icon: Sparkles, label: "Frontend (Knack AI)", tab: "frontend" },
+    { icon: Rocket, label: "Deployments", tab: "deployments" },
+    { icon: Settings2, label: "Settings", tab: "settings" },
+  ];
+
+  if (collapsed) {
+    return (
+      <div className="flex flex-col items-center gap-1 py-3 px-1.5 flex-1">
+        <Link href="/">
+          <button title="All Apps" className="w-9 h-9 flex items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors">
+            <ArrowLeft size={16} />
+          </button>
+        </Link>
+        <div className="w-6 h-6 rounded bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center my-1">
+          <Sparkles size={11} className="text-white" />
+        </div>
+        <div className="my-1 w-5 border-t border-gray-200" />
+        {tabIcons.map(({ icon: Icon, label, tab }) => (
+          <button key={tab} title={label} onClick={() => setActiveTab(tab)}
+            className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${activeTab === tab ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"}`}>
+            <Icon size={17} />
+          </button>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col flex-1 overflow-hidden">
       <div className="px-3 pt-4 pb-2 shrink-0">

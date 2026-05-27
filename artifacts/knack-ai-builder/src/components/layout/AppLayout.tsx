@@ -70,8 +70,11 @@ export function AppLayout({ children, sidebarContent, initialCollapsed = false }
 
           {/* Content area */}
           <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
-            {collapsed ? (
-              /* ── Collapsed: icon-only strip ── */
+            {sidebarContent ? (
+              /* ── Custom sidebar: handles both collapsed and expanded itself ── */
+              sidebarContent
+            ) : collapsed ? (
+              /* ── Collapsed default: icon-only strip ── */
               <div className="flex flex-col items-center gap-1 py-4 px-1.5">
                 {defaultSidebarLinks.map((link) => {
                   const isActive = location === link.href || (location.startsWith("/app") && link.href === "/");
@@ -98,10 +101,8 @@ export function AppLayout({ children, sidebarContent, initialCollapsed = false }
                 ))}
               </div>
             ) : (
-              /* ── Expanded: full content ── */
-              sidebarContent ? (
-                sidebarContent
-              ) : (
+              /* ── Expanded default nav ── */
+              (
                 <div className="flex flex-col gap-8 py-6 px-4 flex-1">
                   <nav className="space-y-1">
                     {defaultSidebarLinks.map((link) => {
