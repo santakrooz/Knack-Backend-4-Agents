@@ -7,12 +7,14 @@ import {
   Wand2, Github, CheckCircle2, Database, Zap, Shield, Users,
   Key, MonitorPlay, Settings, BarChart3, Globe, Bell, Search,
   RefreshCw, ExternalLink, ChevronRight, Layers, FileCode2,
-  Lock, Activity,
+  Lock, Activity, Rocket, History, GitBranch, ShieldCheck, AlertTriangle,
 } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
 import SetupWizard from "@/components/SetupWizard";
 import LovableModal from "@/components/LovableModal";
 
-const TABS = ["Overview", "Data", "Frontend", "Settings"] as const;
+const TABS = ["Overview", "Data", "Frontend", "Deployments", "Settings"] as const;
 type Tab = typeof TABS[number];
 
 const LOVABLE_PROMPT =
@@ -311,6 +313,118 @@ export default function LovableAppBuilder() {
                 ))}
               </div>
             </div>
+          </div>
+        )}
+
+        {/* ── Deployments ── */}
+        {activeTab === "Deployments" && (
+          <div className="max-w-4xl mx-auto space-y-6">
+            <div className="flex items-center justify-between bg-white border rounded-xl px-5 py-4 shadow-sm">
+              <div className="flex items-center gap-3">
+                <div className="bg-pink-50 p-2 rounded-lg">
+                  <Rocket className="h-5 w-5 text-pink-600" />
+                </div>
+                <div>
+                  <div className="font-semibold text-gray-900 text-base">Deployments</div>
+                  <div className="text-xs text-gray-500">HIPAA-compliant · Knack hosted</div>
+                </div>
+              </div>
+              <Button className="gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0">
+                Deploy Now <Rocket className="h-4 w-4" />
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
+              {[
+                { env: "Production", icon: Globe, iconClass: "text-green-600", iconBg: "bg-green-50", url: "apps.knack.com/patient-intake-portal", status: "Live", statusClass: "bg-green-50 text-green-700 border-green-200", lastDeploy: "1 hour ago via Lovable", commit: "a3f8c12" },
+                { env: "Staging", icon: GitBranch, iconClass: "text-blue-600", iconBg: "bg-blue-50", url: "staging.knack.com/patient-intake-portal", status: "Live", statusClass: "bg-blue-50 text-blue-700 border-blue-200", lastDeploy: "2 hours ago via Lovable", commit: "f7b3e29" },
+              ].map((e, i) => (
+                <Card key={i} className="col-span-1 border-gray-200 shadow-sm">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                        <div className={`${e.iconBg} p-1.5 rounded-md`}>
+                          <e.icon className={`h-4 w-4 ${e.iconClass}`} />
+                        </div>
+                        {e.env}
+                      </CardTitle>
+                      <Badge className={`text-xs border ${e.statusClass}`}>{e.status}</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-4 space-y-3">
+                    <div>
+                      <div className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">URL</div>
+                      <Link href={e.env === "Production" ? "/app/lovable/9/live" : "#"} className="text-xs font-medium text-blue-600 hover:underline truncate block">{e.url}</Link>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Last Deploy</div>
+                      <div className="text-xs text-gray-700">{e.lastDeploy}</div>
+                      <div className="font-mono text-[10px] text-gray-400 mt-0.5">{e.commit}</div>
+                    </div>
+                    <Button variant="outline" size="sm" className="w-full text-xs gap-1.5 mt-2">
+                      <ExternalLink className="h-3 w-3" /> Open
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+              <Card className="col-span-1 border-gray-200 shadow-sm">
+                <CardHeader className="bg-gray-50/50 border-b pb-4">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                      <div className="bg-green-50 p-1.5 rounded-md">
+                        <ShieldCheck className="h-4 w-4 text-green-600" />
+                      </div>
+                      HIPAA Compliant
+                    </CardTitle>
+                    <Switch defaultChecked />
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-4 space-y-2.5">
+                  {[
+                    "AWS HIPAA-eligible infrastructure",
+                    "Business Associate Agreement (BAA)",
+                    "ePHI encrypted at rest and in transit",
+                    "Audit logging enabled",
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-2 text-xs text-gray-600">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                      {item}
+                    </div>
+                  ))}
+                  <button className="text-xs text-pink-600 font-medium pt-1 hover:underline block">View Audit Log</button>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-gray-200 shadow-sm">
+              <CardHeader className="bg-gray-50/50 border-b pb-4">
+                <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                  <History className="h-4 w-4" /> Deploy History
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                {[
+                  { commit: "a3f8c12", message: "Added Appointments booking flow with provider selection", env: "Production", time: "1 hour ago", by: "Lovable" },
+                  { commit: "f7b3e29", message: "Built Patient Intake multi-step form with insurance verification", env: "Staging", time: "3 hours ago", by: "Lovable" },
+                  { commit: "9c4d1f7", message: "Connected Prescriptions page to Knack refill workflow", env: "Production", time: "5 hours ago", by: "Lovable" },
+                  { commit: "a3f8c12", message: "Initial scaffold: Patient Intake Portal frontend", env: "Production", time: "1 day ago", by: "Knack AI" },
+                ].map((d, i) => (
+                  <div key={i} className="flex items-center gap-4 px-5 py-3.5 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                    <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm font-medium text-gray-900 truncate">{d.message}</div>
+                      <div className="text-xs text-gray-400 flex items-center gap-2 mt-0.5">
+                        <span className="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-[10px]">{d.commit}</span>
+                        <span>{d.by}</span>
+                        <span>·</span>
+                        <span>{d.time}</span>
+                      </div>
+                    </div>
+                    <Badge variant="outline" className="text-xs shrink-0">{d.env}</Badge>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
           </div>
         )}
 
