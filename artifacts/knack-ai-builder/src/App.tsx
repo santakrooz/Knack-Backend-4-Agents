@@ -9,6 +9,7 @@ import AppBuilder from "@/pages/AppBuilder";
 import ClassicAppBuilder from "@/pages/ClassicAppBuilder";
 import PatientPortalLive from "@/pages/PatientPortalLive";
 import StaffSchedulingLive from "@/pages/StaffSchedulingLive";
+import KnackAIBuilder from "@/pages/KnackAIBuilder";
 
 const queryClient = new QueryClient();
 
@@ -17,8 +18,10 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/create" component={CreateApp} />
+      <Route path="/app/ai/:id/live" component={PatientPortalLive} />
       <Route path="/app/cc/:id/live" component={PatientPortalLive} />
       <Route path="/app/classic/:id/live" component={StaffSchedulingLive} />
+      <Route path="/app/ai/:id" component={KnackAIBuilder} />
       <Route path="/app/cc/:id" component={AppBuilder} />
       <Route path="/app/classic/:id" component={ClassicAppBuilder} />
       <Route path="/app/:id" component={AppBuilder} />

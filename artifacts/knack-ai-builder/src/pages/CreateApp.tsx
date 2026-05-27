@@ -5,14 +5,16 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3 } from "lucide-react";
+import { Asterisk, RefreshCw, Terminal, LayoutGrid, ArrowLeft, Github, CheckCircle2, FileText, Users, BarChart3, Sparkles, Shield, Zap, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+type BuildPath = "knack-ai" | "claude" | "classic" | null;
 
 export default function CreateApp() {
   const [, setLocation] = useLocation();
   const [step, setStep] = useState(1);
   const [description, setDescription] = useState("");
-  const [buildPath, setBuildPath] = useState<"claude" | "classic" | null>(null);
+  const [buildPath, setBuildPath] = useState<BuildPath>(null);
   const [appName, setAppName] = useState("Patient Portal");
   const [connectGithub, setConnectGithub] = useState(true);
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
@@ -23,10 +25,18 @@ export default function CreateApp() {
   const handleCreate = () => {
     if (buildPath === "classic") {
       setLocation("/app/classic/2");
-    } else {
+    } else if (buildPath === "claude") {
       setLocation("/app/cc/1");
+    } else {
+      setLocation("/app/ai/1");
     }
   };
+
+  const modeColor = buildPath === "knack-ai"
+    ? "bg-gradient-to-br from-violet-600 to-pink-600"
+    : buildPath === "claude"
+    ? "bg-purple-600"
+    : "bg-primary";
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -46,10 +56,10 @@ export default function CreateApp() {
       </header>
 
       <main className="flex-1 flex items-center justify-center p-6">
-        <div className="w-full max-w-4xl">
+        <div className="w-full max-w-5xl">
           <AnimatePresence mode="wait">
-            
-            {/* STEP 1: What do you want to build? */}
+
+            {/* STEP 1: Describe your app */}
             {step === 1 && (
               <motion.div
                 key="step1"
@@ -67,7 +77,7 @@ export default function CreateApp() {
                 </div>
 
                 <div className="space-y-6">
-                  <Textarea 
+                  <Textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="E.g., I want to build a patient portal where patients can view their lab results, schedule appointments, and securely message their doctors..."
@@ -83,7 +93,7 @@ export default function CreateApp() {
 
                   <div className="flex flex-wrap gap-2">
                     {["Operations Dashboard", "Patient Intake System", "Client Portal", "Custom CRM"].map((chip) => (
-                      <button 
+                      <button
                         key={chip}
                         onClick={() => setDescription(`I want to build a ${chip.toLowerCase()} that...`)}
                         className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-full transition-colors"
@@ -94,8 +104,8 @@ export default function CreateApp() {
                   </div>
 
                   <div className="pt-4 flex justify-end">
-                    <Button 
-                      size="lg" 
+                    <Button
+                      size="lg"
                       className="bg-primary hover:bg-primary/90 text-white px-8 h-12 text-lg"
                       onClick={nextStep}
                       disabled={!description.trim()}
@@ -107,7 +117,7 @@ export default function CreateApp() {
               </motion.div>
             )}
 
-            {/* STEP 2: Choose Build Path */}
+            {/* STEP 2: Choose Build Mode */}
             {step === 2 && (
               <motion.div
                 key="step2"
@@ -116,91 +126,136 @@ export default function CreateApp() {
                 exit={{ opacity: 0, y: -20 }}
                 className="w-full"
               >
-                <div className="text-center mb-10">
+                <div className="text-center mb-8">
                   <h1 className="text-3xl font-bold text-gray-900 mb-3">How would you like to build your app?</h1>
-                  <p className="text-gray-500 text-lg">Both paths deploy securely into Knack's HIPAA-compliant environment.</p>
+                  <p className="text-gray-500 text-lg">All modes deploy securely into Knack's HIPAA-compliant environment.</p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                  
-                  {/* Card A: Claude Code */}
+                <div className="space-y-4 max-w-5xl mx-auto">
+
+                  {/* Card 1: Knack AI — PRIMARY, full width featured */}
                   <motion.div
-                    whileHover={{ y: -4 }}
-                    className={`relative p-8 rounded-2xl border-2 transition-all cursor-pointer flex flex-col bg-white overflow-hidden ${
-                      buildPath === 'claude' 
-                        ? 'border-purple-500 shadow-[0_8px_30px_rgb(168,85,247,0.15)] ring-1 ring-purple-500/50' 
-                        : 'border-gray-200 hover:border-purple-300 shadow-sm hover:shadow-md'
+                    whileHover={{ y: -2 }}
+                    className={`relative p-7 rounded-2xl border-2 transition-all cursor-pointer bg-white overflow-hidden ${
+                      buildPath === "knack-ai"
+                        ? "border-violet-500 shadow-[0_8px_30px_rgb(139,92,246,0.2)] ring-1 ring-violet-500/50"
+                        : "border-gray-200 hover:border-violet-300 shadow-sm hover:shadow-md"
                     }`}
-                    onClick={() => setBuildPath('claude')}
+                    onClick={() => setBuildPath("knack-ai")}
                   >
-                    <div className="absolute top-0 right-0 bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-bl-lg">
-                      NEW & RECOMMENDED
-                    </div>
-                    
-                    <div className="h-14 w-14 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6">
-                      <Terminal size={28} />
-                    </div>
-                    
-                    <h3 className="text-2xl font-bold text-gray-900 mb-1">Claude Code Frontend</h3>
-                    <p className="text-purple-600 font-medium mb-4">AI-generated TypeScript/React</p>
-                    
-                    <p className="text-gray-600 mb-6 flex-1">
-                      Describe your frontend and Claude Code builds it in TypeScript/React. Your backend (database, users, workflows, integrations) lives securely in Knack. Deploy both into Knack's HIPAA-compliant environment.
-                    </p>
-                    
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      <span className="px-2.5 py-1 bg-gray-100 text-gray-700 rounded text-xs font-medium">TypeScript/React</span>
-                      <span className="px-2.5 py-1 bg-gray-100 text-gray-700 rounded text-xs font-medium">AI-Generated</span>
-                      <span className="px-2.5 py-1 bg-green-50 text-green-700 rounded text-xs font-medium">HIPAA Hosted</span>
-                      <span className="px-2.5 py-1 bg-blue-50 text-blue-700 rounded text-xs font-medium">GitHub Sync</span>
+                    {/* Background shimmer */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-violet-50/60 via-pink-50/40 to-transparent pointer-events-none" />
+                    <div className="absolute top-0 right-0 bg-gradient-to-l from-violet-600 to-pink-600 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl">
+                      PRIMARY — RECOMMENDED
                     </div>
 
-                    <div className="pt-4 border-t border-gray-100 text-sm text-gray-500 font-medium">
-                      Best for: Custom UI, complex workflows, developer-grade frontends
+                    <div className="relative flex items-start gap-6">
+                      <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-violet-600 to-pink-600 flex items-center justify-center shrink-0 shadow-lg">
+                        <Sparkles size={26} className="text-white" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-baseline gap-2 mb-1">
+                          <h3 className="text-2xl font-bold text-gray-900">Knack AI</h3>
+                          <span className="text-sm text-violet-600 font-medium">Powered by Claude</span>
+                        </div>
+                        <p className="text-gray-600 mb-4 max-w-2xl">
+                          The fastest path from idea to production app. Describe what you need in plain language — Knack AI generates the data schema, roles, workflows, integrations, and a full React frontend, all deployed in Knack's HIPAA-compliant environment in minutes.
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          <span className="px-2.5 py-1 bg-violet-100 text-violet-700 rounded text-xs font-medium flex items-center gap-1"><Sparkles size={10} /> AI-powered chat</span>
+                          <span className="px-2.5 py-1 bg-pink-50 text-pink-700 rounded text-xs font-medium">Full-stack generation</span>
+                          <span className="px-2.5 py-1 bg-green-50 text-green-700 rounded text-xs font-medium flex items-center gap-1"><Shield size={10} /> HIPAA hosted</span>
+                          <span className="px-2.5 py-1 bg-blue-50 text-blue-700 rounded text-xs font-medium flex items-center gap-1"><Zap size={10} /> One-click deploy</span>
+                        </div>
+                      </div>
+                      {buildPath === "knack-ai" && (
+                        <CheckCircle2 className="h-6 w-6 text-violet-600 shrink-0 mt-1" />
+                      )}
+                    </div>
+                    <div className="relative mt-5 pt-4 border-t border-gray-100 text-sm text-gray-500 font-medium">
+                      Best for: Healthcare ops, compliance-sensitive teams, non-developers, anyone who wants production results in minutes
                     </div>
                   </motion.div>
 
-                  {/* Card B: Classic */}
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    className={`relative p-8 rounded-2xl border-2 transition-all cursor-pointer flex flex-col bg-white overflow-hidden ${
-                      buildPath === 'classic' 
-                        ? 'border-primary shadow-[0_8px_30px_rgb(217,70,166,0.15)] ring-1 ring-primary/50' 
-                        : 'border-gray-200 hover:border-primary/30 shadow-sm hover:shadow-md'
-                    }`}
-                    onClick={() => setBuildPath('classic')}
-                  >
-                    <div className="h-14 w-14 rounded-xl bg-gray-100 text-gray-600 flex items-center justify-center mb-6">
-                      <LayoutGrid size={28} />
-                    </div>
-                    
-                    <h3 className="text-2xl font-bold text-gray-900 mb-1">Classic Knack Frontend</h3>
-                    <p className="text-gray-600 font-medium mb-4">Visual no-code builder</p>
-                    
-                    <p className="text-gray-600 mb-6 flex-1">
-                      Build your frontend using Knack's visual drag-and-drop builder. Schema-driven React, no code required. The fastest path if you want full control without writing code.
-                    </p>
-                    
-                    <div className="flex flex-wrap gap-2 mb-6 mt-auto">
-                      <span className="px-2.5 py-1 bg-gray-100 text-gray-700 rounded text-xs font-medium">No-Code</span>
-                      <span className="px-2.5 py-1 bg-gray-100 text-gray-700 rounded text-xs font-medium">Visual Builder</span>
-                      <span className="px-2.5 py-1 bg-green-50 text-green-700 rounded text-xs font-medium">HIPAA Hosted</span>
-                    </div>
+                  {/* Cards 2 & 3: side by side */}
+                  <div className="grid md:grid-cols-2 gap-4">
 
-                    <div className="pt-4 border-t border-gray-100 text-sm text-gray-500 font-medium">
-                      Best for: Quick setup, simple workflows, non-technical teams
-                    </div>
-                  </motion.div>
+                    {/* Card 2: Knack for Claude */}
+                    <motion.div
+                      whileHover={{ y: -2 }}
+                      className={`relative p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col bg-white overflow-hidden ${
+                        buildPath === "claude"
+                          ? "border-purple-500 shadow-[0_8px_30px_rgb(168,85,247,0.15)] ring-1 ring-purple-500/50"
+                          : "border-gray-200 hover:border-purple-300 shadow-sm hover:shadow-md"
+                      }`}
+                      onClick={() => setBuildPath("claude")}
+                    >
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className="h-11 w-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+                          <Terminal size={22} />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-lg font-bold text-gray-900 mb-0.5">Knack for Claude</h3>
+                          <p className="text-purple-600 text-sm font-medium">Claude Code + Knack Backend</p>
+                        </div>
+                        {buildPath === "claude" && <CheckCircle2 className="h-5 w-5 text-purple-600 shrink-0" />}
+                      </div>
+                      <p className="text-gray-600 text-sm mb-4 flex-1">
+                        Use Claude Code in your terminal to build a custom TypeScript/React frontend. Knack provides the HIPAA-compliant backend via MCP. Best for developers who want full code control.
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        <span className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium">TypeScript / React</span>
+                        <span className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium">MCP Integration</span>
+                        <span className="px-2 py-0.5 bg-green-50 text-green-700 rounded text-xs font-medium">HIPAA hosted</span>
+                        <span className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">GitHub sync</span>
+                      </div>
+                      <div className="pt-3 border-t border-gray-100 text-xs text-gray-500 font-medium">
+                        Best for: Developers, custom UI requirements, complex integrations
+                      </div>
+                    </motion.div>
 
+                    {/* Card 3: Knack Classic */}
+                    <motion.div
+                      whileHover={{ y: -2 }}
+                      className={`relative p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col bg-white overflow-hidden ${
+                        buildPath === "classic"
+                          ? "border-primary shadow-[0_8px_30px_rgb(217,70,166,0.15)] ring-1 ring-primary/50"
+                          : "border-gray-200 hover:border-primary/30 shadow-sm hover:shadow-md"
+                      }`}
+                      onClick={() => setBuildPath("classic")}
+                    >
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className="h-11 w-11 rounded-xl bg-gray-100 text-gray-600 flex items-center justify-center shrink-0">
+                          <LayoutGrid size={22} />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-lg font-bold text-gray-900 mb-0.5">Knack Classic Builder</h3>
+                          <p className="text-gray-500 text-sm font-medium">Visual no-code builder</p>
+                        </div>
+                        {buildPath === "classic" && <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />}
+                      </div>
+                      <p className="text-gray-600 text-sm mb-4 flex-1">
+                        Build your frontend using Knack's visual drag-and-drop builder. Schema-driven, no code required. The proven path for teams that want full control without writing a line of code.
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        <span className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium">No-code</span>
+                        <span className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium">Visual builder</span>
+                        <span className="px-2 py-0.5 bg-green-50 text-green-700 rounded text-xs font-medium">HIPAA hosted</span>
+                      </div>
+                      <div className="pt-3 border-t border-gray-100 text-xs text-gray-500 font-medium">
+                        Best for: Non-technical teams, quick setup, existing Knack customers
+                      </div>
+                    </motion.div>
+                  </div>
                 </div>
 
-                <div className="mt-12 flex justify-between max-w-5xl mx-auto">
+                <div className="mt-10 flex justify-between max-w-5xl mx-auto">
                   <Button variant="outline" size="lg" onClick={prevStep} className="h-12 px-6">
                     <ArrowLeft className="mr-2 h-4 w-4" /> Back
                   </Button>
-                  <Button 
-                    size="lg" 
-                    onClick={nextStep} 
+                  <Button
+                    size="lg"
+                    onClick={nextStep}
                     disabled={!buildPath}
                     className="bg-primary hover:bg-primary/90 text-white h-12 px-8 text-lg min-w-[140px]"
                   >
@@ -220,8 +275,8 @@ export default function CreateApp() {
                 className="bg-white rounded-2xl shadow-lg border p-8 md:p-12 mx-auto max-w-2xl"
               >
                 <div className="text-center mb-8">
-                  <div className={`inline-flex items-center justify-center p-3 rounded-full mb-4 ${buildPath === 'claude' ? 'bg-purple-100 text-purple-600' : 'bg-primary/10 text-primary'}`}>
-                    {buildPath === 'claude' ? <Terminal size={28} /> : <LayoutGrid size={28} />}
+                  <div className={`inline-flex items-center justify-center p-3 rounded-full mb-4 ${buildPath === "knack-ai" ? "bg-violet-100 text-violet-600" : buildPath === "claude" ? "bg-purple-100 text-purple-600" : "bg-primary/10 text-primary"}`}>
+                    {buildPath === "knack-ai" ? <Sparkles size={28} /> : buildPath === "claude" ? <Terminal size={28} /> : <LayoutGrid size={28} />}
                   </div>
                   <h1 className="text-3xl font-bold text-gray-900 mb-3">Set Up Your Project</h1>
                   <p className="text-gray-500 text-lg">Just a few final details to get started.</p>
@@ -230,15 +285,42 @@ export default function CreateApp() {
                 <div className="space-y-8">
                   <div className="space-y-3">
                     <Label htmlFor="appName" className="text-base font-semibold text-gray-900">App Name</Label>
-                    <Input 
-                      id="appName" 
-                      value={appName} 
+                    <Input
+                      id="appName"
+                      value={appName}
                       onChange={(e) => setAppName(e.target.value)}
                       className="h-12 text-lg"
                     />
                   </div>
 
-                  {buildPath === 'claude' && (
+                  {buildPath === "knack-ai" && (
+                    <div className="border border-violet-200 rounded-xl p-5 bg-violet-50/50 space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Shield size={16} className="text-violet-600" />
+                        <span className="text-sm font-semibold text-violet-900">HIPAA Compliance</span>
+                        <span className="text-[10px] bg-green-100 text-green-700 font-bold px-1.5 py-0.5 rounded uppercase">Enabled</span>
+                      </div>
+                      <p className="text-sm text-violet-700">Your app will be hosted in Knack's HIPAA-compliant environment. A Business Associate Agreement (BAA) is included at no extra cost.</p>
+                      <div className="grid grid-cols-2 gap-3 pt-2">
+                        {[
+                          { icon: Globe, label: "US-East region", sub: "HIPAA-compliant hosting" },
+                          { icon: Shield, label: "BAA included", sub: "Automatically applied" },
+                          { icon: Zap, label: "Auto-deploy", sub: "On every AI change" },
+                          { icon: Users, label: "RBAC ready", sub: "3 roles pre-configured" },
+                        ].map((item) => (
+                          <div key={item.label} className="flex items-center gap-2 bg-white rounded-lg p-2.5 border border-violet-100">
+                            <item.icon size={14} className="text-violet-500 shrink-0" />
+                            <div>
+                              <div className="text-xs font-semibold text-gray-800">{item.label}</div>
+                              <div className="text-[10px] text-gray-500">{item.sub}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {buildPath === "claude" && (
                     <div className="border rounded-xl p-6 bg-gray-50/50 space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="space-y-1">
@@ -247,16 +329,12 @@ export default function CreateApp() {
                           </Label>
                           <p className="text-sm text-gray-500">Keep your AI-generated frontend in sync.</p>
                         </div>
-                        <Switch 
-                          checked={connectGithub} 
-                          onCheckedChange={setConnectGithub} 
-                        />
+                        <Switch checked={connectGithub} onCheckedChange={setConnectGithub} />
                       </div>
-                      
                       {connectGithub && (
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
+                          animate={{ opacity: 1, height: "auto" }}
                           className="pt-4 border-t border-gray-200"
                         >
                           <p className="text-sm text-gray-600 mb-4">
@@ -267,14 +345,14 @@ export default function CreateApp() {
                             Connect GitHub Account
                           </Button>
                           <p className="text-xs text-gray-500 mt-4 text-center">
-                            Don't have GitHub? You can skip this and connect later. Claude Code will still generate your app; you'll just manage deployments manually.
+                            Don't have GitHub? You can skip this and connect later.
                           </p>
                         </motion.div>
                       )}
                     </div>
                   )}
 
-                  {buildPath === 'classic' && (
+                  {buildPath === "classic" && (
                     <div className="space-y-4">
                       <div>
                         <Label className="text-base font-semibold text-gray-900 block mb-1">Start from a template</Label>
@@ -291,14 +369,14 @@ export default function CreateApp() {
                               onClick={() => setSelectedTemplate(tpl.id)}
                               className={`relative text-left p-4 rounded-xl border-2 transition-all ${
                                 selectedTemplate === tpl.id
-                                  ? 'border-primary bg-primary/5 shadow-sm'
-                                  : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                                  ? "border-primary bg-primary/5 shadow-sm"
+                                  : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
                               }`}
                             >
                               {selectedTemplate === tpl.id && (
                                 <CheckCircle2 className="absolute top-3 right-3 h-4 w-4 text-primary" />
                               )}
-                              <tpl.icon className={`h-6 w-6 mb-2 ${selectedTemplate === tpl.id ? 'text-primary' : 'text-gray-400'}`} />
+                              <tpl.icon className={`h-6 w-6 mb-2 ${selectedTemplate === tpl.id ? "text-primary" : "text-gray-400"}`} />
                               <div className="font-semibold text-sm text-gray-900">{tpl.label}</div>
                               <div className="text-xs text-gray-500 mt-0.5">{tpl.desc}</div>
                             </button>
@@ -312,12 +390,12 @@ export default function CreateApp() {
                     <Button variant="ghost" onClick={prevStep}>
                       <ArrowLeft className="mr-2 h-4 w-4" /> Back
                     </Button>
-                    <Button 
-                      size="lg" 
+                    <Button
+                      size="lg"
                       onClick={handleCreate}
                       className="bg-primary hover:bg-primary/90 text-white h-12 px-8 text-lg shadow-md hover:shadow-lg transition-all"
                     >
-                      Create App
+                      {buildPath === "knack-ai" ? "Build with Knack AI" : "Create App"}
                     </Button>
                   </div>
                 </div>

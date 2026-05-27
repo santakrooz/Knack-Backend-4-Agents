@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Plus, MoreHorizontal, Info, MonitorPlay, Settings, FileCode2 } from "lucide-react";
+import { Search, Plus, MoreHorizontal, MonitorPlay, Settings, FileCode2, Sparkles, Shield, ArrowRight } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -21,15 +21,45 @@ import {
 import { Badge } from "@/components/ui/badge";
 
 const mockApps = [
-  { id: "1", name: "Patient Portal", records: "1,204", storage: "45 MB", tasks: "8,921", description: "Patient intake and records", type: "claude-code" },
+  { id: "1", name: "Patient Portal", records: "1,204", storage: "45 MB", tasks: "8,921", description: "Patient intake and records", type: "ai" },
   { id: "2", name: "Staff Scheduling", records: "450", storage: "12 MB", tasks: "2,100", description: "Nurse and doctor shift management", type: "classic" },
   { id: "3", name: "HIPAA Compliance Tracker", records: "89", storage: "5 MB", tasks: "140", description: "Internal compliance auditing", type: "classic" },
   { id: "4", name: "Medical Office Template 1", records: "0", storage: "1 MB", tasks: "0", description: "Starter template for new offices", type: "classic" },
   { id: "5", name: "Property Management", records: "3,400", storage: "120 MB", tasks: "12k", description: "Facility maintenance and leases", type: "classic" },
   { id: "6", name: "Student Certification Tracker", records: "600", storage: "8 MB", tasks: "450", description: "CPR and training certifications", type: "classic" },
-  { id: "7", name: "Seminar Registration System", records: "2,100", storage: "40 MB", tasks: "5,000", description: "Hospital event registrations", type: "classic" },
+  { id: "7", name: "Seminar Registration System", records: "2,100", storage: "40 MB", tasks: "5,000", description: "Hospital event registrations", type: "claude-code" },
   { id: "8", name: "Vacation Rental Manager", records: "150", storage: "22 MB", tasks: "800", description: "Corporate housing management", type: "classic" },
 ];
+
+function appPath(app: typeof mockApps[0]) {
+  if (app.type === "ai") return `/app/ai/${app.id}`;
+  if (app.type === "claude-code") return `/app/cc/${app.id}`;
+  return `/app/classic/${app.id}`;
+}
+
+function livePath(app: typeof mockApps[0]) {
+  if (app.type === "ai") return `/app/ai/${app.id}/live`;
+  if (app.type === "claude-code") return `/app/cc/${app.id}/live`;
+  return `/app/classic/${app.id}/live`;
+}
+
+function TypeBadge({ type }: { type: string }) {
+  if (type === "ai") {
+    return (
+      <Badge variant="secondary" className="bg-gradient-to-r from-pink-100 to-violet-100 text-violet-700 hover:from-pink-100 hover:to-violet-100 border-violet-200 border text-[10px] px-1.5 py-0 gap-0.5">
+        <Sparkles size={8} className="mr-0.5" /> Knack AI
+      </Badge>
+    );
+  }
+  if (type === "claude-code") {
+    return (
+      <Badge variant="secondary" className="bg-purple-100 text-purple-700 hover:bg-purple-100 border-purple-200 border text-[10px] px-1.5 py-0">
+        Knack for Claude
+      </Badge>
+    );
+  }
+  return null;
+}
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
@@ -37,7 +67,7 @@ export default function Dashboard() {
   return (
     <AppLayout>
       <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6">
-        
+
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-3xl font-bold text-foreground">Apps</h1>
@@ -62,14 +92,39 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-[#E6F6F9] border border-[#BDE6EE] rounded-lg p-4 flex items-start sm:items-center gap-3 text-sm text-[#0F5A6B]">
-          <Info className="h-5 w-5 shrink-0 mt-0.5 sm:mt-0" />
-          <div className="flex-1">
-            <span className="font-semibold">Next-Gen Builder is here!</span> You'll start in Next-Gen for Builder and Live App by default.
-          </div>
-          <div className="flex items-center gap-2 bg-white rounded-md p-1 border shadow-sm">
-            <button className="px-3 py-1 text-xs font-medium text-muted-foreground rounded">Classic</button>
-            <button className="px-3 py-1 text-xs font-medium bg-muted rounded shadow-sm text-foreground">Next-Gen</button>
+        {/* Knack AI Feature Banner */}
+        <div className="relative overflow-hidden bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 rounded-xl p-5 text-white">
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 50%, white 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          <div className="relative flex items-center justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="p-2.5 bg-white/20 rounded-xl shrink-0">
+                <Sparkles size={22} className="text-white" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-base font-bold">Knack AI is here</span>
+                  <span className="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Primary</span>
+                </div>
+                <p className="text-sm text-white/80 max-w-xl">Describe your app in plain language and Knack AI builds it — data schema, roles, workflows, and a full React frontend — all deployed in Knack's HIPAA-compliant environment.</p>
+                <div className="flex items-center gap-3 mt-3">
+                  <div className="flex items-center gap-1 text-[11px] text-white/70">
+                    <Shield size={10} /> HIPAA-compliant
+                  </div>
+                  <div className="w-px h-3 bg-white/30" />
+                  <div className="text-[11px] text-white/70">Powered by Claude</div>
+                  <div className="w-px h-3 bg-white/30" />
+                  <div className="text-[11px] text-white/70">One-click deploy</div>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <Button
+                onClick={() => setLocation("/create")}
+                className="bg-white text-violet-700 hover:bg-white/90 font-semibold gap-1.5 shadow-lg"
+              >
+                Try Knack AI <ArrowRight size={14} />
+              </Button>
+            </div>
           </div>
         </div>
 
@@ -87,49 +142,48 @@ export default function Dashboard() {
             </TableHeader>
             <TableBody>
               {mockApps.map((app) => {
-                const appPath = app.type === 'claude-code' ? `/app/cc/${app.id}` : `/app/classic/${app.id}`;
+                const path = appPath(app);
+                const live = livePath(app);
                 return (
-                <TableRow key={app.id} className="group cursor-pointer hover:bg-gray-50/50 transition-colors" onClick={() => setLocation(appPath)}>
-                  <TableCell className="font-medium">
-                    <div className="flex items-center gap-2">
-                      {app.name}
-                      {app.type === 'claude-code' && (
-                        <Badge variant="secondary" className="bg-purple-100 text-purple-700 hover:bg-purple-100 text-[10px] px-1.5 py-0">Claude Code</Badge>
-                      )}
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">{app.records}</TableCell>
-                  <TableCell className="text-muted-foreground">{app.storage}</TableCell>
-                  <TableCell className="text-muted-foreground">{app.tasks}</TableCell>
-                  <TableCell className="hidden md:table-cell text-muted-foreground truncate max-w-[200px]">
-                    {app.description}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
-                      <Button variant="outline" size="sm" className="h-8" onClick={() => setLocation(appPath)}>
-                        {app.type === 'claude-code' ? <FileCode2 className="h-4 w-4 mr-1.5" /> : <Settings className="h-4 w-4 mr-1.5" />}
-                        Builder
-                      </Button>
-                      <Button variant="outline" size="sm" className="h-8">
-                        <MonitorPlay className="h-4 w-4 mr-1.5" />
-                        Live App
-                      </Button>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem>Settings</DropdownMenuItem>
-                          <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                          <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              );
+                  <TableRow key={app.id} className="group cursor-pointer hover:bg-gray-50/50 transition-colors" onClick={() => setLocation(path)}>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-2">
+                        {app.name}
+                        <TypeBadge type={app.type} />
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">{app.records}</TableCell>
+                    <TableCell className="text-muted-foreground">{app.storage}</TableCell>
+                    <TableCell className="text-muted-foreground">{app.tasks}</TableCell>
+                    <TableCell className="hidden md:table-cell text-muted-foreground truncate max-w-[200px]">
+                      {app.description}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
+                        <Button variant="outline" size="sm" className="h-8" onClick={() => setLocation(path)}>
+                          {app.type === "ai" ? <Sparkles className="h-3.5 w-3.5 mr-1.5" /> : app.type === "claude-code" ? <FileCode2 className="h-4 w-4 mr-1.5" /> : <Settings className="h-4 w-4 mr-1.5" />}
+                          Builder
+                        </Button>
+                        <Button variant="outline" size="sm" className="h-8" onClick={() => setLocation(live)}>
+                          <MonitorPlay className="h-4 w-4 mr-1.5" />
+                          Live App
+                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem>Settings</DropdownMenuItem>
+                            <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                            <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
               })}
             </TableBody>
           </Table>
