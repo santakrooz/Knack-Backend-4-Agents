@@ -108,8 +108,8 @@ function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage, ac
         {activeTab === "overview" && (
           <>
             <SidebarSection label="App">
-              <SidebarItem icon={LayoutDashboard} label="Overview" active={activeOverviewSection === "overview"} onClick={() => setActiveOverviewSection("overview")} />
-              <SidebarItem icon={Activity} label="Activity" active={activeOverviewSection === "activity"} onClick={() => setActiveOverviewSection("activity")} />
+              <SidebarItem icon={LayoutDashboard} label="Overview" active={activeOverviewSection === "overview"} onClick={() => { setActiveTab("overview"); setActiveOverviewSection("overview"); }} />
+              <SidebarItem icon={Activity} label="Activity" active={activeOverviewSection === "activity"} onClick={() => { setActiveTab("overview"); setActiveOverviewSection("activity"); }} />
             </SidebarSection>
             <SidebarSection label="Navigate">
               <SidebarItem icon={Database} label="Data & Workflows" onClick={() => setActiveTab("data")} />
