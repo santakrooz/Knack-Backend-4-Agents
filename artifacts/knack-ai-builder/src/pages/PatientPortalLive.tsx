@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   ArrowLeft, Bell, Calendar, ChevronRight, Clock, FileText,
   Home, LogOut, MessageSquare, Pill, Plus, RefreshCw,
@@ -54,6 +54,8 @@ function NavItem({ icon: Icon, label, active, onClick }: { icon: React.ElementTy
 export default function PatientPortalLive() {
   const [activePage, setActivePage] = useState<Page>("dashboard");
   const [notifOpen, setNotifOpen] = useState(false);
+  const [location] = useLocation();
+  const builderHref = location.startsWith("/app/ai/") ? "/app/ai/1" : "/app/cc/1";
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 font-sans">
@@ -66,7 +68,7 @@ export default function PatientPortalLive() {
           <span className="text-gray-500 mx-1">—</span>
           <span className="text-gray-400">apps.knack.com/patient-portal</span>
         </div>
-        <Link href="/app/cc/1">
+        <Link href={builderHref}>
           <button className="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors">
             <ArrowLeft size={11} />
             Back to Builder
