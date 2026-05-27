@@ -170,20 +170,20 @@ export default function LovableAppBuilder() {
                 <h3 className="font-semibold text-gray-900 text-sm">Quick Actions</h3>
                 <div className="space-y-2">
                   <Button
-                    className="w-full justify-start gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
+                    className="w-full gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
                     onClick={() => handleOpenLovable(LOVABLE_PROMPT)}
                   >
                     <Wand2 size={14} /> Open in Lovable
                   </Button>
-                  <Link href="/app/lovable/1/live">
-                    <Button variant="outline" className="w-full justify-start gap-2">
+                  <Link href="/app/lovable/1/live" className="block w-full">
+                    <Button variant="outline" className="w-full gap-2">
                       <MonitorPlay size={14} /> View Live App
                     </Button>
                   </Link>
-                  <Button variant="outline" className="w-full justify-start gap-2">
+                  <Button variant="outline" className="w-full gap-2">
                     <Github size={14} /> Open on GitHub
                   </Button>
-                  <Button variant="outline" className="w-full justify-start gap-2">
+                  <Button variant="outline" className="w-full gap-2">
                     <ExternalLink size={14} /> Knack Admin
                   </Button>
                 </div>
