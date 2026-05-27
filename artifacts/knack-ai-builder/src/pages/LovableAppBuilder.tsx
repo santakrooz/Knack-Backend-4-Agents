@@ -60,18 +60,11 @@ export default function LovableAppBuilder() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/app/lovable/1/live">
+            <Link href="/app/lovable/9/live">
               <Button variant="outline" size="sm" className="gap-2">
-                <MonitorPlay size={14} /> View Live
+                <MonitorPlay size={14} /> View Live App
               </Button>
             </Link>
-            <Button
-              size="sm"
-              className="gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
-              onClick={() => handleOpenLovable(LOVABLE_PROMPT)}
-            >
-              <Wand2 size={14} /> Open in Lovable
-            </Button>
           </div>
         </div>
 
