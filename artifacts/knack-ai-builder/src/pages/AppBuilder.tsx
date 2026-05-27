@@ -322,10 +322,30 @@ export default function AppBuilder() {
                         </div>
                       </div>
                       <div>
-                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-2">Roles & Access</h4>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Roles & Access</h4>
                         <div className="flex items-center gap-2 flex-wrap">
-                          {["Patients", "Staff", "Admin"].map((r) => (
-                            <Badge key={r} variant="outline" className="text-xs">{r}</Badge>
+                          {[
+                            { role: "Patients", color: "bg-blue-50 text-blue-700 border-blue-200" },
+                            { role: "Staff", color: "bg-green-50 text-green-700 border-green-200" },
+                            { role: "Admin", color: "bg-purple-50 text-purple-700 border-purple-200" },
+                          ].map((r) => (
+                            <span key={r.role} className={`text-xs font-medium px-2.5 py-1 rounded-full border ${r.color}`}>{r.role}</span>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Workflows</h4>
+                        <div className="space-y-1.5">
+                          {[
+                            { name: "Appointment Reminder Email", active: true },
+                            { name: "New Patient Welcome", active: true },
+                            { name: "Refill Request Notification", active: true },
+                            { name: "Staff Shift Alert", active: false },
+                          ].map((wf) => (
+                            <div key={wf.name} className="flex items-center gap-2 text-sm text-gray-600">
+                              <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${wf.active ? "bg-green-400" : "bg-yellow-400"}`} />
+                              <span className="truncate">{wf.name}</span>
+                            </div>
                           ))}
                         </div>
                       </div>
@@ -425,82 +445,41 @@ export default function AppBuilder() {
                 </Card>
               </div>
 
-              {/* Secondary cards row */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-                {/* Roles & Access */}
-                <Card className="border-gray-200 shadow-sm">
-                  <CardContent className="pt-4 pb-4 px-5">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-                        <Users className="h-4 w-4 text-gray-400" /> Roles & Access
-                      </div>
-                      <button onClick={() => { setActiveTab("data"); setActiveDataSection("roles"); }} className="text-xs text-primary font-medium hover:underline">Manage</button>
+              {/* Integrations row */}
+              <Card className="border-gray-200 shadow-sm">
+                <CardContent className="pt-4 pb-4 px-5">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+                      <Plug className="h-4 w-4 text-gray-400" /> Integrations
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {[
-                        { role: "Patients", color: "bg-blue-50 text-blue-700 border-blue-200" },
-                        { role: "Staff", color: "bg-green-50 text-green-700 border-green-200" },
-                        { role: "Admin", color: "bg-purple-50 text-purple-700 border-purple-200" },
-                      ].map((r) => (
-                        <span key={r.role} className={`text-xs font-medium px-2.5 py-1 rounded-full border ${r.color}`}>{r.role}</span>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Workflows */}
-                <Card className="border-gray-200 shadow-sm">
-                  <CardContent className="pt-4 pb-4 px-5">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-                        <Zap className="h-4 w-4 text-gray-400" /> Workflows
-                      </div>
-                      <button onClick={() => { setActiveTab("data"); setActiveDataSection("workflows"); }} className="text-xs text-primary font-medium hover:underline">Manage</button>
-                    </div>
-                    <div className="space-y-1.5">
-                      {[
-                        { name: "Appointment Reminder Email", active: true },
-                        { name: "New Patient Welcome", active: true },
-                        { name: "Refill Request Notification", active: true },
-                        { name: "Staff Shift Alert", active: false },
-                      ].map((wf) => (
-                        <div key={wf.name} className="flex items-center gap-2 text-xs text-gray-600">
-                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${wf.active ? "bg-green-400" : "bg-yellow-400"}`} />
-                          <span className="truncate">{wf.name}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Integrations */}
-                <Card className="border-gray-200 shadow-sm">
-                  <CardContent className="pt-4 pb-4 px-5">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-                        <Plug className="h-4 w-4 text-gray-400" /> Integrations
-                      </div>
-                      <button onClick={() => { setActiveTab("data"); setActiveDataSection("integrations"); }} className="text-xs text-primary font-medium hover:underline">Manage</button>
-                    </div>
-                    <div className="flex flex-wrap gap-2 items-center">
-                      {[
-                        { name: "Epic EHR", connected: true, logoBg: "bg-[#C8102E]", logoText: "Epic", logoTextColor: "text-white text-[9px] font-black" },
-                        { name: "Stripe", connected: true, logoBg: "bg-[#F6F9FC]", logoSlug: "stripe/635BFF" },
-                        { name: "Twilio", connected: true, logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
-                        { name: "DocuSign", connected: false, logoBg: "bg-gray-100", logoSlug: "docusign/9B9B9B" },
-                      ].map((intg) => (
-                        <div key={intg.name} title={`${intg.name} — ${intg.connected ? "Connected" : "Not configured"}`} className={`relative rounded-lg ${intg.logoBg} w-8 h-8 flex items-center justify-center ${!intg.connected ? "opacity-40" : ""}`}>
+                    <button onClick={() => { setActiveTab("data"); setActiveDataSection("integrations"); }} className="text-xs text-primary font-medium hover:underline">Manage all</button>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    {[
+                      { name: "Epic EHR", desc: "Patient record sync", connected: true, logoBg: "bg-[#C8102E]", logoText: "Epic", logoTextColor: "text-white text-[9px] font-black" },
+                      { name: "Stripe", desc: "Co-pay billing", connected: true, logoBg: "bg-[#F6F9FC]", logoSlug: "stripe/635BFF" },
+                      { name: "Twilio", desc: "SMS notifications", connected: true, logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
+                      { name: "GitHub", desc: "Source control", connected: true, logoBg: "bg-gray-900", logoSlug: "github/ffffff" },
+                      { name: "DocuSign", desc: "Consent forms", connected: false, logoBg: "bg-[#F0F4FF]", logoSlug: "docusign/4C00FF" },
+                    ].map((intg) => (
+                      <div key={intg.name} className={`flex items-center gap-2.5 p-2.5 rounded-lg border ${intg.connected ? "border-gray-200 bg-white" : "border-dashed border-gray-200 bg-gray-50/50 opacity-60"}`}>
+                        <div className={`rounded-lg ${intg.logoBg} w-8 h-8 flex items-center justify-center shrink-0`}>
                           {intg.logoSlug
                             ? <img src={`https://cdn.simpleicons.org/${intg.logoSlug}`} alt={intg.name} className="h-3.5 w-3.5" />
                             : <span className={intg.logoTextColor}>{intg.logoText}</span>}
                         </div>
-                      ))}
-                      <span className="text-xs text-gray-400 ml-1">3 connected · 1 off</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-gray-800 truncate">{intg.name}</div>
+                          <div className="text-xs text-gray-400 truncate">{intg.desc}</div>
+                          <div className={`text-[10px] font-medium mt-0.5 ${intg.connected ? "text-green-600" : "text-gray-400"}`}>
+                            {intg.connected ? "Connected" : "Not configured"}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
 
               {/* Activity Feed */}
               <div>
