@@ -414,7 +414,7 @@ function AppContextSidebar({
 
 export default function AppBuilder() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
-  const [showWizard, setShowWizard] = useState(true);
+  const [showWizard, setShowWizard] = useState(false);
   const [claudeModalOpen, setClaudeModalOpen] = useState(false);
   const [claudeInitialPrompt, setClaudeInitialPrompt] = useState<string | undefined>();
 

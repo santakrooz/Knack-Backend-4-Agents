@@ -22,7 +22,7 @@ const LOVABLE_PROMPT =
 
 export default function LovableAppBuilder() {
   const [activeTab, setActiveTab] = useState<Tab>("Overview");
-  const [showWizard, setShowWizard] = useState(true);
+  const [showWizard, setShowWizard] = useState(false);
   const [lovableOpen, setLovableOpen] = useState(false);
   const [lovablePrompt, setLovablePrompt] = useState<string | undefined>();
 
