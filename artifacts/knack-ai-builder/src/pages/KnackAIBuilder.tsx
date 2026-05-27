@@ -1024,23 +1024,24 @@ export default function KnackAIBuilder() {
                   </CardHeader>
                   <CardContent className="p-0">
                     <div className="grid grid-cols-3 divide-x divide-gray-100">
-                      {[
-                        { name: "Epic Systems", desc: "EHR patient records & scheduling", category: "Healthcare", connected: true },
-                        { name: "Twilio SMS", desc: "Appointment reminders & 2FA", category: "Communications", connected: true },
-                        { name: "Stripe", desc: "Co-pay collection & billing portal", category: "Payments", connected: true },
-                        { name: "SendGrid", desc: "Transactional patient emails", category: "Communications", connected: true },
-                        { name: "Slack", desc: "Staff alerts & care team pings", category: "Productivity", connected: true },
-                        { name: "GitHub", desc: "CI/CD & deployment triggers", category: "Developer", connected: true },
-                      ].map((intg) => (
-                        <div key={intg.name} className="flex items-center justify-between px-4 py-3 hover:bg-gray-50/60 transition-colors">
-                          <div className="min-w-0">
+                      {([
+                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#E31837"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">E</text></svg>, name: "Epic Systems", desc: "EHR patient records & scheduling" },
+                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#F22F46"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">T</text></svg>, name: "Twilio", desc: "Appointment reminders & 2FA" },
+                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#635BFF"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">S</text></svg>, name: "Stripe", desc: "Co-pay collection & billing portal" },
+                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#1A82E2"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="700" fill="white" fontFamily="Arial">SG</text></svg>, name: "SendGrid", desc: "Transactional patient emails" },
+                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#4A154B"/><g transform="translate(8,8)"><rect x="0" y="8" width="4" height="9" rx="2" fill="#E01E5A"/><rect x="6" y="0" width="4" height="15" rx="2" fill="#36C5F0"/><rect x="12" y="5" width="4" height="12" rx="2" fill="#2EB67D"/><rect x="0" y="0" width="4" height="6" rx="2" fill="#ECB22E"/></g></svg>, name: "Slack", desc: "Staff alerts & care team pings" },
+                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#24292e"/><path d="M18 6a12 12 0 00-3.793 23.4c.6.11.82-.26.82-.577v-2.234c-3.338.727-4.042-1.415-4.042-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.204.085 1.838 1.236 1.838 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.469-2.381 1.236-3.22-.124-.304-.535-1.527.117-3.18 0 0 1.008-.322 3.3 1.23A11.51 11.51 0 0118 12.34c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.876.118 3.18.77.839 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .32.218.694.825.576A12.002 12.002 0 0018 6z" fill="white"/></svg>, name: "GitHub", desc: "CI/CD & deployment triggers" },
+                      ] as { logo: React.ReactNode; name: string; desc: string }[]).map((intg) => (
+                        <div key={intg.name} className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50/60 transition-colors">
+                          {intg.logo}
+                          <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
                               <span className="text-xs font-semibold text-gray-900">{intg.name}</span>
                               <span className="inline-flex items-center gap-1 text-[9px] font-medium text-green-700 bg-green-50 border border-green-200 rounded-full px-1.5 py-0.5"><span className="w-1 h-1 rounded-full bg-green-500 inline-block" />Connected</span>
                             </div>
                             <div className="text-[10px] text-gray-400 truncate mt-0.5">{intg.desc}</div>
                           </div>
-                          <button className="ml-2 w-6 h-6 flex items-center justify-center rounded text-gray-300 hover:text-gray-500 hover:bg-gray-100 shrink-0" title={`Configure ${intg.name}`}>
+                          <button className="w-6 h-6 flex items-center justify-center rounded text-gray-300 hover:text-gray-500 hover:bg-gray-100 shrink-0" title={`Configure ${intg.name}`}>
                             <Settings size={12} />
                           </button>
                         </div>
