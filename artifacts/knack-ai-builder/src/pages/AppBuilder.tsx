@@ -296,77 +296,130 @@ export default function AppBuilder() {
             <div className="max-w-7xl mx-auto space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-                {/* Backend card */}
+                {/* Schema card */}
                 <Card className="border-gray-200 shadow-sm flex flex-col">
                   <CardHeader className="bg-gray-50/50 border-b pb-4">
                     <CardTitle className="flex items-center text-lg gap-2 text-gray-800">
-                      <Database className="h-5 w-5 text-gray-500" /> Data & Workflows
+                      <Database className="h-5 w-5 text-gray-500" /> Schema
                     </CardTitle>
-                    <p className="text-sm text-muted-foreground">Managed securely by Knack.</p>
+                    <p className="text-sm text-muted-foreground">Your app's tables and fields.</p>
                   </CardHeader>
-                  <CardContent className="pt-6 flex-1 flex flex-col">
-                    <div className="space-y-4 flex-1">
-                      <div>
-                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Schema</h4>
-                        <div className="space-y-2">
-                          {[
-                            { name: "Patients", count: "47 records" },
-                            { name: "Appointments", count: "312 records" },
-                            { name: "Staff", count: "18 records" },
-                          ].map((t) => (
-                            <div key={t.name} className="flex items-center justify-between text-sm">
-                              <span className="flex items-center gap-2 text-gray-700"><Table className="h-4 w-4 text-gray-400" /> {t.name}</span>
-                              <span className="text-gray-500">{t.count}</span>
-                            </div>
-                          ))}
+                  <CardContent className="pt-5 flex-1 flex flex-col">
+                    <div className="space-y-2 flex-1">
+                      {[
+                        { name: "Patients", count: "47 records", fields: 12 },
+                        { name: "Appointments", count: "312 records", fields: 9 },
+                        { name: "Staff", count: "18 records", fields: 8 },
+                        { name: "Messages", count: "1,204 records", fields: 6 },
+                      ].map((t) => (
+                        <div key={t.name} className="flex items-center justify-between py-1.5 text-sm border-b border-gray-50 last:border-0">
+                          <span className="flex items-center gap-2 text-gray-700 font-medium"><Table className="h-4 w-4 text-gray-400" /> {t.name}</span>
+                          <div className="text-right">
+                            <div className="text-gray-500 text-xs">{t.count}</div>
+                            <div className="text-gray-400 text-xs">{t.fields} fields</div>
+                          </div>
                         </div>
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Roles & Access</h4>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          {["Patients", "Staff", "Admin"].map((r) => (
-                            <Badge key={r} variant="outline" className="text-xs">{r}</Badge>
-                          ))}
-                        </div>
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Workflows</h4>
-                        <div className="space-y-1.5">
-                          {[
-                            { name: "Appointment Reminder Email", active: true },
-                            { name: "New Patient Welcome", active: true },
-                            { name: "Refill Request Notification", active: true },
-                          ].map((wf) => (
-                            <div key={wf.name} className="flex items-center gap-2 text-sm text-gray-700">
-                              <div className="w-1.5 h-1.5 rounded-full bg-green-400 shrink-0" />
-                              <span className="truncate">{wf.name}</span>
-                            </div>
-                          ))}
-                          <div className="text-xs text-gray-400 mt-1">+2 more workflows</div>
-                        </div>
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Integrations</h4>
-                        <div className="space-y-1.5">
-                          {[
-                            { name: "Epic EHR", connected: true },
-                            { name: "Stripe", connected: true },
-                            { name: "Twilio", connected: true },
-                            { name: "DocuSign", connected: false },
-                          ].map((intg) => (
-                            <div key={intg.name} className="flex items-center justify-between text-sm">
-                              <span className="text-gray-700">{intg.name}</span>
-                              <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                                <div className={`w-1.5 h-1.5 rounded-full ${intg.connected ? "bg-green-400" : "bg-gray-300"}`} />
-                                {intg.connected ? "Connected" : "Not configured"}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                      ))}
                     </div>
-                    <Button variant="outline" className="w-full mt-6" onClick={() => setActiveTab("data")} data-testid="button-open-data-builder">
-                      Open Data Builder <ChevronRight className="h-4 w-4 ml-1" />
+                    <Button variant="outline" className="w-full mt-5" onClick={() => { setActiveTab("data"); setActiveDataSection("tables"); }} data-testid="button-open-data-builder">
+                      Open Schema Builder <ChevronRight className="h-4 w-4 ml-1" />
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Roles & Access card */}
+                <Card className="border-gray-200 shadow-sm flex flex-col">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="flex items-center text-lg gap-2 text-gray-800">
+                      <Users className="h-5 w-5 text-gray-500" /> Roles & Access
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground">Who can see and do what.</p>
+                  </CardHeader>
+                  <CardContent className="pt-5 flex-1 flex flex-col">
+                    <div className="space-y-3 flex-1">
+                      {[
+                        { role: "Patients", desc: "View appointments, messages, records", color: "bg-blue-50 text-blue-700 border-blue-200" },
+                        { role: "Staff", desc: "Manage schedules, update records", color: "bg-green-50 text-green-700 border-green-200" },
+                        { role: "Admin", desc: "Full access to all data and settings", color: "bg-purple-50 text-purple-700 border-purple-200" },
+                      ].map((r) => (
+                        <div key={r.role} className="p-3 rounded-lg border bg-gray-50/50">
+                          <div className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full border mb-1.5 ${r.color}`}>{r.role}</div>
+                          <p className="text-xs text-gray-500">{r.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <Button variant="outline" className="w-full mt-5" onClick={() => { setActiveTab("data"); setActiveDataSection("roles"); }} data-testid="button-manage-roles">
+                      Manage Roles <ChevronRight className="h-4 w-4 ml-1" />
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Workflows card */}
+                <Card className="border-gray-200 shadow-sm flex flex-col">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="flex items-center text-lg gap-2 text-gray-800">
+                      <Zap className="h-5 w-5 text-gray-500" /> Workflows
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground">Automated actions and triggers.</p>
+                  </CardHeader>
+                  <CardContent className="pt-5 flex-1 flex flex-col">
+                    <div className="space-y-2.5 flex-1">
+                      {[
+                        { name: "Appointment Reminder Email", trigger: "24h before appointment", active: true },
+                        { name: "New Patient Welcome", trigger: "On patient registration", active: true },
+                        { name: "Refill Request Notification", trigger: "On refill submission", active: true },
+                        { name: "Missed Appointment Follow-up", trigger: "2h after no-show", active: true },
+                        { name: "Staff Shift Alert", trigger: "Schedule change", active: false },
+                      ].map((wf) => (
+                        <div key={wf.name} className="flex items-start gap-2.5 py-1.5 border-b border-gray-50 last:border-0">
+                          <div className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${wf.active ? "bg-green-400" : "bg-yellow-400"}`} />
+                          <div>
+                            <div className="text-sm font-medium text-gray-800 leading-tight">{wf.name}</div>
+                            <div className="text-xs text-gray-400 mt-0.5">{wf.trigger}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <Button variant="outline" className="w-full mt-5" onClick={() => { setActiveTab("data"); setActiveDataSection("workflows"); }} data-testid="button-manage-workflows">
+                      Manage Workflows <ChevronRight className="h-4 w-4 ml-1" />
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Integrations card */}
+                <Card className="border-gray-200 shadow-sm flex flex-col">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="flex items-center text-lg gap-2 text-gray-800">
+                      <Plug className="h-5 w-5 text-gray-500" /> Integrations
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground">Connected third-party services.</p>
+                  </CardHeader>
+                  <CardContent className="pt-5 flex-1 flex flex-col">
+                    <div className="space-y-3 flex-1">
+                      {[
+                        { name: "Epic EHR", desc: "Patient record sync", connected: true, logoBg: "bg-[#C8102E]", logoText: "Epic", logoTextColor: "text-white text-[10px] font-black" },
+                        { name: "Stripe", desc: "Co-pay billing", connected: true, logoBg: "bg-[#F6F9FC]", logoSlug: "stripe/635BFF" },
+                        { name: "Twilio", desc: "SMS notifications", connected: true, logoBg: "bg-[#FEF0F0]", logoSlug: "twilio/F22F46" },
+                        { name: "DocuSign", desc: "Consent forms", connected: false, logoBg: "bg-[#F0F4FF]", logoSlug: "docusign/4C00FF" },
+                      ].map((intg) => (
+                        <div key={intg.name} className="flex items-center gap-3">
+                          <div className={`rounded-lg ${intg.logoBg} w-9 h-9 flex items-center justify-center shrink-0`}>
+                            {intg.logoSlug
+                              ? <img src={`https://cdn.simpleicons.org/${intg.logoSlug}`} alt={intg.name} className="h-4 w-4" />
+                              : <span className={intg.logoTextColor}>{intg.logoText}</span>}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm font-medium text-gray-800">{intg.name}</div>
+                            <div className="text-xs text-gray-400">{intg.desc}</div>
+                          </div>
+                          <div className={`text-xs font-medium px-2 py-0.5 rounded-full ${intg.connected ? "bg-green-50 text-green-700" : "bg-gray-100 text-gray-500"}`}>
+                            {intg.connected ? "Connected" : "Off"}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <Button variant="outline" className="w-full mt-5" onClick={() => { setActiveTab("data"); setActiveDataSection("integrations"); }} data-testid="button-manage-integrations">
+                      Manage Integrations <ChevronRight className="h-4 w-4 ml-1" />
                     </Button>
                   </CardContent>
                 </Card>
