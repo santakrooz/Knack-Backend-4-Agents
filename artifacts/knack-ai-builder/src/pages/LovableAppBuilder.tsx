@@ -464,12 +464,6 @@ export default function LovableAppBuilder() {
                     <p className="text-xs text-gray-500 leading-relaxed">
                       Lovable auto-commits every change to GitHub. Open Lovable to keep building — your Knack backend config is already loaded from <span className="font-mono text-gray-700">KNACK.md</span>.
                     </p>
-                    <Button
-                      className="w-full gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0 text-xs h-8"
-                      onClick={() => handleOpenLovable(LOVABLE_PROMPT)}
-                    >
-                      <Wand2 className="h-3 w-3" /> Open in Lovable
-                    </Button>
                   </CardContent>
                 </Card>
               </div>
@@ -542,12 +536,6 @@ export default function LovableAppBuilder() {
                   </div>
                 ))}
               </div>
-              <Button
-                className="w-full bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0 gap-2 h-10"
-                onClick={() => handleOpenLovable(LOVABLE_PROMPT)}
-              >
-                <Wand2 size={14} /> Open in Lovable
-              </Button>
             </div>
 
             {/* Pages */}
