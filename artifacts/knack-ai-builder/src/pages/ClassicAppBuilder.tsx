@@ -182,18 +182,71 @@ function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage, ac
 }) {
   const { collapsed } = useSidebar();
 
-  const tabIcons: Array<{ icon: React.ElementType; label: string; tab: Tab }> = [
-    { icon: LayoutDashboard, label: "Overview", tab: "overview" },
-    { icon: Database, label: "Data & Workflows", tab: "data" },
-    { icon: FileText, label: "Pages", tab: "pages" },
-    { icon: Palette, label: "Themes", tab: "themes" },
-    { icon: Rocket, label: "Deployments", tab: "deployments" },
-    { icon: Settings2, label: "Settings", tab: "settings" },
-  ];
+  type CItem = { kind: "btn"; icon: React.ElementType; label: string; active?: boolean; onClick?: () => void } | { kind: "div" };
+
+  const collapsedItemsByTab: Record<Tab, CItem[]> = {
+    overview: [
+      { kind: "btn", icon: LayoutDashboard, label: "Overview", active: activeOverviewSection === "overview", onClick: () => setActiveOverviewSection("overview") },
+      { kind: "btn", icon: Activity, label: "Activity", active: activeOverviewSection === "activity", onClick: () => setActiveOverviewSection("activity") },
+      { kind: "div" },
+      { kind: "btn", icon: Database, label: "Data & Workflows", onClick: () => setActiveTab("data") },
+      { kind: "btn", icon: FileText, label: "Pages", onClick: () => setActiveTab("pages") },
+      { kind: "btn", icon: Palette, label: "Themes", onClick: () => setActiveTab("themes") },
+      { kind: "btn", icon: Rocket, label: "Deployments", onClick: () => setActiveTab("deployments") },
+      { kind: "btn", icon: Settings2, label: "Settings", onClick: () => setActiveTab("settings") },
+    ],
+    data: [
+      { kind: "btn", icon: Layers, label: "Tables", active: activeDataSection === "tables" },
+      { kind: "div" },
+      { kind: "btn", icon: Users, label: "User Roles", active: activeDataSection === "user-roles", onClick: () => setActiveDataSection("user-roles") },
+      { kind: "btn", icon: UserCog, label: "Permissions", active: activeDataSection === "permissions", onClick: () => setActiveDataSection("permissions") },
+      { kind: "div" },
+      { kind: "btn", icon: Zap, label: "Workflows", active: activeDataSection === "workflows", onClick: () => setActiveDataSection("workflows") },
+      { kind: "btn", icon: Plug, label: "Integrations", active: activeDataSection === "integrations", onClick: () => setActiveDataSection("integrations") },
+      { kind: "div" },
+      { kind: "btn", icon: Key, label: "API Keys", active: activeDataSection === "api-keys" },
+      { kind: "btn", icon: FileJson, label: "Schema Export", active: activeDataSection === "schema-export" },
+    ],
+    pages: [
+      { kind: "btn", icon: LayoutDashboard, label: "Dashboard", active: activePage === "Dashboard", onClick: () => setActivePage("Dashboard") },
+      { kind: "btn", icon: FileText, label: "Shift Schedule", active: activePage === "Shift Schedule", onClick: () => setActivePage("Shift Schedule") },
+      { kind: "btn", icon: Users, label: "Staff Directory", active: activePage === "Staff Directory", onClick: () => setActivePage("Staff Directory") },
+      { kind: "btn", icon: FileText, label: "My Shifts", active: activePage === "My Shifts", onClick: () => setActivePage("My Shifts") },
+      { kind: "div" },
+      { kind: "btn", icon: Settings, label: "Account Settings", active: activePage === "Account Settings", onClick: () => setActivePage("Account Settings") },
+    ],
+    themes: [
+      { kind: "btn", icon: Paintbrush, label: "Default Live App Theme" },
+      { kind: "btn", icon: Paintbrush, label: "My Custom Theme", active: true },
+      { kind: "div" },
+      { kind: "btn", icon: Palette, label: "Colors" },
+      { kind: "btn", icon: Type, label: "Typography" },
+      { kind: "btn", icon: LayoutGrid, label: "Layout" },
+    ],
+    deployments: [
+      { kind: "btn", icon: Globe, label: "Production", active: true },
+      { kind: "btn", icon: Layers, label: "Staging" },
+      { kind: "div" },
+      { kind: "btn", icon: History, label: "Deploy History" },
+      { kind: "btn", icon: ScrollText, label: "HIPAA Audit Log" },
+      { kind: "div" },
+      { kind: "btn", icon: Globe, label: "Custom Domain" },
+      { kind: "btn", icon: ShieldCheck, label: "SSL & Security" },
+    ],
+    settings: [
+      { kind: "btn", icon: Settings2, label: "General", active: true },
+      { kind: "btn", icon: Globe, label: "App URL" },
+      { kind: "btn", icon: Users, label: "User Logins" },
+      { kind: "div" },
+      { kind: "btn", icon: Key, label: "API Keys" },
+      { kind: "div" },
+      { kind: "btn", icon: AlertTriangle, label: "Danger Zone" },
+    ],
+  };
 
   if (collapsed) {
     return (
-      <div className="flex flex-col items-center gap-1 py-3 px-1.5 flex-1">
+      <div className="flex flex-col items-center gap-1 py-3 px-1.5 flex-1 overflow-y-auto">
         <Link href="/">
           <button title="All Apps" className="w-9 h-9 flex items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors">
             <ArrowLeft size={16} />
@@ -203,12 +256,14 @@ function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage, ac
           <LayoutGrid size={12} className="text-primary" />
         </div>
         <div className="my-1 w-5 border-t border-gray-200" />
-        {tabIcons.map(({ icon: Icon, label, tab }) => (
-          <button key={tab} title={label} onClick={() => setActiveTab(tab)}
-            className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${activeTab === tab ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"}`}>
-            <Icon size={17} />
-          </button>
-        ))}
+        {collapsedItemsByTab[activeTab].map((item, i) =>
+          item.kind === "div"
+            ? <div key={i} className="my-0.5 w-5 border-t border-gray-200" />
+            : <button key={i} title={item.label} onClick={item.onClick}
+                className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${item.active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"}`}>
+                <item.icon size={17} />
+              </button>
+        )}
       </div>
     );
   }
