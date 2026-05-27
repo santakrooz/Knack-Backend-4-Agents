@@ -1211,11 +1211,157 @@ export default function KnackAIBuilder() {
               </div>
             )}
 
-            {activeTab === "data" && (activeDataSection === "permissions" || activeDataSection === "api-keys") && (
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">{activeDataSection === "permissions" ? "Permissions" : "API Keys"}</h2>
-                <Card className="border-gray-200 shadow-sm p-8 flex items-center justify-center">
-                  <p className="text-sm text-gray-400">Configure {activeDataSection === "permissions" ? "object and field-level permissions per role" : "API keys for external access"} here.</p>
+            {activeTab === "data" && activeDataSection === "permissions" && (
+              <div className="max-w-4xl mx-auto space-y-6">
+                <div>
+                  <h2 className="text-xl font-bold text-gray-900">Permissions</h2>
+                  <p className="text-sm text-gray-400 mt-0.5">Control which roles can view, create, edit, or delete each object</p>
+                </div>
+                {[
+                  { obj: "Patients", icon: Users, rows: [
+                    { role: "Patients", roleColor: "bg-blue-50 text-blue-700 border-blue-200", view: true, create: false, edit: "own", del: false },
+                    { role: "Staff", roleColor: "bg-green-50 text-green-700 border-green-200", view: true, create: true, edit: true, del: false },
+                    { role: "Admin", roleColor: "bg-purple-50 text-purple-700 border-purple-200", view: true, create: true, edit: true, del: true },
+                  ]},
+                  { obj: "Appointments", icon: Calendar, rows: [
+                    { role: "Patients", roleColor: "bg-blue-50 text-blue-700 border-blue-200", view: "own", create: true, edit: "own", del: false },
+                    { role: "Staff", roleColor: "bg-green-50 text-green-700 border-green-200", view: true, create: true, edit: true, del: false },
+                    { role: "Admin", roleColor: "bg-purple-50 text-purple-700 border-purple-200", view: true, create: true, edit: true, del: true },
+                  ]},
+                  { obj: "Prescriptions", icon: Pill, rows: [
+                    { role: "Patients", roleColor: "bg-blue-50 text-blue-700 border-blue-200", view: "own", create: false, edit: false, del: false },
+                    { role: "Staff", roleColor: "bg-green-50 text-green-700 border-green-200", view: true, create: true, edit: true, del: false },
+                    { role: "Admin", roleColor: "bg-purple-50 text-purple-700 border-purple-200", view: true, create: true, edit: true, del: true },
+                  ]},
+                  { obj: "Refill Requests", icon: RefreshCw, rows: [
+                    { role: "Patients", roleColor: "bg-blue-50 text-blue-700 border-blue-200", view: "own", create: true, edit: "own", del: false },
+                    { role: "Staff", roleColor: "bg-green-50 text-green-700 border-green-200", view: true, create: false, edit: true, del: false },
+                    { role: "Admin", roleColor: "bg-purple-50 text-purple-700 border-purple-200", view: true, create: true, edit: true, del: true },
+                  ]},
+                  { obj: "Messages", icon: MessageSquare, rows: [
+                    { role: "Patients", roleColor: "bg-blue-50 text-blue-700 border-blue-200", view: "own", create: true, edit: false, del: false },
+                    { role: "Staff", roleColor: "bg-green-50 text-green-700 border-green-200", view: true, create: true, edit: true, del: false },
+                    { role: "Admin", roleColor: "bg-purple-50 text-purple-700 border-purple-200", view: true, create: true, edit: true, del: true },
+                  ]},
+                ].map(({ obj, icon: Icon, rows }) => {
+                  const PermCell = ({ val }: { val: boolean | string }) => {
+                    if (val === false) return <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 text-gray-300 text-xs font-bold">—</span>;
+                    if (val === true) return <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-green-100"><CheckCircle2 size={13} className="text-green-600" /></span>;
+                    return <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-yellow-50 border border-yellow-200 text-yellow-700 text-[9px] font-semibold uppercase tracking-wide">{val}</span>;
+                  };
+                  return (
+                    <Card key={obj} className="border-gray-200 shadow-sm overflow-hidden">
+                      <div className="px-5 py-2.5 bg-gray-50 border-b flex items-center gap-2">
+                        <Icon size={14} className="text-gray-500" />
+                        <h3 className="text-sm font-semibold text-gray-800">{obj}</h3>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-sm">
+                          <thead><tr className="border-b bg-gray-50/50">
+                            <th className="text-left px-5 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider w-32">Role</th>
+                            {["View", "Create", "Edit", "Delete"].map((h) => <th key={h} className="text-center px-4 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">{h}</th>)}
+                          </tr></thead>
+                          <tbody>
+                            {rows.map((r) => (
+                              <tr key={r.role} className="border-b last:border-0 hover:bg-gray-50/40 transition-colors">
+                                <td className="px-5 py-3"><span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${r.roleColor}`}>{r.role}</span></td>
+                                <td className="text-center px-4 py-3"><PermCell val={r.view} /></td>
+                                <td className="text-center px-4 py-3"><PermCell val={r.create} /></td>
+                                <td className="text-center px-4 py-3"><PermCell val={r.edit} /></td>
+                                <td className="text-center px-4 py-3"><PermCell val={r.del} /></td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
+
+            {activeTab === "data" && activeDataSection === "api-keys" && (
+              <div className="max-w-3xl mx-auto space-y-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-xl font-bold text-gray-900">API Keys</h2>
+                    <p className="text-sm text-gray-400 mt-0.5">Authenticate external services and integrations against your Knack app</p>
+                  </div>
+                  <Button size="sm" className="gap-1.5 text-xs bg-primary hover:bg-primary/90"><Plus size={13} /> Generate Key</Button>
+                </div>
+
+                <Card className="border-gray-200 shadow-sm overflow-hidden">
+                  <div className="px-5 py-2.5 bg-gray-50 border-b">
+                    <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Active Keys</h3>
+                  </div>
+                  {[
+                    { name: "Production — Epic EHR Sync", key: "knk_live_8f2a...c94e", scopes: ["records:read", "records:write"], created: "Jan 14, 2025", lastUsed: "Just now" },
+                    { name: "Twilio Webhook Handler", key: "knk_live_3d1b...7a2f", scopes: ["records:read", "workflows:trigger"], created: "Feb 3, 2025", lastUsed: "2 min ago" },
+                    { name: "Stripe Billing Integration", key: "knk_live_a9c4...1e3d", scopes: ["records:read", "records:write"], created: "Mar 1, 2025", lastUsed: "1 hour ago" },
+                    { name: "GitHub Actions CI Deploy", key: "knk_live_7e5f...0b8c", scopes: ["app:deploy"], created: "Jan 14, 2025", lastUsed: "Yesterday" },
+                  ].map((k) => (
+                    <div key={k.name} className="flex items-start gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50/60 transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-gray-900 flex items-center justify-center shrink-0 mt-0.5">
+                        <Key size={14} className="text-gray-300" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-semibold text-gray-900">{k.name}</span>
+                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-green-700 bg-green-50 border border-green-200 rounded-full px-2 py-0.5"><span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" />Active</span>
+                        </div>
+                        <div className="flex items-center gap-3 mb-2">
+                          <code className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded font-mono">{k.key}</code>
+                          <button className="text-[10px] text-primary hover:underline font-medium">Copy</button>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          {k.scopes.map((s) => <span key={s} className="text-[9px] font-semibold text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded uppercase tracking-wide">{s}</span>)}
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-[10px] text-gray-400 mb-0.5">Created {k.created}</div>
+                        <div className="text-[10px] text-gray-400">Last used {k.lastUsed}</div>
+                        <button className="mt-2 text-[10px] text-red-500 hover:underline font-medium">Revoke</button>
+                      </div>
+                    </div>
+                  ))}
+                </Card>
+
+                <Card className="border-gray-200 shadow-sm overflow-hidden">
+                  <div className="px-5 py-2.5 bg-gray-50 border-b">
+                    <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Read-only Keys</h3>
+                  </div>
+                  {[
+                    { name: "Analytics Dashboard Reader", key: "knk_ro_2c6d...f1a9", scopes: ["records:read"], created: "Apr 5, 2025", lastUsed: "3 days ago" },
+                  ].map((k) => (
+                    <div key={k.name} className="flex items-start gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50/60 transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-gray-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <Key size={14} className="text-white" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-semibold text-gray-900">{k.name}</span>
+                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-2 py-0.5">Read-only</span>
+                        </div>
+                        <div className="flex items-center gap-3 mb-2">
+                          <code className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded font-mono">{k.key}</code>
+                          <button className="text-[10px] text-primary hover:underline font-medium">Copy</button>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          {k.scopes.map((s) => <span key={s} className="text-[9px] font-semibold text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded uppercase tracking-wide">{s}</span>)}
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-[10px] text-gray-400 mb-0.5">Created {k.created}</div>
+                        <div className="text-[10px] text-gray-400">Last used {k.lastUsed}</div>
+                        <button className="mt-2 text-[10px] text-red-500 hover:underline font-medium">Revoke</button>
+                      </div>
+                    </div>
+                  ))}
+                </Card>
+
+                <Card className="border-orange-100 bg-orange-50/40 shadow-sm p-4 flex items-start gap-3">
+                  <AlertTriangle size={15} className="text-orange-500 shrink-0 mt-0.5" />
+                  <p className="text-xs text-orange-700">Never expose API keys in client-side code or public repositories. All keys are HIPAA-scoped and inherit your app's data access controls.</p>
                 </Card>
               </div>
             )}
