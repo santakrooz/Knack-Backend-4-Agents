@@ -7,7 +7,7 @@ import {
   Layers, FileJson, History, ScrollText, UserCog, Key, Link2, AlertTriangle,
   LayoutDashboard, Activity, Table, Lock, ArrowLeft, Terminal, Code2,
   GitBranch, GitCommit, BookOpen, Cpu, Asterisk, ShieldCheck, Settings, Github,
-  ExternalLink,
+  ExternalLink, Search, Bell, User, LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -613,54 +613,89 @@ function PortalPreview({ page }: { page: PreviewPage }) {
   }
   return (
     <div className="flex-1 overflow-y-auto p-4 space-y-3">
-      <div><h2 className="font-bold text-gray-900 text-sm">Welcome back, Sarah</h2><p className="text-[10px] text-gray-400 mt-0.5">Health summary — May 27, 2026</p></div>
-      <div className="bg-red-50 border border-red-200 rounded-xl px-2.5 py-1.5 flex items-start gap-1.5 text-[10px]">
+      <div>
+        <h2 className="font-bold text-gray-900 text-sm">Welcome back, Sarah</h2>
+        <p className="text-[10px] text-gray-400 mt-0.5">Here's your health summary for today, May 27, 2026.</p>
+      </div>
+      <div className="bg-red-50 border border-red-200 rounded-xl px-2.5 py-1.5 flex items-start gap-1.5">
         <AlertCircle size={11} className="text-red-500 mt-0.5 shrink-0" />
-        <span className="text-red-700"><span className="font-semibold">Refill needed:</span> Atorvastatin 20mg — 4 days remaining.</span>
+        <span className="text-[10px] text-red-700"><span className="font-semibold">Refill needed: </span>Atorvastatin 20mg has 4 days of supply remaining. <button className="font-semibold hover:underline">Request refill</button></span>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {[
-          { label: "Upcoming Appts", value: "2", icon: Calendar, color: "bg-blue-50 text-blue-600" },
-          { label: "Prescriptions", value: "4", icon: Pill, color: "bg-green-50 text-green-600" },
-          { label: "Messages", value: "1", icon: MessageSquare, color: "bg-purple-50 text-purple-600" },
+          { label: "Upcoming Appointments", value: "2", icon: Calendar, color: "bg-blue-50 text-blue-600" },
+          { label: "Active Prescriptions", value: "4", icon: Pill, color: "bg-green-50 text-green-600" },
+          { label: "Unread Messages", value: "1", icon: MessageSquare, color: "bg-purple-50 text-purple-600" },
         ].map((s) => (
-          <div key={s.label} className="bg-white rounded-xl border p-2 flex items-center gap-1.5">
-            <div className={`p-1.5 rounded-lg ${s.color}`}><s.icon size={11} /></div>
-            <div><div className="text-base font-bold text-gray-900 leading-none">{s.value}</div><div className="text-[8px] text-gray-400 mt-0.5">{s.label}</div></div>
+          <div key={s.label} className="bg-white rounded-xl border p-2.5 flex items-center gap-2">
+            <div className={`p-2 rounded-xl ${s.color}`}><s.icon size={13} /></div>
+            <div><div className="text-lg font-bold text-gray-900 leading-none">{s.value}</div><div className="text-[8px] text-gray-400 mt-0.5 leading-tight">{s.label}</div></div>
           </div>
         ))}
       </div>
-      {/* Blue appointment card */}
-      <div className="bg-blue-600 rounded-xl p-3 text-white">
-        <div className="text-[9px] font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Next Appointment</div>
-        <div className="flex items-start gap-2.5">
-          <div className="bg-white/20 rounded-lg p-1.5 text-center min-w-[30px]">
-            <div className="text-[8px] font-bold text-white/80">Jun</div>
-            <div className="text-sm font-bold leading-none">3</div>
+      {/* 2-col: Next Appointment + Active Prescriptions */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="bg-white rounded-xl border p-3">
+          <div className="flex items-center justify-between mb-2.5">
+            <span className="text-[11px] font-semibold text-gray-900">Next Appointment</span>
+            <button className="text-[10px] text-blue-600 font-medium hover:underline">View all</button>
           </div>
-          <div>
-            <div className="text-xs font-bold">Dr. Elena Reyes</div>
-            <div className="text-[10px] text-blue-200">Internal Medicine</div>
-            <div className="flex items-center gap-1 text-[10px] text-blue-200 mt-0.5"><Clock size={8} /> 10:30 AM · Main Campus, Room 214</div>
+          <div className="bg-blue-50 rounded-xl p-3 border border-blue-100">
+            <div className="flex items-start gap-2">
+              <div className="bg-blue-600 text-white rounded-lg p-1.5 text-center min-w-[32px]">
+                <div className="text-[8px] font-semibold uppercase leading-none mb-0.5">Jun</div>
+                <div className="text-sm font-bold leading-none">3</div>
+              </div>
+              <div>
+                <div className="text-[11px] font-semibold text-gray-900">Dr. Elena Reyes</div>
+                <div className="text-[9px] text-gray-500">Internal Medicine</div>
+                <div className="flex items-center gap-0.5 text-[9px] text-gray-400 mt-1"><Clock size={8} /> 10:30 AM · Room 214</div>
+              </div>
+            </div>
+            <div className="flex gap-1.5 mt-2.5">
+              <button className="flex-1 text-[9px] font-medium py-1 rounded-lg border border-blue-200 text-blue-700 bg-white hover:bg-blue-50">Reschedule</button>
+              <button className="flex-1 text-[9px] font-semibold py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700">Get Directions</button>
+            </div>
           </div>
         </div>
-        <div className="flex gap-1.5 mt-2.5">
-          <button className="flex-1 bg-white/10 text-white text-[10px] font-medium py-1 rounded-lg">Reschedule</button>
-          <button className="flex-1 bg-white text-blue-700 text-[10px] font-semibold py-1 rounded-lg">Get Directions</button>
+        <div className="bg-white rounded-xl border p-3">
+          <div className="flex items-center justify-between mb-2.5">
+            <span className="text-[11px] font-semibold text-gray-900">Active Prescriptions</span>
+            <button className="text-[10px] text-blue-600 font-medium hover:underline">View all</button>
+          </div>
+          <div className="space-y-2">
+            {[
+              { name: "Metformin 500mg", days: "18d remaining", sc: "bg-green-100 text-green-700", label: "Active" },
+              { name: "Lisinopril 10mg", days: "35d remaining", sc: "bg-green-100 text-green-700", label: "Active" },
+              { name: "Atorvastatin 20mg", days: "4d remaining", sc: "bg-red-100 text-red-700", label: "Refill needed" },
+            ].map((p) => (
+              <div key={p.name} className="flex items-center gap-2">
+                <div className={`p-1 rounded ${p.label === "Refill needed" ? "bg-red-100" : "bg-green-100"}`}>
+                  <Pill size={10} className={p.label === "Refill needed" ? "text-red-600" : "text-green-600"} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[10px] font-medium text-gray-800 truncate">{p.name}</div>
+                  <div className="text-[8px] text-gray-400">{p.days}</div>
+                </div>
+                <span className={`text-[8px] font-medium px-1.5 py-0.5 rounded-full shrink-0 ${p.sc}`}>{p.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="bg-white rounded-xl border p-2.5">
-        <div className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Quick Actions</div>
+      {/* Quick Actions */}
+      <div className="bg-white rounded-xl border p-3">
+        <div className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Quick Actions</div>
         <div className="grid grid-cols-4 gap-1">
           {[
-            { icon: Plus, label: "Book", color: "bg-blue-50 text-blue-600" },
-            { icon: RefreshCw, label: "Refill", color: "bg-green-50 text-green-600" },
-            { icon: MessageSquare, label: "Message", color: "bg-purple-50 text-purple-600" },
-            { icon: ArrowUpRight, label: "Records", color: "bg-orange-50 text-orange-600" },
+            { icon: Plus, label: "Book Appointment", color: "bg-blue-50 text-blue-600" },
+            { icon: RefreshCw, label: "Request Refill", color: "bg-green-50 text-green-600" },
+            { icon: MessageSquare, label: "Message Doctor", color: "bg-purple-50 text-purple-600" },
+            { icon: ArrowUpRight, label: "Medical Records", color: "bg-orange-50 text-orange-600" },
           ].map((a) => (
-            <div key={a.label} className="flex flex-col items-center gap-1 p-1.5 rounded-lg hover:bg-gray-50 cursor-pointer">
-              <div className={`p-1.5 rounded-lg ${a.color}`}><a.icon size={10} /></div>
-              <span className="text-[8px] font-medium text-gray-600">{a.label}</span>
+            <div key={a.label} className="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <div className={`p-2 rounded-xl ${a.color}`}><a.icon size={12} /></div>
+              <span className="text-[8px] font-medium text-gray-600 text-center leading-tight">{a.label}</span>
             </div>
           ))}
         </div>
@@ -833,36 +868,55 @@ export default function KnackAIBuilder() {
                     </div>
                   </div>
                   {/* Portal */}
-                  <div className="flex flex-1 overflow-hidden">
-                    <div className="w-32 bg-white border-r flex flex-col shrink-0">
-                      <div className="p-2.5 border-b">
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-5 h-5 rounded-full bg-blue-600 flex items-center justify-center"><Shield size={9} className="text-white" /></div>
-                          <div><div className="text-[9px] font-bold text-gray-900">Acme Healthcare</div><div className="text-[7px] text-gray-400">Patient Portal</div></div>
-                        </div>
+                  <div className="flex flex-col flex-1 overflow-hidden">
+                    {/* App top header */}
+                    <div className="h-9 bg-white border-b shrink-0 flex items-center justify-between px-3 gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-5 h-5 rounded-full bg-blue-600 flex items-center justify-center"><Shield size={8} className="text-white" /></div>
+                        <div><div className="text-[9px] font-bold text-gray-900">Acme Healthcare</div><div className="text-[7px] text-gray-400">Patient Portal</div></div>
                       </div>
-                      <nav className="p-1.5 space-y-0.5 flex-1">
-                        {[
-                          { icon: Home, label: "Dashboard", page: "dashboard" as PreviewPage },
-                          { icon: Calendar, label: "Appointments", page: "appointments" as PreviewPage },
-                          { icon: Pill, label: "Prescriptions", page: "prescriptions" as PreviewPage },
-                          { icon: RefreshCw, label: "Refills", page: null },
-                          { icon: MessageSquare, label: "Messages", page: null },
-                        ].map((item) => (
-                          <button key={item.label} onClick={() => item.page && setPreviewPage(item.page)}
-                            className={`w-full flex items-center gap-1.5 px-2 py-1.5 rounded-md text-[10px] font-medium transition-colors ${previewPage === item.page ? "bg-blue-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}>
-                            <item.icon size={9} />{item.label}
-                          </button>
-                        ))}
-                      </nav>
-                      <div className="p-1.5 border-t">
-                        <div className="flex items-center gap-1.5 px-1.5 py-1">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1 bg-gray-100 rounded-md px-2 py-0.5">
+                          <Search size={8} className="text-gray-400" />
+                          <span className="text-[8px] text-gray-400">Search…</span>
+                        </div>
+                        <div className="relative"><Bell size={12} className="text-gray-500" /><span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-red-500 rounded-full" /></div>
+                        <div className="flex items-center gap-1">
                           <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[7px] font-bold text-blue-700">SJ</div>
                           <span className="text-[9px] font-medium text-gray-700">Sarah Johnson</span>
                         </div>
                       </div>
                     </div>
-                    <PortalPreview page={previewPage} />
+                    <div className="flex flex-1 overflow-hidden">
+                      <div className="w-36 bg-white border-r flex flex-col shrink-0">
+                        <nav className="p-1.5 space-y-0.5 flex-1">
+                          {[
+                            { icon: Home, label: "Dashboard", page: "dashboard" as PreviewPage },
+                            { icon: Calendar, label: "My Appointments", page: "appointments" as PreviewPage },
+                            { icon: Pill, label: "My Prescriptions", page: "prescriptions" as PreviewPage },
+                            { icon: RefreshCw, label: "Refill Requests", page: null },
+                            { icon: MessageSquare, label: "Messages (1)", page: null },
+                          ].map((item) => (
+                            <button key={item.label} onClick={() => item.page && setPreviewPage(item.page)}
+                              className={`w-full flex items-center gap-1.5 px-2 py-1.5 rounded-md text-[10px] font-medium transition-colors ${previewPage === item.page ? "bg-blue-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}>
+                              <item.icon size={9} className="shrink-0" />{item.label}
+                            </button>
+                          ))}
+                        </nav>
+                        <div className="p-1.5 border-t space-y-0.5">
+                          {[
+                            { icon: User, label: "My Profile" },
+                            { icon: Settings, label: "Settings" },
+                            { icon: LogOut, label: "Sign Out" },
+                          ].map((item) => (
+                            <button key={item.label} className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-md text-[10px] font-medium text-gray-500 hover:bg-gray-100 transition-colors">
+                              <item.icon size={9} className="shrink-0" />{item.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <PortalPreview page={previewPage} />
+                    </div>
                   </div>
                 </div>
               </div>
