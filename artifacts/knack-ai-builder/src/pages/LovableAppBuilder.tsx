@@ -167,7 +167,7 @@ export default function LovableAppBuilder() {
               </div>
 
               {/* Right sidebar */}
-              <div className="col-span-1 space-y-4">
+              <div className="col-span-1 flex flex-col gap-4">
                 <Card className="border-gray-200 shadow-sm">
                   <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
                     <CardTitle className="flex items-center text-sm gap-2 text-gray-800">
@@ -206,7 +206,7 @@ export default function LovableAppBuilder() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-gray-200 shadow-sm">
+                <Card className="border-gray-200 shadow-sm flex-1">
                   <CardContent className="pt-4 px-4 pb-4 space-y-2.5">
                     <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide">App Stats</div>
                     {[

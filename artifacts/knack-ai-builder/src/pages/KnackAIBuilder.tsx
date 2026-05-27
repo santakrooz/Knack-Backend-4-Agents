@@ -959,40 +959,72 @@ export default function KnackAIBuilder() {
                       </Button>
                     </div>
                   </div>
-                  <div className="bg-gray-100 border-b px-3 py-1.5 flex items-center gap-2">
-                    <div className="flex gap-1"><div className="w-2 h-2 rounded-full bg-red-400" /><div className="w-2 h-2 rounded-full bg-yellow-400" /><div className="w-2 h-2 rounded-full bg-green-400" /></div>
-                    <div className="flex-1 bg-white rounded text-[9px] text-gray-400 px-2 py-0.5 truncate">apps.knack.com/patient-portal</div>
-                  </div>
-                  <div className="bg-white flex" style={{ height: 160 }}>
-                    <div className="w-24 bg-gray-50 border-r flex flex-col py-2 shrink-0">
-                      <div className="px-2 mb-2">
-                        <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center mb-0.5"><span className="text-white text-[7px] font-bold">AH</span></div>
-                        <div className="text-[7px] font-semibold text-gray-700 leading-tight">Acme Healthcare</div>
-                        <div className="text-[6px] text-gray-400">Patient Portal</div>
+                  <div className="flex bg-white">
+                    {/* Left: 16:9 constrained mini browser preview */}
+                    <div className="shrink-0 border-r border-gray-200" style={{ width: 260 }}>
+                      <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-2 border-b border-gray-200">
+                        <div className="flex gap-1"><div className="w-2 h-2 rounded-full bg-red-400" /><div className="w-2 h-2 rounded-full bg-yellow-400" /><div className="w-2 h-2 rounded-full bg-green-400" /></div>
+                        <div className="flex-1 bg-white rounded text-[9px] text-gray-400 px-2 py-0.5 truncate">apps.knack.com/patient-portal</div>
                       </div>
-                      {[{ label: "Dashboard", active: true }, { label: "Appointments" }, { label: "Prescriptions" }, { label: "Refills" }, { label: "Messages" }].map((item) => (
-                        <div key={item.label} className={`mx-1.5 px-1.5 py-0.5 rounded text-[7px] mb-0.5 font-medium ${item.active ? "bg-blue-500 text-white" : "text-gray-500"}`}>{item.label}</div>
-                      ))}
-                    </div>
-                    <div className="flex-1 p-2 overflow-hidden">
-                      <div className="text-[8px] font-bold text-gray-800 mb-1">Welcome back, Sarah</div>
-                      <div className="text-[6px] text-gray-400 mb-2">Health summary — May 27, 2026</div>
-                      <div className="bg-red-50 border border-red-200 rounded px-1.5 py-1 mb-2 flex items-center gap-1">
-                        <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-                        <span className="text-[6px] text-red-700 font-medium truncate">Refill needed: Atorvastatin 20mg</span>
-                      </div>
-                      <div className="grid grid-cols-3 gap-1 mb-2">
-                        {[{ n: "2", l: "Appts" }, { n: "4", l: "Rx" }, { n: "1", l: "Msgs" }].map((s) => (
-                          <div key={s.l} className="bg-gray-50 rounded p-1 text-center">
-                            <div className="text-[9px] font-bold text-gray-800">{s.n}</div>
-                            <div className="text-[6px] text-gray-400">{s.l}</div>
+                      <div className="bg-white flex" style={{ height: 145 }}>
+                        <div className="w-20 bg-gray-50 border-r flex flex-col py-2 shrink-0">
+                          <div className="px-2 mb-1.5">
+                            <div className="w-4 h-4 rounded-full bg-blue-500 flex items-center justify-center mb-0.5"><span className="text-white text-[6px] font-bold">AH</span></div>
+                            <div className="text-[6px] font-semibold text-gray-700 leading-tight">Acme Healthcare</div>
+                            <div className="text-[5px] text-gray-400">Patient Portal</div>
                           </div>
-                        ))}
+                          {[{ label: "Dashboard", active: true }, { label: "Appointments" }, { label: "Prescriptions" }, { label: "Refills" }, { label: "Messages" }].map((item) => (
+                            <div key={item.label} className={`mx-1 px-1 py-0.5 rounded text-[6px] mb-0.5 font-medium ${item.active ? "bg-blue-500 text-white" : "text-gray-500"}`}>{item.label}</div>
+                          ))}
+                        </div>
+                        <div className="flex-1 p-2 overflow-hidden">
+                          <div className="text-[7px] font-bold text-gray-800 mb-0.5">Welcome back, Sarah</div>
+                          <div className="text-[5px] text-gray-400 mb-1.5">Health summary — May 27, 2026</div>
+                          <div className="bg-red-50 border border-red-200 rounded px-1 py-0.5 mb-1.5 flex items-center gap-1">
+                            <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                            <span className="text-[5px] text-red-700 font-medium truncate">Refill needed: Atorvastatin 20mg</span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-1 mb-1.5">
+                            {[{ n: "2", l: "Appts" }, { n: "4", l: "Rx" }, { n: "1", l: "Msgs" }].map((s) => (
+                              <div key={s.l} className="bg-gray-50 rounded p-0.5 text-center">
+                                <div className="text-[8px] font-bold text-gray-800">{s.n}</div>
+                                <div className="text-[5px] text-gray-400">{s.l}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="bg-blue-500 rounded p-1">
+                            <div className="text-[5px] font-semibold text-blue-100 uppercase tracking-wide mb-0.5">Next Appointment</div>
+                            <div className="text-[6px] font-bold text-white">Dr. Elena Reyes</div>
+                            <div className="text-[5px] text-blue-200">Internal Medicine · Jun 3</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="bg-blue-500 rounded p-1.5">
-                        <div className="text-[6px] font-semibold text-blue-100 uppercase tracking-wide mb-0.5">Next Appointment</div>
-                        <div className="text-[7px] font-bold text-white">Dr. Elena Reyes</div>
-                        <div className="text-[6px] text-blue-200">Internal Medicine · Jun 3</div>
+                    </div>
+
+                    {/* Right: frontend metadata */}
+                    <div className="flex-1 p-4 flex flex-col justify-between">
+                      <div>
+                        <div className="text-[10px] font-semibold text-gray-400 uppercase tracking-wide mb-2.5">Generated Pages — 5</div>
+                        <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                          {[
+                            { name: "Dashboard", role: "All users", route: "/" },
+                            { name: "My Appointments", role: "Patients", route: "/appointments" },
+                            { name: "My Prescriptions", role: "Patients", route: "/prescriptions" },
+                            { name: "Refill Requests", role: "Patients", route: "/refills" },
+                            { name: "Messages", role: "All users", route: "/messages" },
+                          ].map((p) => (
+                            <div key={p.name} className="flex items-center gap-1.5 min-w-0">
+                              <CheckCircle2 size={10} className="text-green-500 shrink-0" />
+                              <span className="text-xs text-gray-800 font-medium truncate">{p.name}</span>
+                              <span className="text-[10px] text-gray-400 ml-auto shrink-0">{p.role}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="border-t pt-3 flex items-center gap-5 flex-wrap">
+                        <div className="text-[10px] text-gray-500">Stack <span className="font-medium text-gray-700 ml-1">React · TypeScript · Tailwind</span></div>
+                        <div className="text-[10px] text-gray-500">AI <span className="font-medium text-gray-700 ml-1">Claude Sonnet 4</span></div>
+                        <div className="text-[10px] text-gray-500">Build time <span className="font-medium text-gray-700 ml-1">~4 min</span></div>
                       </div>
                     </div>
                   </div>
@@ -1045,7 +1077,7 @@ export default function KnackAIBuilder() {
                     </div>
                   </div>
 
-                  <div className="col-span-1 space-y-4">
+                  <div className="col-span-1 flex flex-col gap-4">
                     <Card className="border-gray-200 shadow-sm">
                       <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
                         <CardTitle className="flex items-center text-sm gap-2 text-gray-800">
@@ -1084,7 +1116,7 @@ export default function KnackAIBuilder() {
                       </CardContent>
                     </Card>
 
-                    <Card className="border-gray-200 shadow-sm">
+                    <Card className="border-gray-200 shadow-sm flex-1">
                       <CardContent className="pt-4 px-4 pb-4 space-y-2.5">
                         <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide">App Stats</div>
                         {[
