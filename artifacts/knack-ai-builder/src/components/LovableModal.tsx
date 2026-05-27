@@ -181,7 +181,7 @@ export default function LovableModal({ open, onClose, initialPrompt }: Props) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="w-[94vw] max-w-6xl h-[88vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200">
+      <div className="w-[97vw] max-w-[1440px] h-[92vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200">
 
         {/* Title bar */}
         <div className="h-11 bg-gray-50 border-b border-gray-200 flex items-center px-4 gap-3 shrink-0">
@@ -241,7 +241,7 @@ export default function LovableModal({ open, onClose, initialPrompt }: Props) {
           <div className="flex flex-1 overflow-hidden">
 
             {/* Chat panel */}
-            <div className="w-[400px] shrink-0 flex flex-col border-r border-gray-200 bg-white">
+            <div className="w-[320px] shrink-0 flex flex-col border-r border-gray-200 bg-white">
               {/* Chat header */}
               <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
                 <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-pink-500 to-violet-600 flex items-center justify-center shrink-0">
@@ -350,15 +350,29 @@ export default function LovableModal({ open, onClose, initialPrompt }: Props) {
               </div>
               {/* Preview content */}
               <div className="flex-1 overflow-hidden flex items-center justify-center p-4">
-                <div className={`bg-white rounded-xl shadow-xl overflow-hidden transition-all duration-300 ${
-                  previewDevice === "mobile" ? "w-[375px] h-full max-h-[680px]" : "w-full h-full"
-                }`}>
-                  <iframe
-                    src={`${import.meta.env.BASE_URL}app/ai/1/live`.replace(/\/+/g, "/").replace(/^(?!\/)/, "/")}
-                    className="w-full h-full border-0"
-                    title="Patient Portal Preview"
-                  />
-                </div>
+                {previewDevice === "mobile" ? (
+                  <div className="w-[375px] h-full max-h-[680px] bg-white rounded-xl shadow-xl overflow-hidden">
+                    <iframe
+                      src={`${import.meta.env.BASE_URL}app/ai/1/live`.replace(/\/+/g, "/").replace(/^(?!\/)/, "/")}
+                      className="w-full h-full border-0"
+                      title="Patient Portal Preview"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full h-full bg-white rounded-xl shadow-xl overflow-hidden relative">
+                    <iframe
+                      src={`${import.meta.env.BASE_URL}app/ai/1/live`.replace(/\/+/g, "/").replace(/^(?!\/)/, "/")}
+                      className="absolute top-0 left-0 border-0"
+                      style={{
+                        width: "calc(100% / 0.82)",
+                        height: "calc(100% / 0.82)",
+                        transform: "scale(0.82)",
+                        transformOrigin: "top left",
+                      }}
+                      title="Patient Portal Preview"
+                    />
+                  </div>
+                )}
               </div>
             </div>
 
