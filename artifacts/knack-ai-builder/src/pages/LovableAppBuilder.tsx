@@ -8,7 +8,7 @@ import {
   Key, MonitorPlay, Settings, BarChart3, Globe, Bell, Search,
   RefreshCw, ExternalLink, ChevronRight, Layers, FileCode2,
   Lock, Activity, Rocket, History, GitBranch, ShieldCheck, AlertTriangle,
-  Plus, Copy, Table,
+  Plus, Copy, Table, GitCommit, Clock,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -405,17 +405,117 @@ export default function LovableAppBuilder() {
         {/* ── Frontend ── */}
         {activeTab === "Frontend" && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">Frontend — Lovable</h2>
-                <p className="text-sm text-gray-500 mt-0.5">Built with React + TypeScript + Tailwind CSS in Lovable's browser editor</p>
+            {/* Header bar */}
+            <div className="flex items-center justify-between bg-white border rounded-xl px-5 py-4 shadow-sm">
+              <div className="flex items-center gap-3">
+                <div className="bg-pink-50 p-2 rounded-lg">
+                  <Wand2 className="h-5 w-5 text-pink-600" />
+                </div>
+                <div>
+                  <div className="font-semibold text-gray-900 text-base">Lovable Frontend</div>
+                  <div className="text-xs text-gray-500">TypeScript · React · Tailwind CSS</div>
+                </div>
               </div>
-              <Button
-                className="gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
-                onClick={() => handleOpenLovable()}
-              >
-                <Wand2 size={14} /> Open in Lovable
-              </Button>
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg font-medium">
+                  <CheckCircle2 className="h-4 w-4" /> Deployed
+                </div>
+                <Link href="/app/lovable/9/live">
+                  <Button variant="outline" size="sm" className="gap-2">
+                    <MonitorPlay className="h-4 w-4" /> View Live App
+                  </Button>
+                </Link>
+                <Button
+                  size="sm"
+                  className="gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
+                  onClick={() => handleOpenLovable()}
+                >
+                  <Wand2 className="h-4 w-4" /> Open in Lovable
+                </Button>
+              </div>
+            </div>
+
+            {/* GitHub + commit history grid */}
+            <div className="grid grid-cols-3 gap-6">
+              <div className="col-span-1 space-y-4">
+                <Card className="border-gray-200 shadow-sm">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                      <Github className="h-4 w-4" /> GitHub Repository
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-gray-900">mikeswi/patient-intake-portal</span>
+                      <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-xs border-0">Connected</Badge>
+                    </div>
+                    <div className="text-xs text-gray-500">Default branch: <span className="font-mono text-gray-700">main</span></div>
+                    <Button variant="outline" size="sm" className="w-full gap-2 text-xs">
+                      <ExternalLink className="h-3 w-3" /> Open on GitHub
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-gray-200 shadow-sm">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <CardTitle className="text-base font-semibold text-gray-800">Continue Building</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-xs text-gray-500 leading-relaxed">
+                      Lovable auto-commits every change to GitHub. Open Lovable to keep building — your Knack backend config is already loaded from <span className="font-mono text-gray-700">KNACK.md</span>.
+                    </p>
+                    <Button
+                      className="w-full gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0 text-xs h-8"
+                      onClick={() => handleOpenLovable(LOVABLE_PROMPT)}
+                    >
+                      <Wand2 className="h-3 w-3" /> Open in Lovable
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="col-span-2">
+                <Card className="border-gray-200 shadow-sm h-full">
+                  <CardHeader className="bg-gray-50/50 border-b pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
+                        <GitCommit className="h-4 w-4" /> Commit History
+                      </CardTitle>
+                      <span className="text-xs text-gray-400">Synced from GitHub</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-0">
+                    {[
+                      { hash: "a3f8c12", message: "Added Appointments booking flow with provider selection", author: "Lovable", time: "1 hour ago", deployed: true },
+                      { hash: "f7b3e29", message: "Built Patient Intake multi-step form with insurance verification", author: "Lovable", time: "3 hours ago", deployed: true },
+                      { hash: "9c4d1f7", message: "Connected Prescriptions page to Knack refill workflow", author: "Lovable", time: "5 hours ago", deployed: true },
+                      { hash: "e2a1b83", message: "Initial scaffold: Patient Intake Portal frontend", author: "Knack AI", time: "1 day ago", deployed: true },
+                    ].map((commit, i) => (
+                      <div key={i} className="flex items-start gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                        <div className="mt-0.5 shrink-0">
+                          {commit.deployed
+                            ? <CheckCircle2 className="h-4 w-4 text-green-500" />
+                            : <Clock className="h-4 w-4 text-yellow-500" />}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-medium text-gray-900 truncate">{commit.message}</div>
+                          <div className="text-xs text-gray-500 mt-0.5 flex items-center gap-2">
+                            <span className="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-[10px] text-gray-600">{commit.hash}</span>
+                            <span>{commit.author}</span>
+                            <span>·</span>
+                            <span>{commit.time}</span>
+                          </div>
+                        </div>
+                        {commit.deployed && (
+                          <Badge className="shrink-0 bg-green-50 text-green-700 border-green-200 hover:bg-green-50 text-xs font-normal">
+                            Deployed
+                          </Badge>
+                        )}
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>
             </div>
 
             {/* Lovable info card */}
