@@ -171,12 +171,55 @@ function renderCodeBlocks(text: string) {
   return blocks;
 }
 
+const FRONTEND_BUILD_RESPONSE = `I'll scaffold the full Patient Portal frontend now. I have your schema connected via the Knack MCP.
+
+**My plan:**
+- \`Dashboard.tsx\` — health summary, refill alerts, upcoming appointments + prescriptions side-by-side
+- \`Appointments.tsx\` — appointment list with booking + reschedule flows
+- \`Prescriptions.tsx\` — active meds with days remaining and refill status badges
+- \`RefillRequests.tsx\` — submit & track, connected to the Refill Approval Chain workflow
+- \`Messages.tsx\` — secure patient ↔ staff messaging (PHI-safe, no localStorage)
+
+**Scaffolding the project:**
+\`\`\`bash
+$ npx create-knack-app patient-portal-frontend
+  ✓ React 18 + TypeScript + Tailwind CSS + shadcn/ui
+  ✓ Knack MCP client configured
+  ✓ API hooks generated for all 5 tables
+  ✓ HIPAA-compliant session handling (server-side only)
+\`\`\`
+**Writing Dashboard.tsx first:**
+\`\`\`tsx
+// src/pages/Dashboard.tsx
+import { useAppointments, usePrescriptions } from '@/api/knack';
+import { RefillAlert } from '@/components/RefillAlert';
+
+export function Dashboard() {
+  const { data: appointments } = useAppointments({ upcoming: true });
+  const { data: prescriptions } = usePrescriptions();
+  const refillNeeded = prescriptions?.filter(p => p.daysLeft < 7);
+
+  return (
+    <main className="space-y-6 p-6">
+      {refillNeeded?.map(rx => <RefillAlert key={rx.id} rx={rx} />)}
+      <div className="grid grid-cols-2 gap-5">
+        <NextAppointment data={appointments?.[0]} />
+        <ActivePrescriptions data={prescriptions} />
+      </div>
+      <QuickActions />
+    </main>
+  );
+}
+\`\`\`
+Should I continue with all 5 pages, or review the Dashboard layout first?`;
+
 interface Props {
   open: boolean;
   onClose: () => void;
+  initialPrompt?: string;
 }
 
-export default function ClaudeCodeModal({ open, onClose }: Props) {
+export default function ClaudeCodeModal({ open, onClose, initialPrompt }: Props) {
   const [phase, setPhase] = useState<"connecting" | "ready">("connecting");
   const [connectStep, setConnectStep] = useState(0);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -203,9 +246,21 @@ export default function ClaudeCodeModal({ open, onClose }: Props) {
       setTimeout(() => {
         setIsTyping(false);
         setMessages(INITIAL_MESSAGES);
+
+        if (initialPrompt) {
+          // Auto-send the prompt after greeting settles
+          setTimeout(() => {
+            setMessages((m) => [...m, { role: "user", content: initialPrompt }]);
+            setIsTyping(true);
+            setTimeout(() => {
+              setIsTyping(false);
+              setMessages((m) => [...m, { role: "claude", content: FRONTEND_BUILD_RESPONSE }]);
+            }, 1800);
+          }, 1000);
+        }
       }, 1200);
     }, 2800);
-  }, [open]);
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

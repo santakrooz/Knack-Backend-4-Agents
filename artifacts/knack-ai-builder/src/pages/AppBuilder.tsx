@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { AppLayout, useSidebar } from "@/components/layout/AppLayout";
 import { AIChatPanel } from "@/components/chat/AIChatPanel";
 import ClaudeCodeModal from "@/components/ClaudeCodeModal";
+import SetupWizard from "@/components/SetupWizard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -413,7 +414,15 @@ function AppContextSidebar({
 
 export default function AppBuilder() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const [showWizard, setShowWizard] = useState(true);
   const [claudeModalOpen, setClaudeModalOpen] = useState(false);
+  const [claudeInitialPrompt, setClaudeInitialPrompt] = useState<string | undefined>();
+
+  const handleOpenClaude = (prompt?: string) => {
+    setShowWizard(false);
+    setClaudeInitialPrompt(prompt);
+    setClaudeModalOpen(true);
+  };
   const [hipaaEnabled, setHipaaEnabled] = useState(true);
   const [activeDataSection, setActiveDataSection] = useState<DataSection>("tables");
   const [activeOverviewSection, setActiveOverviewSection] = useState<OverviewSection>("overview");
@@ -610,7 +619,7 @@ export default function AppBuilder() {
                       </div>
                     </div>
                     <div className="space-y-2 mt-6">
-                      <Button className="w-full bg-[#111] hover:bg-[#222] text-white" onClick={() => setClaudeModalOpen(true)} data-testid="button-open-claude-code">
+                      <Button className="w-full bg-[#111] hover:bg-[#222] text-white" onClick={() => handleOpenClaude()} data-testid="button-open-claude-code">
                         <Terminal className="h-4 w-4 mr-2" /> Open in Claude Code
                       </Button>
                       <Button variant="outline" className="w-full border-purple-200 text-purple-700 hover:bg-purple-50" onClick={() => setActiveTab("frontend")} data-testid="button-view-frontend">
@@ -746,7 +755,7 @@ export default function AppBuilder() {
                       <MonitorPlay className="h-4 w-4" /> View Live App
                     </Button>
                   </Link>
-                  <Button size="sm" className="bg-[#111] hover:bg-[#222] text-white gap-2" onClick={() => setClaudeModalOpen(true)} data-testid="button-open-claude">
+                  <Button size="sm" className="bg-[#111] hover:bg-[#222] text-white gap-2" onClick={() => handleOpenClaude()} data-testid="button-open-claude">
                     <Terminal className="h-4 w-4" /> Open in Claude Code
                   </Button>
                 </div>
@@ -1449,7 +1458,16 @@ export default function AppBuilder() {
         </div>
       </div>
       <AIChatPanel appName="Patient Portal" mode="claude" />
-      <ClaudeCodeModal open={claudeModalOpen} onClose={() => setClaudeModalOpen(false)} />
+      <SetupWizard
+        open={showWizard}
+        onClose={() => setShowWizard(false)}
+        onOpenClaude={handleOpenClaude}
+      />
+      <ClaudeCodeModal
+        open={claudeModalOpen}
+        onClose={() => setClaudeModalOpen(false)}
+        initialPrompt={claudeInitialPrompt}
+      />
     </AppLayout>
   );
 }
