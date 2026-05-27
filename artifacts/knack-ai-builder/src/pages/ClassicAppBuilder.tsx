@@ -19,6 +19,99 @@ type Tab = "overview" | "pages" | "data" | "themes" | "deployments" | "settings"
 type DataSection = "tables" | "user-roles" | "permissions" | "workflows" | "integrations" | "api-keys" | "schema-export";
 type OverviewSection = "overview" | "activity";
 
+type TableFieldDef = { name: string; type: string; required?: boolean };
+type TableDef = { description: string; records: number; fields: TableFieldDef[]; sampleCols: string[]; sampleRows: string[][] };
+
+const SS_TABLES: Record<string, TableDef> = {
+  "Staff": {
+    description: "Employee profiles and roles", records: 18,
+    fields: [
+      { name: "Staff ID", type: "Auto Increment", required: true },
+      { name: "First Name", type: "Short Text", required: true },
+      { name: "Last Name", type: "Short Text", required: true },
+      { name: "Email", type: "Email", required: true },
+      { name: "Department", type: "Connection → Departments", required: true },
+      { name: "Role", type: "Multiple Choice" },
+      { name: "Employment Type", type: "Multiple Choice" },
+      { name: "Phone", type: "Phone" },
+      { name: "Start Date", type: "Date" },
+    ],
+    sampleCols: ["First Name", "Last Name", "Email", "Role", "Employment Type"],
+    sampleRows: [
+      ["David", "Osei", "d.osei@hospital.com", "Nurse", "Full-time"],
+      ["Priya", "Sharma", "p.sharma@hospital.com", "Senior Nurse", "Full-time"],
+      ["Carlos", "Rivera", "c.rivera@hospital.com", "Nurse", "Part-time"],
+    ],
+  },
+  "Shifts": {
+    description: "Scheduled shift records", records: 450,
+    fields: [
+      { name: "Shift ID", type: "Auto Increment", required: true },
+      { name: "Staff Member", type: "Connection → Staff", required: true },
+      { name: "Department", type: "Connection → Departments" },
+      { name: "Date", type: "Date", required: true },
+      { name: "Start Time", type: "Time", required: true },
+      { name: "End Time", type: "Time", required: true },
+      { name: "Shift Type", type: "Multiple Choice" },
+      { name: "Status", type: "Multiple Choice" },
+    ],
+    sampleCols: ["Staff Member", "Department", "Date", "Start Time", "Status"],
+    sampleRows: [
+      ["David Osei", "Emergency", "May 28, 2026", "7:00 AM", "Confirmed"],
+      ["Priya Sharma", "ICU", "May 28, 2026", "3:00 PM", "Confirmed"],
+      ["Carlos Rivera", "Pediatrics", "May 29, 2026", "8:00 AM", "Open"],
+    ],
+  },
+  "Departments": {
+    description: "Hospital departments and units", records: 8,
+    fields: [
+      { name: "Dept ID", type: "Auto Increment", required: true },
+      { name: "Name", type: "Short Text", required: true },
+      { name: "Department Head", type: "Connection → Staff" },
+      { name: "Location", type: "Short Text" },
+      { name: "Staff Count", type: "Equation" },
+      { name: "Description", type: "Paragraph Text" },
+    ],
+    sampleCols: ["Name", "Department Head", "Location", "Staff Count"],
+    sampleRows: [
+      ["Emergency", "Dr. Helen Marsh", "Building A, Floor 1", "12"],
+      ["ICU", "Dr. Robert Kline", "Building B, Floor 3", "8"],
+      ["Pediatrics", "Dr. Aisha Thomas", "Building C, Floor 2", "6"],
+    ],
+  },
+  "Leave Requests": {
+    description: "Time-off and leave submissions", records: 12,
+    fields: [
+      { name: "Request ID", type: "Auto Increment", required: true },
+      { name: "Staff Member", type: "Connection → Staff", required: true },
+      { name: "Leave Type", type: "Multiple Choice", required: true },
+      { name: "Start Date", type: "Date", required: true },
+      { name: "End Date", type: "Date", required: true },
+      { name: "Status", type: "Multiple Choice" },
+      { name: "Approved By", type: "Connection → Staff" },
+      { name: "Notes", type: "Paragraph Text" },
+    ],
+    sampleCols: ["Staff Member", "Leave Type", "Start Date", "End Date", "Status"],
+    sampleRows: [
+      ["Carlos Rivera", "Annual Leave", "Jun 10, 2026", "Jun 14, 2026", "Pending"],
+      ["David Osei", "Sick Leave", "May 23, 2026", "May 23, 2026", "Approved"],
+      ["Priya Sharma", "Training", "Jun 5, 2026", "Jun 6, 2026", "Approved"],
+    ],
+  },
+};
+
+function fieldTypeBadge(type: string) {
+  const t = type.toLowerCase();
+  if (t.startsWith("connection")) return "bg-indigo-50 text-indigo-700 border-indigo-200";
+  if (t.includes("choice")) return "bg-teal-50 text-teal-700 border-teal-200";
+  if (t.includes("date") || t.includes("time")) return "bg-orange-50 text-orange-700 border-orange-200";
+  if (t.includes("email")) return "bg-purple-50 text-purple-700 border-purple-200";
+  if (t.includes("phone")) return "bg-green-50 text-green-700 border-green-200";
+  if (t.includes("number") || t.includes("auto") || t.includes("equation")) return "bg-blue-50 text-blue-700 border-blue-200";
+  if (t.includes("yes/no")) return "bg-emerald-50 text-emerald-700 border-emerald-200";
+  return "bg-gray-100 text-gray-600 border-gray-200";
+}
+
 function SidebarSection({ label, children, action }: { label: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div>
@@ -74,7 +167,7 @@ const PAGES = {
   ],
 };
 
-function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage, activeDataSection, setActiveDataSection, activeOverviewSection, setActiveOverviewSection }: {
+function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage, activeDataSection, setActiveDataSection, activeOverviewSection, setActiveOverviewSection, activeTable, setActiveTable }: {
   activeTab: Tab;
   setActiveTab: (t: Tab) => void;
   activePage: string;
@@ -83,6 +176,8 @@ function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage, ac
   setActiveDataSection: (s: DataSection) => void;
   activeOverviewSection: OverviewSection;
   setActiveOverviewSection: (s: OverviewSection) => void;
+  activeTable: string | null;
+  setActiveTable: (t: string | null) => void;
 }) {
   return (
     <div className="flex flex-col flex-1 overflow-hidden">
@@ -157,9 +252,9 @@ function ClassicSidebar({ activeTab, setActiveTab, activePage, setActivePage, ac
         {activeTab === "data" && (
           <>
             <SidebarSection label="Data">
-              <SidebarItem icon={Layers} label="Tables" active={activeDataSection === "tables"} badge="4" onClick={() => setActiveDataSection("tables")} />
+              <SidebarItem icon={Layers} label="Tables" active={activeDataSection === "tables" && !activeTable} badge="4" onClick={() => { setActiveDataSection("tables"); setActiveTable(null); }} />
               {activeDataSection === "tables" && ["Staff", "Shifts", "Departments", "Leave Requests"].map((t) => (
-                <SidebarItem key={t} label={t} sub icon={Table} />
+                <SidebarItem key={t} label={t} sub icon={Table} active={activeTable === t} onClick={() => { setActiveDataSection("tables"); setActiveTable(t); }} />
               ))}
             </SidebarSection>
             <SidebarSection label="Access">
@@ -288,6 +383,7 @@ export default function ClassicAppBuilder() {
   const [activeDataSection, setActiveDataSection] = useState<DataSection>("tables");
   const [activeOverviewSection, setActiveOverviewSection] = useState<OverviewSection>("overview");
   const [activePage, setActivePage] = useState("Dashboard");
+  const [activeTable, setActiveTable] = useState<string | null>(null);
 
   const tabTriggerClass =
     "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none px-0 h-14 font-medium text-gray-500 data-[state=active]:text-primary transition-none";
@@ -307,6 +403,8 @@ export default function ClassicAppBuilder() {
         setActiveDataSection={setActiveDataSection}
         activeOverviewSection={activeOverviewSection}
         setActiveOverviewSection={setActiveOverviewSection}
+        activeTable={activeTable}
+        setActiveTable={setActiveTable}
       />
     }>
       <div className="flex flex-col h-full bg-gray-50">
@@ -714,7 +812,7 @@ export default function ClassicAppBuilder() {
             <div className="max-w-5xl mx-auto space-y-6">
 
               {/* Tables */}
-              {activeDataSection === "tables" && (
+              {activeDataSection === "tables" && !activeTable && (
                 <>
                   <div className="flex items-center justify-between">
                     <div>
@@ -731,7 +829,7 @@ export default function ClassicAppBuilder() {
                         { name: "Departments", records: 8, fields: 5, description: "Hospital departments and units", updated: "3d ago" },
                         { name: "Leave Requests", records: 12, fields: 7, description: "Time-off and leave submissions", updated: "5h ago" },
                       ].map((table, i) => (
-                        <div key={i} className="flex items-center gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer group">
+                        <div key={i} onClick={() => setActiveTable(table.name)} className="flex items-center gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer group">
                           <div className="bg-gray-100 group-hover:bg-primary/10 p-2 rounded-lg transition-colors shrink-0">
                             <Table className="h-4 w-4 text-gray-500 group-hover:text-primary transition-colors" />
                           </div>
@@ -760,6 +858,81 @@ export default function ClassicAppBuilder() {
                   </Card>
                 </>
               )}
+
+              {activeDataSection === "tables" && activeTable && SS_TABLES[activeTable] && (() => {
+                const tbl = SS_TABLES[activeTable];
+                return (
+                  <div className="space-y-6">
+                    <div className="flex items-center gap-2">
+                      <button onClick={() => setActiveTable(null)} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800 font-medium transition-colors">
+                        <ArrowLeft className="h-3.5 w-3.5" /> Tables
+                      </button>
+                      <span className="text-gray-300">/</span>
+                      <span className="text-sm font-semibold text-gray-900">{activeTable}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h2 className="text-xl font-bold text-gray-900">{activeTable}</h2>
+                        <p className="text-sm text-gray-500 mt-0.5">{tbl.description} · {tbl.records} records · {tbl.fields.length} fields</p>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm" className="text-sm">Import CSV</Button>
+                        <Button size="sm" className="gap-1.5 text-sm"><Plus className="h-4 w-4" /> Add Field</Button>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Fields</h3>
+                      <Card className="border-gray-200 shadow-sm">
+                        <CardContent className="p-0">
+                          {tbl.fields.map((f, i) => (
+                            <div key={i} className="flex items-center gap-3 px-4 py-2.5 border-b last:border-0 hover:bg-gray-50 transition-colors group cursor-pointer">
+                              <span className="w-5 text-center text-[11px] text-gray-300 font-mono group-hover:text-gray-400">{i + 1}</span>
+                              <span className="flex-1 text-sm font-medium text-gray-800">{f.name}</span>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className={`text-[10px] font-medium px-2 py-0.5 rounded border ${fieldTypeBadge(f.type)}`}>{f.type}</span>
+                                {f.required && <span className="text-[10px] text-red-400 font-semibold">Required</span>}
+                              </div>
+                              <ChevronRight className="h-3.5 w-3.5 text-gray-200 group-hover:text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                            </div>
+                          ))}
+                        </CardContent>
+                      </Card>
+                    </div>
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Sample Records</h3>
+                        <span className="text-xs text-gray-400">{tbl.records} total</span>
+                      </div>
+                      <Card className="border-gray-200 shadow-sm overflow-hidden">
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-sm">
+                            <thead className="bg-gray-50 border-b">
+                              <tr>
+                                {tbl.sampleCols.map((col) => (
+                                  <th key={col} className="text-left px-4 py-2.5 text-xs font-semibold text-gray-500 whitespace-nowrap">{col}</th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-gray-100">
+                              {tbl.sampleRows.map((row, ri) => (
+                                <tr key={ri} className="hover:bg-gray-50 transition-colors">
+                                  {row.map((cell, ci) => (
+                                    <td key={ci} className="px-4 py-3 text-gray-700 whitespace-nowrap">{cell}</td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                        <div className="border-t px-4 py-2 flex items-center justify-between bg-gray-50">
+                          <span className="text-xs text-gray-400">Showing 3 of {tbl.records} records</span>
+                          <button className="text-xs text-primary font-medium hover:underline">View all</button>
+                        </div>
+                      </Card>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* User Roles */}
               {activeDataSection === "user-roles" && (
@@ -925,9 +1098,7 @@ export default function ClassicAppBuilder() {
                         <CardContent className="pt-5 pb-5 px-5">
                           <div className="flex items-start justify-between mb-3">
                             <div className={`rounded-xl ${intg.logoBg} w-11 h-11 flex items-center justify-center shrink-0`}>
-                              {intg.logoSlug
-                                ? <img src={`https://cdn.simpleicons.org/${intg.logoSlug}`} alt={intg.name} className="h-5 w-5" />
-                                : <span className={intg.logoTextColor}>{intg.logoText}</span>}
+                              <span className={intg.logoTextColor}>{intg.logoText}</span>
                             </div>
                             <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${intg.statusColor}`}>{intg.status}</span>
                           </div>
