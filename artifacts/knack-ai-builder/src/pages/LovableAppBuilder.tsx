@@ -8,14 +8,17 @@ import {
   Key, MonitorPlay, Settings, BarChart3, Globe, Bell, Search,
   RefreshCw, ExternalLink, ChevronRight, Layers, FileCode2,
   Lock, Activity, Rocket, History, GitBranch, ShieldCheck, AlertTriangle,
+  Plus, Copy, Table,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import SetupWizard from "@/components/SetupWizard";
 import LovableModal from "@/components/LovableModal";
 
-const TABS = ["Overview", "Data", "Frontend", "Deployments", "Settings"] as const;
+const TABS = ["Overview", "Data & Workflows", "Frontend", "Deployments", "Settings"] as const;
 type Tab = typeof TABS[number];
+
+type DataSection = "tables" | "workflows" | "integrations" | "api-keys";
 
 const LOVABLE_PROMPT =
   "Build the full Patient Intake Portal — Dashboard with health summary, Patient Intake multi-step form with insurance verification, Appointments booking flow, Prescriptions with refill status, and a secure Messages page (HIPAA-compliant, no localStorage). Connect to the Knack backend via the API keys in knack.config.json. Stack: React + TypeScript + Tailwind CSS + shadcn/ui.";
@@ -23,6 +26,7 @@ const LOVABLE_PROMPT =
 export default function LovableAppBuilder() {
   const [activeTab, setActiveTab] = useState<Tab>("Overview");
   const [showWizard, setShowWizard] = useState(false);
+  const [activeDataSection, setActiveDataSection] = useState<DataSection>("tables");
   const [lovableOpen, setLovableOpen] = useState(false);
   const [lovablePrompt, setLovablePrompt] = useState<string | undefined>();
 
@@ -209,37 +213,192 @@ export default function LovableAppBuilder() {
           </div>
         )}
 
-        {/* ── Data ── */}
-        {activeTab === "Data" && (
-          <div className="max-w-4xl mx-auto space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-gray-900">Data Tables</h2>
-              <Button size="sm" variant="outline" className="gap-2">
-                <Database size={13} /> Add Table
-              </Button>
+        {/* ── Data & Workflows ── */}
+        {activeTab === "Data & Workflows" && (
+          <div className="max-w-4xl mx-auto space-y-6">
+            {/* Sub-nav */}
+            <div className="flex gap-1 bg-gray-100 p-1 rounded-lg w-fit">
+              {(["tables", "workflows", "integrations", "api-keys"] as DataSection[]).map((s) => {
+                const labels: Record<DataSection, string> = { tables: "Tables", workflows: "Workflows", integrations: "Integrations", "api-keys": "API Keys" };
+                return (
+                  <button
+                    key={s}
+                    onClick={() => setActiveDataSection(s)}
+                    className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${activeDataSection === s ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                  >
+                    {labels[s]}
+                  </button>
+                );
+              })}
             </div>
-            {[
-              { name: "Patients", records: 512, fields: 47, desc: "Demographics, insurance, PHI-encrypted" },
-              { name: "Appointments", records: 312, fields: 12, desc: "Scheduling, status, provider links" },
-              { name: "Staff", records: 18, fields: 8, desc: "Providers, specialties, calendars" },
-              { name: "Prescriptions", records: 89, fields: 10, desc: "Medications, dosage, refill tracking" },
-              { name: "Refill Requests", records: 24, fields: 6, desc: "Status tracking, approval workflow" },
-            ].map((table) => (
-              <div key={table.name} className="border border-gray-200 rounded-xl p-4 bg-white flex items-center gap-4 hover:border-pink-200 transition-colors cursor-pointer">
-                <div className="w-9 h-9 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
-                  <Layers size={15} />
+
+            {/* Tables */}
+            {activeDataSection === "tables" && (
+              <>
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-bold text-gray-900">Data Tables</h2>
+                  <Button size="sm" variant="outline" className="gap-2">
+                    <Plus size={13} /> Add Table
+                  </Button>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-gray-900 text-sm">{table.name}</div>
-                  <div className="text-xs text-gray-500">{table.desc}</div>
+                {[
+                  { name: "Patients", records: 512, fields: 47, desc: "Demographics, insurance, PHI-encrypted" },
+                  { name: "Appointments", records: 312, fields: 12, desc: "Scheduling, status, provider links" },
+                  { name: "Staff", records: 18, fields: 8, desc: "Providers, specialties, calendars" },
+                  { name: "Prescriptions", records: 89, fields: 10, desc: "Medications, dosage, refill tracking" },
+                  { name: "Refill Requests", records: 24, fields: 6, desc: "Status tracking, approval workflow" },
+                ].map((table) => (
+                  <div key={table.name} className="border border-gray-200 rounded-xl p-4 bg-white flex items-center gap-4 hover:border-pink-200 transition-colors cursor-pointer">
+                    <div className="w-9 h-9 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+                      <Table size={15} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-semibold text-gray-900 text-sm">{table.name}</div>
+                      <div className="text-xs text-gray-500">{table.desc}</div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-sm font-semibold text-gray-900">{table.records.toLocaleString()}</div>
+                      <div className="text-[10px] text-gray-400">{table.fields} fields</div>
+                    </div>
+                    <ChevronRight size={14} className="text-gray-400 shrink-0" />
+                  </div>
+                ))}
+              </>
+            )}
+
+            {/* Workflows */}
+            {activeDataSection === "workflows" && (
+              <>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-lg font-bold text-gray-900">Workflows</h2>
+                    <p className="text-sm text-gray-500 mt-0.5">Automate actions when data changes</p>
+                  </div>
+                  <Button size="sm" className="gap-1.5 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0">
+                    <Plus className="h-4 w-4" /> New Workflow
+                  </Button>
                 </div>
-                <div className="text-right shrink-0">
-                  <div className="text-sm font-semibold text-gray-900">{table.records.toLocaleString()}</div>
-                  <div className="text-[10px] text-gray-400">{table.fields} fields</div>
+                <Card className="border-gray-200 shadow-sm">
+                  <CardContent className="p-0">
+                    {[
+                      { name: "Appointment Reminder Email", trigger: "Appointments · 24h before Date", action: "Send Email", lastRun: "2h ago", active: true },
+                      { name: "New Patient Welcome", trigger: "Patients · Record created", action: "Send Email", lastRun: "5h ago", active: true },
+                      { name: "Refill Request Notification", trigger: "Refill Requests · Record created", action: "Send Email + SMS", lastRun: "1d ago", active: true },
+                      { name: "Staff Shift Alert", trigger: "Appointments · Assigned to Staff", action: "Send Notification", lastRun: "2d ago", active: false },
+                      { name: "Patient Record Audit Log", trigger: "Patients · Record edited", action: "Write to Audit Log", lastRun: "3h ago", active: true },
+                    ].map((wf, i) => (
+                      <div key={i} className="flex items-center gap-4 px-5 py-4 border-b last:border-0 hover:bg-gray-50 transition-colors cursor-pointer">
+                        <div className={`w-2 h-2 rounded-full shrink-0 ${wf.active ? "bg-green-400" : "bg-gray-300"}`} />
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-semibold text-gray-900">{wf.name}</div>
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <span className="text-xs text-gray-500">Trigger: {wf.trigger}</span>
+                            <span className="text-gray-300">·</span>
+                            <span className="text-xs text-gray-500">Action: {wf.action}</span>
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div className="text-[10px] text-gray-400">Last run</div>
+                          <div className="text-xs text-gray-600 font-medium">{wf.lastRun}</div>
+                        </div>
+                        <span className={`text-xs font-medium px-2.5 py-1 rounded-full shrink-0 ${wf.active ? "bg-green-50 text-green-700" : "bg-gray-100 text-gray-500"}`}>
+                          {wf.active ? "Active" : "Paused"}
+                        </span>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </>
+            )}
+
+            {/* Integrations */}
+            {activeDataSection === "integrations" && (
+              <>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-lg font-bold text-gray-900">Integrations</h2>
+                    <p className="text-sm text-gray-500 mt-0.5">Connect Patient Intake Portal to third-party services</p>
+                  </div>
+                  <Button variant="outline" size="sm" className="gap-1.5">
+                    <Plus className="h-4 w-4" /> Browse Integrations
+                  </Button>
                 </div>
-                <ChevronRight size={14} className="text-gray-400 shrink-0" />
-              </div>
-            ))}
+                <div className="grid grid-cols-2 gap-4">
+                  {[
+                    { name: "Epic EHR", description: "Sync patient records bi-directionally with Epic's clinical system", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#C8102E]", logoText: "Epic", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
+                    { name: "Stripe", description: "Process co-pays and billing for appointments and services", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F6F9FC]", logoSlug: "stripe/635BFF" },
+                    { name: "Twilio", description: "Send appointment reminders and notifications via text message", status: "Connected", statusColor: "bg-green-50 text-green-700", logoBg: "bg-[#F22F46]", logoText: "Tw", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
+                    { name: "DocuSign", description: "Collect patient consent forms and HIPAA authorizations electronically", status: "Not configured", statusColor: "bg-gray-100 text-gray-600", logoBg: "bg-[#4C00FF]", logoText: "DS", logoTextColor: "text-white text-[11px] font-black tracking-tight" },
+                  ].map((intg, i) => (
+                    <Card key={i} className="border-gray-200 shadow-sm">
+                      <CardContent className="pt-5 pb-5 px-5">
+                        <div className="flex items-start justify-between mb-3">
+                          <div className={`rounded-xl ${intg.logoBg} w-11 h-11 flex items-center justify-center shrink-0`}>
+                            {intg.logoSlug
+                              ? <img src={`https://cdn.simpleicons.org/${intg.logoSlug}`} alt={intg.name} className="h-5 w-5" />
+                              : <span className={intg.logoTextColor}>{intg.logoText}</span>}
+                          </div>
+                          <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${intg.statusColor}`}>{intg.status}</span>
+                        </div>
+                        <div className="text-sm font-semibold text-gray-900 mb-1">{intg.name}</div>
+                        <div className="text-xs text-gray-500 mb-4 leading-relaxed">{intg.description}</div>
+                        <Button variant={intg.status === "Connected" ? "outline" : "default"} size="sm" className="w-full text-xs">
+                          {intg.status === "Connected" ? "Manage" : "Connect"}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {/* API Keys */}
+            {activeDataSection === "api-keys" && (
+              <>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-lg font-bold text-gray-900">API Keys</h2>
+                    <p className="text-sm text-gray-500 mt-0.5">Authenticate Lovable and other external requests to the Knack REST API</p>
+                  </div>
+                  <Button size="sm" className="gap-1.5 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0">
+                    <Plus className="h-4 w-4" /> Create API Key
+                  </Button>
+                </div>
+                <Card className="border-gray-200 shadow-sm">
+                  <CardContent className="p-0">
+                    {[
+                      { name: "Production API Key", prefix: "knack_live_pk_a8f2••••••••", created: "May 14, 2026", lastUsed: "1h ago", env: "Production" },
+                      { name: "Development API Key", prefix: "knack_test_pk_c3b9••••••••", created: "May 14, 2026", lastUsed: "1d ago", env: "Development" },
+                    ].map((key, i) => (
+                      <div key={i} className="flex items-center gap-4 px-5 py-5 border-b last:border-0">
+                        <div className="bg-gray-100 p-2 rounded-lg shrink-0"><Key className="h-4 w-4 text-gray-500" /></div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-0.5">
+                            <span className="text-sm font-semibold text-gray-900">{key.name}</span>
+                            <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${key.env === "Production" ? "bg-green-50 text-green-700" : "bg-blue-50 text-blue-700"}`}>{key.env}</span>
+                          </div>
+                          <div className="font-mono text-xs text-gray-400 bg-gray-50 px-2 py-1 rounded mt-1 inline-block">{key.prefix}</div>
+                        </div>
+                        <div className="text-right text-xs text-gray-500 shrink-0 space-y-0.5">
+                          <div>Created {key.created}</div>
+                          <div>Last used {key.lastUsed}</div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <Button variant="outline" size="sm" className="h-8 w-8 p-0"><Copy className="h-3.5 w-3.5" /></Button>
+                          <Button variant="outline" size="sm" className="text-xs h-8 text-red-600 hover:text-red-700 hover:bg-red-50">Revoke</Button>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+                <div className="bg-amber-50 border border-amber-100 rounded-xl px-5 py-4 flex items-start gap-3">
+                  <AlertTriangle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                  <div className="text-xs text-amber-700 leading-relaxed">
+                    <span className="font-semibold">Keep your API keys secret.</span> Never expose them in client-side code or public repositories. Rotate keys immediately if compromised.
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         )}
 
