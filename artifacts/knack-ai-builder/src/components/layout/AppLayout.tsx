@@ -52,12 +52,19 @@ export function AppLayout({ children, sidebarContent }: AppLayoutProps) {
         <aside
           className={`${collapsed ? "w-14" : "w-64"} transition-[width] duration-200 ease-in-out border-r bg-sidebar flex flex-col hidden md:flex shrink-0 overflow-hidden`}
         >
-          {/* Logo */}
-          <div className={`h-14 border-b flex items-center shrink-0 ${collapsed ? "justify-center px-0" : "px-4 gap-2"}`}>
+          {/* Logo + collapse toggle */}
+          <div className={`h-14 border-b flex items-center shrink-0 ${collapsed ? "justify-center px-2" : "px-4"}`}>
             <div className="text-primary flex items-center justify-center shrink-0">
               <Asterisk size={26} strokeWidth={3} />
             </div>
-            {!collapsed && <span className="text-xl font-bold tracking-tight">knack</span>}
+            {!collapsed && <span className="text-xl font-bold tracking-tight ml-2 flex-1">knack</span>}
+            <button
+              onClick={() => setCollapsed(!collapsed)}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className={`flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-sidebar-accent transition-colors ${collapsed ? "w-8 h-8 mt-0" : "w-7 h-7"}`}
+            >
+              {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
+            </button>
           </div>
 
           {/* Content area */}
@@ -161,21 +168,6 @@ export function AppLayout({ children, sidebarContent }: AppLayoutProps) {
               </div>
             )}
 
-            {/* Collapse toggle */}
-            <div className={`pb-3 ${collapsed ? "flex justify-center" : "px-4"}`}>
-              <button
-                onClick={() => setCollapsed(!collapsed)}
-                title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1.5 rounded-md hover:bg-sidebar-accent w-full justify-center"
-              >
-                {collapsed ? <ChevronRight size={15} /> : (
-                  <>
-                    <ChevronLeft size={15} />
-                    <span>Collapse</span>
-                  </>
-                )}
-              </button>
-            </div>
           </div>
         </aside>
 
