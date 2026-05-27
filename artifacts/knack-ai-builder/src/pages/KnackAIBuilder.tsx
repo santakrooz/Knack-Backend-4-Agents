@@ -932,201 +932,239 @@ export default function KnackAIBuilder() {
             {activeTab === "overview" && activeOverviewSection === "overview" && (
               <div className="max-w-7xl mx-auto space-y-5">
 
-                {/* Top row — 3 equal cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-                  {/* Data & Workflows */}
-                  <Card className="border-gray-200 shadow-sm">
-                    <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
-                      <CardTitle className="flex items-center text-sm gap-2 text-gray-800"><Database className="h-4 w-4 text-gray-500" /> Data & Workflows</CardTitle>
-                    </CardHeader>
-                    <CardContent className="pt-3 px-4 pb-4 space-y-3">
+                {/* Frontend Panel */}
+                <Card className="border-violet-200 shadow-sm overflow-hidden">
+                  <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-violet-50 to-pink-50 border-b border-violet-100">
+                    <div className="flex items-center gap-3">
+                      <div className="bg-gradient-to-br from-violet-500 to-pink-500 p-2 rounded-lg">
+                        <Sparkles size={18} className="text-white" />
+                      </div>
                       <div>
-                        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Schema</h4>
-                        {[{ name: "Patients", n: "47 records" }, { name: "Appointments", n: "312 records" }, { name: "Staff", n: "18 records" }].map((t) => (
-                          <div key={t.name} className="flex items-center justify-between mb-1">
-                            <span className="flex items-center gap-1.5 text-xs text-gray-700"><Table className="h-3 w-3 text-gray-400" /> {t.name}</span>
-                            <span className="text-gray-400 text-[10px]">{t.n}</span>
-                          </div>
-                        ))}
-                        <button className="text-[10px] text-primary font-medium mt-1 hover:underline" onClick={() => setActiveTab("data")}>View all 5 tables</button>
-                      </div>
-                      <div className="border-t pt-2.5">
-                        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Workflows</h4>
-                        {[{ name: "Appointment Reminder", trigger: "24h before" }, { name: "Refill Approval Chain", trigger: "On request" }, { name: "New Patient Welcome", trigger: "On signup" }].map((w) => (
-                          <div key={w.name} className="flex items-center justify-between mb-1">
-                            <span className="flex items-center gap-1.5 text-xs text-gray-700"><Zap className="h-3 w-3 text-yellow-500" /> {w.name}</span>
-                            <span className="text-gray-400 text-[10px]">{w.trigger}</span>
-                          </div>
-                        ))}
-                        <button className="text-[10px] text-primary font-medium mt-1 hover:underline" onClick={() => { setActiveDataSection("workflows"); setActiveTab("data"); }}>View all 5 workflows</button>
-                      </div>
-                      <div className="border-t pt-2.5">
-                        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Roles</h4>
-                        <div className="flex gap-1.5 flex-wrap">
-                          {[{ r: "Patients", c: "bg-blue-50 text-blue-700 border-blue-200" }, { r: "Staff", c: "bg-green-50 text-green-700 border-green-200" }, { r: "Admin", c: "bg-purple-50 text-purple-700 border-purple-200" }].map((x) => (
-                            <span key={x.r} className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${x.c}`}>{x.r}</span>
-                          ))}
+                        <div className="flex items-center gap-2">
+                          <div className="font-bold text-gray-900">Frontend (Knack AI)</div>
+                          <span className="bg-violet-100 text-violet-700 border border-violet-200 text-[10px] font-medium px-1.5 py-0.5 rounded-full">React · TypeScript · Tailwind · 5 pages</span>
                         </div>
+                        <div className="text-xs text-gray-500 mt-0.5">AI-generated, deployable in minutes</div>
                       </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 text-xs text-green-700 bg-green-50 border border-green-200 px-2.5 py-1.5 rounded-lg font-medium">
+                        <CheckCircle2 size={12} /> Deployed
+                      </div>
+                      <Link href="/app/ai/1/live">
+                        <Button variant="outline" size="sm" className="gap-2"><MonitorPlay size={13} /> View Live App</Button>
+                      </Link>
+                      <Button size="sm" className="gap-2 bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-700 hover:to-pink-700 text-white border-0" onClick={() => setActiveTab("frontend")}>
+                        <Sparkles size={13} /> Edit in AI Chat
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="bg-gray-100 border-b px-3 py-1.5 flex items-center gap-2">
+                    <div className="flex gap-1"><div className="w-2 h-2 rounded-full bg-red-400" /><div className="w-2 h-2 rounded-full bg-yellow-400" /><div className="w-2 h-2 rounded-full bg-green-400" /></div>
+                    <div className="flex-1 bg-white rounded text-[9px] text-gray-400 px-2 py-0.5 truncate">apps.knack.com/patient-portal</div>
+                  </div>
+                  <div className="bg-white flex" style={{ height: 160 }}>
+                    <div className="w-24 bg-gray-50 border-r flex flex-col py-2 shrink-0">
+                      <div className="px-2 mb-2">
+                        <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center mb-0.5"><span className="text-white text-[7px] font-bold">AH</span></div>
+                        <div className="text-[7px] font-semibold text-gray-700 leading-tight">Acme Healthcare</div>
+                        <div className="text-[6px] text-gray-400">Patient Portal</div>
+                      </div>
+                      {[{ label: "Dashboard", active: true }, { label: "Appointments" }, { label: "Prescriptions" }, { label: "Refills" }, { label: "Messages" }].map((item) => (
+                        <div key={item.label} className={`mx-1.5 px-1.5 py-0.5 rounded text-[7px] mb-0.5 font-medium ${item.active ? "bg-blue-500 text-white" : "text-gray-500"}`}>{item.label}</div>
+                      ))}
+                    </div>
+                    <div className="flex-1 p-2 overflow-hidden">
+                      <div className="text-[8px] font-bold text-gray-800 mb-1">Welcome back, Sarah</div>
+                      <div className="text-[6px] text-gray-400 mb-2">Health summary — May 27, 2026</div>
+                      <div className="bg-red-50 border border-red-200 rounded px-1.5 py-1 mb-2 flex items-center gap-1">
+                        <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                        <span className="text-[6px] text-red-700 font-medium truncate">Refill needed: Atorvastatin 20mg</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-1 mb-2">
+                        {[{ n: "2", l: "Appts" }, { n: "4", l: "Rx" }, { n: "1", l: "Msgs" }].map((s) => (
+                          <div key={s.l} className="bg-gray-50 rounded p-1 text-center">
+                            <div className="text-[9px] font-bold text-gray-800">{s.n}</div>
+                            <div className="text-[6px] text-gray-400">{s.l}</div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="bg-blue-500 rounded p-1.5">
+                        <div className="text-[6px] font-semibold text-blue-100 uppercase tracking-wide mb-0.5">Next Appointment</div>
+                        <div className="text-[7px] font-bold text-white">Dr. Elena Reyes</div>
+                        <div className="text-[6px] text-blue-200">Internal Medicine · Jun 3</div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
 
-                  {/* Frontend — mini app preview + pages */}
-                  <Card className="border-gray-200 shadow-sm overflow-hidden">
-                    <CardHeader className="bg-gradient-to-br from-violet-50 to-pink-50 border-b pb-3 pt-4 px-4">
-                      <CardTitle className="flex items-center justify-between text-sm gap-2 text-violet-800">
-                        <span className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-violet-500" /> Frontend (Knack AI)</span>
-                        <button onClick={() => setActiveTab("frontend")} className="text-[10px] text-violet-600 font-semibold hover:underline flex items-center gap-1"><Sparkles size={10} /> Edit in AI Chat</button>
+                {/* Main grid */}
+                <div className="grid grid-cols-3 gap-5">
+                  <div className="col-span-2 space-y-4">
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-3">Backend — Knack (Live)</h3>
+                      <div className="grid grid-cols-2 gap-3">
+                        {[
+                          { icon: Database, label: "5 Tables", sub: "Patients · Appointments · Staff · Prescriptions · Refills", color: "text-blue-600 bg-blue-50" },
+                          { icon: Zap, label: "5 Workflows", sub: "Reminder · Approval · Welcome · Notify · Sync", color: "text-yellow-600 bg-yellow-50" },
+                          { icon: Users, label: "3 Roles", sub: "Patients · Staff · Admin", color: "text-purple-600 bg-purple-50" },
+                          { icon: Shield, label: "HIPAA Active", sub: "US-East · AES-256 · BAA included", color: "text-green-600 bg-green-50" },
+                        ].map((item) => (
+                          <div key={item.label} className="flex items-center gap-3 border border-gray-200 rounded-xl p-3.5 bg-white">
+                            <div className={`p-2 rounded-lg ${item.color} shrink-0`}><item.icon size={14} /></div>
+                            <div className="min-w-0">
+                              <div className="font-semibold text-sm text-gray-900">{item.label}</div>
+                              <div className="text-[11px] text-gray-500 truncate">{item.sub}</div>
+                            </div>
+                            <CheckCircle2 size={12} className="ml-auto text-green-400 shrink-0" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-3">Generated Pages</h3>
+                      <Card className="border-gray-200 shadow-sm">
+                        <CardContent className="p-0">
+                          {[
+                            { name: "Dashboard", route: "/", role: "All users" },
+                            { name: "My Appointments", route: "/appointments", role: "Patients" },
+                            { name: "My Prescriptions", route: "/prescriptions", role: "Patients" },
+                            { name: "Refill Requests", route: "/refills", role: "Patients" },
+                            { name: "Messages", route: "/messages", role: "All users" },
+                          ].map((page, i) => (
+                            <div key={i} className="flex items-center gap-3 px-4 py-2.5 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                              <CheckCircle2 size={12} className="text-green-500 shrink-0" />
+                              <span className="text-sm font-medium text-gray-900 flex-1">{page.name}</span>
+                              <span className="font-mono text-xs text-gray-400">{page.route}</span>
+                              <span className="text-[10px] text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full shrink-0">{page.role}</span>
+                            </div>
+                          ))}
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+
+                  <div className="col-span-1 space-y-4">
+                    <Card className="border-gray-200 shadow-sm">
+                      <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
+                        <CardTitle className="flex items-center text-sm gap-2 text-gray-800">
+                          <Rocket className="h-4 w-4 text-blue-500" /> Deployment & Security
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="pt-3 px-4 pb-4 space-y-3">
+                        <div className="flex items-center gap-2 p-2.5 bg-green-50 rounded-lg border border-green-200">
+                          <CheckCircle2 size={13} className="text-green-600 shrink-0" />
+                          <div>
+                            <div className="text-xs font-semibold text-green-800">Production — Live</div>
+                            <div className="text-[10px] text-green-600">Deployed 4 min ago</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 p-2 bg-green-50/60 rounded-lg border border-green-100">
+                          <Shield size={12} className="text-green-600 shrink-0" />
+                          <span className="text-xs font-medium text-green-700">HIPAA Compliant</span>
+                        </div>
+                        {[{ l: "Region", v: "US-East (HIPAA)" }, { l: "BAA", v: "Active" }, { l: "SSL", v: "Valid" }, { l: "Uptime", v: "99.98%" }].map((r) => (
+                          <div key={r.l} className="flex items-center justify-between">
+                            <span className="text-gray-500 text-xs">{r.l}</span>
+                            <span className="font-medium text-gray-800 text-xs">{r.v}</span>
+                          </div>
+                        ))}
+                        <div className="border-t pt-2.5 space-y-2">
+                          <div>
+                            <div className="text-[10px] text-gray-400 mb-0.5">Production URL</div>
+                            <Link href="/app/ai/1/live" className="text-xs font-medium text-blue-600 hover:underline block">apps.knack.com/patient-portal</Link>
+                          </div>
+                          <div>
+                            <div className="text-[10px] text-gray-400 mb-0.5">Last Deployed</div>
+                            <div className="text-xs text-gray-700">4 minutes ago via Knack AI</div>
+                          </div>
+                        </div>
+                        <button onClick={() => setActiveTab("deployments")} className="text-xs text-primary font-medium hover:underline">View Audit Log</button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-gray-200 shadow-sm">
+                      <CardContent className="pt-4 px-4 pb-4 space-y-2.5">
+                        <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide">App Stats</div>
+                        {[
+                          { label: "Records", value: "379" },
+                          { label: "Storage", value: "14 MB" },
+                          { label: "Tasks run", value: "2,450" },
+                          { label: "Uptime", value: "99.98%" },
+                        ].map((s) => (
+                          <div key={s.label} className="flex justify-between text-sm">
+                            <span className="text-gray-500">{s.label}</span>
+                            <span className="font-semibold text-gray-900">{s.value}</span>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Bottom: Integrations + Recent Activity */}
+                <div className="grid grid-cols-3 gap-5">
+                  <Card className="col-span-2 border-gray-200 shadow-sm">
+                    <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-5">
+                      <CardTitle className="flex items-center justify-between text-sm text-gray-800">
+                        <span className="flex items-center gap-2"><Plug className="h-4 w-4 text-gray-500" /> Integrations</span>
+                        <div className="flex items-center gap-3">
+                          <span className="text-[10px] font-normal text-gray-400">6 connected · 9 available</span>
+                          <button className="text-[10px] text-primary font-semibold hover:underline" onClick={() => { setActiveDataSection("integrations"); setActiveTab("data"); }}>Manage</button>
+                        </div>
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
-                      {/* Mini browser chrome */}
-                      <div className="bg-gray-100 border-b px-3 py-1.5 flex items-center gap-2">
-                        <div className="flex gap-1"><div className="w-2 h-2 rounded-full bg-red-400" /><div className="w-2 h-2 rounded-full bg-yellow-400" /><div className="w-2 h-2 rounded-full bg-green-400" /></div>
-                        <div className="flex-1 bg-white rounded text-[9px] text-gray-400 px-2 py-0.5 truncate">apps.knack.com/patient-portal</div>
-                      </div>
-                      {/* Mini app content */}
-                      <div className="bg-white flex" style={{ height: 160 }}>
-                        <div className="w-24 bg-gray-50 border-r flex flex-col py-2 shrink-0">
-                          <div className="px-2 mb-2">
-                            <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center mb-0.5"><span className="text-white text-[7px] font-bold">AH</span></div>
-                            <div className="text-[7px] font-semibold text-gray-700 leading-tight">Acme Healthcare</div>
-                            <div className="text-[6px] text-gray-400">Patient Portal</div>
-                          </div>
-                          {[{ label: "Dashboard", active: true }, { label: "Appointments" }, { label: "Prescriptions" }, { label: "Refills" }, { label: "Messages" }].map((item) => (
-                            <div key={item.label} className={`mx-1.5 px-1.5 py-0.5 rounded text-[7px] mb-0.5 font-medium ${item.active ? "bg-blue-500 text-white" : "text-gray-500"}`}>{item.label}</div>
-                          ))}
-                        </div>
-                        <div className="flex-1 p-2 overflow-hidden">
-                          <div className="text-[8px] font-bold text-gray-800 mb-1">Welcome back, Sarah</div>
-                          <div className="text-[6px] text-gray-400 mb-2">Health summary — May 27, 2026</div>
-                          <div className="bg-red-50 border border-red-200 rounded px-1.5 py-1 mb-2 flex items-center gap-1">
-                            <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-                            <span className="text-[6px] text-red-700 font-medium truncate">Refill needed: Atorvastatin 20mg</span>
-                          </div>
-                          <div className="grid grid-cols-3 gap-1 mb-2">
-                            {[{ n: "2", l: "Appts" }, { n: "4", l: "Rx" }, { n: "1", l: "Msgs" }].map((s) => (
-                              <div key={s.l} className="bg-gray-50 rounded p-1 text-center">
-                                <div className="text-[9px] font-bold text-gray-800">{s.n}</div>
-                                <div className="text-[6px] text-gray-400">{s.l}</div>
+                      <div className="grid grid-cols-3 divide-x divide-gray-100">
+                        {([
+                          { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#E31837"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">E</text></svg>, name: "Epic Systems", desc: "EHR patient records & scheduling" },
+                          { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#F22F46"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">T</text></svg>, name: "Twilio", desc: "Appointment reminders & 2FA" },
+                          { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#635BFF"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">S</text></svg>, name: "Stripe", desc: "Co-pay collection & billing portal" },
+                          { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#1A82E2"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="700" fill="white" fontFamily="Arial">SG</text></svg>, name: "SendGrid", desc: "Transactional patient emails" },
+                          { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#4A154B"/><g transform="translate(8,8)"><rect x="0" y="8" width="4" height="9" rx="2" fill="#E01E5A"/><rect x="6" y="0" width="4" height="15" rx="2" fill="#36C5F0"/><rect x="12" y="5" width="4" height="12" rx="2" fill="#2EB67D"/><rect x="0" y="0" width="4" height="6" rx="2" fill="#ECB22E"/></g></svg>, name: "Slack", desc: "Staff alerts & care team pings" },
+                          { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#24292e"/><path d="M18 6a12 12 0 00-3.793 23.4c.6.11.82-.26.82-.577v-2.234c-3.338.727-4.042-1.415-4.042-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.204.085 1.838 1.236 1.838 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.469-2.381 1.236-3.22-.124-.304-.535-1.527.117-3.18 0 0 1.008-.322 3.3 1.23A11.51 11.51 0 0118 12.34c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.876.118 3.18.77.839 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .32.218.694.825.576A12.002 12.002 0 0018 6z" fill="white"/></svg>, name: "GitHub", desc: "CI/CD & deployment triggers" },
+                        ] as { logo: React.ReactNode; name: string; desc: string }[]).map((intg) => (
+                          <div key={intg.name} className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50/60 transition-colors">
+                            {intg.logo}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2">
+                                <span className="text-xs font-semibold text-gray-900">{intg.name}</span>
+                                <span className="inline-flex items-center gap-1 text-[9px] font-medium text-green-700 bg-green-50 border border-green-200 rounded-full px-1.5 py-0.5"><span className="w-1 h-1 rounded-full bg-green-500 inline-block" />Connected</span>
                               </div>
-                            ))}
-                          </div>
-                          <div className="bg-blue-500 rounded p-1.5">
-                            <div className="text-[6px] font-semibold text-blue-100 uppercase tracking-wide mb-0.5">Next Appointment</div>
-                            <div className="text-[7px] font-bold text-white">Dr. Elena Reyes</div>
-                            <div className="text-[6px] text-blue-200">Internal Medicine · Jun 3</div>
-                          </div>
-                        </div>
-                      </div>
-                      {/* Pages list below screenshot */}
-                      <div className="border-t px-4 py-3">
-                        <div className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Pages — 5 generated</div>
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                          {[
-                            { name: "Dashboard", role: "All users" },
-                            { name: "My Appointments", role: "Patients" },
-                            { name: "My Prescriptions", role: "Patients" },
-                            { name: "Refill Requests", role: "Patients" },
-                            { name: "Messages", role: "All users" },
-                          ].map((p) => (
-                            <div key={p.name} className="flex items-center justify-between">
-                              <span className="flex items-center gap-1.5 text-xs text-gray-700"><CheckCircle2 size={10} className="text-green-500 shrink-0" />{p.name}</span>
-                              <span className="text-[10px] text-gray-400 ml-1 shrink-0">{p.role}</span>
+                              <div className="text-[10px] text-gray-400 truncate mt-0.5">{intg.desc}</div>
                             </div>
-                          ))}
-                        </div>
+                          </div>
+                        ))}
                       </div>
                     </CardContent>
                   </Card>
 
-                  {/* Deployments */}
-                  <Card className="border-gray-200 shadow-sm">
+                  <Card className="col-span-1 border-gray-200 shadow-sm">
                     <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
-                      <CardTitle className="flex items-center text-sm gap-2 text-gray-800"><Rocket className="h-4 w-4 text-gray-500" /> Deployments</CardTitle>
+                      <CardTitle className="text-sm text-gray-800 flex items-center gap-2">
+                        <Activity className="h-4 w-4 text-gray-500" /> Recent Activity
+                      </CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-3 px-4 pb-4 space-y-3">
-                      <div className="flex items-center gap-2 p-2.5 bg-green-50 rounded-lg border border-green-200">
-                        <CheckCircle2 size={14} className="text-green-600 shrink-0" />
-                        <div><div className="text-xs font-semibold text-green-800">Production — Live</div><div className="text-[10px] text-green-600">Deployed 2h ago</div></div>
-                      </div>
-                      {[{ l: "Region", v: "US-East (HIPAA)" }, { l: "BAA", v: "Active" }, { l: "SSL", v: "Valid" }, { l: "Uptime", v: "99.98%" }].map((r) => (
-                        <div key={r.l} className="flex items-center justify-between">
-                          <span className="text-gray-500 text-xs">{r.l}</span><span className="font-medium text-gray-800 text-xs">{r.v}</span>
+                    <CardContent className="p-0">
+                      {[
+                        { icon: Sparkles, ib: "bg-violet-100", ic: "text-violet-600", title: "Appointment card updated via Knack AI", time: "Just now" },
+                        { icon: Zap, ib: "bg-yellow-100", ic: "text-yellow-600", title: "Refill approval workflow added", time: "1 min ago" },
+                        { icon: Database, ib: "bg-blue-100", ic: "text-blue-600", title: "Refill Requests schema updated", time: "1 min ago" },
+                        { icon: CheckCircle2, ib: "bg-green-100", ic: "text-green-600", title: "App built and deployed by Knack AI", time: "4 min ago" },
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-start gap-3 px-4 py-3 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                          <div className={`${item.ib} p-1.5 rounded-full shrink-0 mt-0.5`}><item.icon className={`h-3 w-3 ${item.ic}`} /></div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium text-gray-900 leading-snug">{item.title}</p>
+                            <p className="text-[10px] text-gray-400 mt-0.5">{item.time}</p>
+                          </div>
                         </div>
                       ))}
-                      <Link href="/app/ai/1/live">
-                        <Button variant="outline" size="sm" className="w-full gap-1.5 mt-1 text-xs">
-                          <MonitorPlay size={12} /> View Live App
-                        </Button>
-                      </Link>
                     </CardContent>
                   </Card>
                 </div>
 
-                {/* Second row — Integrations full width */}
-                <Card className="border-gray-200 shadow-sm">
-                  <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-5">
-                    <CardTitle className="flex items-center justify-between text-sm text-gray-800">
-                      <span className="flex items-center gap-2"><Plug className="h-4 w-4 text-gray-500" /> Integrations</span>
-                      <div className="flex items-center gap-3">
-                        <span className="text-[10px] font-normal text-gray-400">6 connected · 9 available</span>
-                        <button className="text-[10px] text-primary font-semibold hover:underline" onClick={() => { setActiveDataSection("integrations"); setActiveTab("data"); }}>Manage</button>
-                      </div>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-0">
-                    <div className="grid grid-cols-3 divide-x divide-gray-100">
-                      {([
-                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#E31837"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">E</text></svg>, name: "Epic Systems", desc: "EHR patient records & scheduling" },
-                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#F22F46"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">T</text></svg>, name: "Twilio", desc: "Appointment reminders & 2FA" },
-                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#635BFF"/><text x="18" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="white" fontFamily="Arial">S</text></svg>, name: "Stripe", desc: "Co-pay collection & billing portal" },
-                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#1A82E2"/><text x="18" y="25" textAnchor="middle" fontSize="11" fontWeight="700" fill="white" fontFamily="Arial">SG</text></svg>, name: "SendGrid", desc: "Transactional patient emails" },
-                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#4A154B"/><g transform="translate(8,8)"><rect x="0" y="8" width="4" height="9" rx="2" fill="#E01E5A"/><rect x="6" y="0" width="4" height="15" rx="2" fill="#36C5F0"/><rect x="12" y="5" width="4" height="12" rx="2" fill="#2EB67D"/><rect x="0" y="0" width="4" height="6" rx="2" fill="#ECB22E"/></g></svg>, name: "Slack", desc: "Staff alerts & care team pings" },
-                        { logo: <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0"><rect width="36" height="36" rx="6" fill="#24292e"/><path d="M18 6a12 12 0 00-3.793 23.4c.6.11.82-.26.82-.577v-2.234c-3.338.727-4.042-1.415-4.042-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.204.085 1.838 1.236 1.838 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.469-2.381 1.236-3.22-.124-.304-.535-1.527.117-3.18 0 0 1.008-.322 3.3 1.23A11.51 11.51 0 0118 12.34c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.876.118 3.18.77.839 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .32.218.694.825.576A12.002 12.002 0 0018 6z" fill="white"/></svg>, name: "GitHub", desc: "CI/CD & deployment triggers" },
-                      ] as { logo: React.ReactNode; name: string; desc: string }[]).map((intg) => (
-                        <div key={intg.name} className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50/60 transition-colors">
-                          {intg.logo}
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2">
-                              <span className="text-xs font-semibold text-gray-900">{intg.name}</span>
-                              <span className="inline-flex items-center gap-1 text-[9px] font-medium text-green-700 bg-green-50 border border-green-200 rounded-full px-1.5 py-0.5"><span className="w-1 h-1 rounded-full bg-green-500 inline-block" />Connected</span>
-                            </div>
-                            <div className="text-[10px] text-gray-400 truncate mt-0.5">{intg.desc}</div>
-                          </div>
-                          <button className="w-6 h-6 flex items-center justify-center rounded text-gray-300 hover:text-gray-500 hover:bg-gray-100 shrink-0" title={`Configure ${intg.name}`}>
-                            <Settings size={12} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Recent Activity */}
-                <Card className="border-gray-200 shadow-sm">
-                  <CardHeader className="border-b pb-3 pt-4 px-4">
-                    <CardTitle className="text-sm text-gray-800 flex items-center gap-2"><Activity className="h-4 w-4 text-gray-500" /> Recent Activity</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-0">
-                    {[
-                      { icon: Sparkles, ib: "bg-violet-100", ic: "text-violet-600", title: "Appointment card updated via Knack AI", detail: 'UI change: blue card background + "Get Directions" button added', time: "Just now" },
-                      { icon: Zap, ib: "bg-yellow-100", ic: "text-yellow-600", title: "Refill approval workflow added", detail: "Two-step physician approval chain configured", time: "1 min ago" },
-                      { icon: Database, ib: "bg-blue-100", ic: "text-blue-600", title: "Schema updated — Refill Requests table", detail: "Added Approval Status, Reviewed By, Review Notes fields", time: "1 min ago" },
-                      { icon: CheckCircle2, ib: "bg-green-100", ic: "text-green-600", title: "App built and deployed by Knack AI", detail: "5 tables · 3 roles · 5 workflows · 5 pages generated", time: "4 min ago" },
-                    ].map((item, i) => (
-                      <div key={i} className="flex items-start gap-3 px-5 py-3 border-b last:border-0 hover:bg-gray-50 transition-colors">
-                        <div className={`${item.ib} p-2 rounded-full shrink-0`}><item.icon className={`h-3.5 w-3.5 ${item.ic}`} /></div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-gray-900">{item.title}</p>
-                          <p className="text-xs text-gray-500 mt-0.5 truncate">{item.detail}</p>
-                          <p className="text-xs text-gray-400 mt-1">{item.time}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
               </div>
             )}
 

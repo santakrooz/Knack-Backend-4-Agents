@@ -8,7 +8,7 @@ import {
   Key, MonitorPlay, Settings, BarChart3, Globe, Bell, Search,
   RefreshCw, ExternalLink, ChevronRight, Layers, FileCode2,
   Lock, Activity, Rocket, History, GitBranch, ShieldCheck, AlertTriangle,
-  Plus, Copy, Table, GitCommit, Clock,
+  Plus, Copy, Table, GitCommit, Clock, Plug,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -91,57 +91,59 @@ export default function LovableAppBuilder() {
 
         {/* ── Overview ── */}
         {activeTab === "Overview" && (
-          <div className="space-y-6">
-            {/* Hero status */}
-            <div className="bg-gradient-to-r from-pink-50 to-violet-50 border border-pink-200 rounded-2xl p-6 flex items-center gap-6">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-violet-600 flex items-center justify-center shrink-0 shadow-lg">
-                <Wand2 size={26} className="text-white" />
+          <div className="space-y-5">
+            {/* Frontend Panel */}
+            <div className="bg-gradient-to-r from-pink-50 to-violet-50 border border-pink-200 rounded-2xl p-5 flex items-center gap-5">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-pink-500 to-violet-600 flex items-center justify-center shrink-0">
+                <Wand2 size={20} className="text-white" />
               </div>
               <div className="flex-1 min-w-0">
-                <h2 className="text-lg font-bold text-gray-900 mb-1">Lovable is building your frontend</h2>
-                <p className="text-sm text-gray-600 max-w-xl">
-                  Your Knack backend is live. Lovable has your schema, API keys, and a full project scaffold committed to GitHub. Open Lovable to start building and iterating in your browser — no terminal required.
-                </p>
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="font-bold text-gray-900 text-base">Lovable Frontend</div>
+                  <span className="bg-pink-100 text-pink-700 border border-pink-200 text-[10px] font-medium px-1.5 py-0.5 rounded-full">React · TypeScript · Tailwind</span>
+                </div>
+                <div className="text-sm text-gray-600">Your Knack backend is live. Lovable has your schema, API keys, and a full scaffold committed to GitHub. Open Lovable to build in your browser — no terminal required.</div>
               </div>
-              <Button
-                className="shrink-0 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0 gap-2"
-                onClick={() => handleOpenLovable(LOVABLE_PROMPT)}
-              >
-                <Wand2 size={14} /> Open in Lovable
-              </Button>
+              <div className="shrink-0 flex items-center gap-2">
+                <div className="flex items-center gap-1.5 text-xs text-green-700 bg-green-50 border border-green-200 px-2.5 py-1.5 rounded-lg font-medium">
+                  <CheckCircle2 size={12} /> Deployed
+                </div>
+                <Button className="gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0" onClick={() => handleOpenLovable(LOVABLE_PROMPT)}>
+                  <Wand2 size={13} /> Open in Lovable
+                </Button>
+              </div>
             </div>
 
-            {/* Two-column layout */}
-            <div className="grid grid-cols-3 gap-6">
-              {/* Backend summary */}
+            {/* Main grid */}
+            <div className="grid grid-cols-3 gap-5">
+              {/* Left: Backend + GitHub */}
               <div className="col-span-2 space-y-4">
-                <h3 className="font-semibold text-gray-900 text-sm">Backend — Knack (Live)</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { icon: Database, label: "5 Tables", sub: "Patients · Appointments · Staff · Prescriptions · Refills", color: "text-blue-600 bg-blue-50" },
-                    { icon: Zap, label: "5 Workflows", sub: "Reminder · Approval · Welcome · Notify · Sync", color: "text-yellow-600 bg-yellow-50" },
-                    { icon: Users, label: "3 Roles", sub: "Patients · Staff · Admin", color: "text-purple-600 bg-purple-50" },
-                    { icon: Shield, label: "HIPAA Active", sub: "US-East · AES-256 · BAA included", color: "text-green-600 bg-green-50" },
-                  ].map((item) => (
-                    <div key={item.label} className="flex items-center gap-3 border border-gray-200 rounded-xl p-4 bg-white">
-                      <div className={`p-2 rounded-lg ${item.color} shrink-0`}>
-                        <item.icon size={15} />
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-900 mb-3">Backend — Knack (Live)</h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { icon: Database, label: "5 Tables", sub: "Patients · Appointments · Staff · Prescriptions · Refills", color: "text-blue-600 bg-blue-50" },
+                      { icon: Zap, label: "5 Workflows", sub: "Reminder · Approval · Welcome · Notify · Sync", color: "text-yellow-600 bg-yellow-50" },
+                      { icon: Users, label: "3 Roles", sub: "Patients · Staff · Admin", color: "text-purple-600 bg-purple-50" },
+                      { icon: Shield, label: "HIPAA Active", sub: "US-East · AES-256 · BAA included", color: "text-green-600 bg-green-50" },
+                    ].map((item) => (
+                      <div key={item.label} className="flex items-center gap-3 border border-gray-200 rounded-xl p-3.5 bg-white">
+                        <div className={`p-2 rounded-lg ${item.color} shrink-0`}><item.icon size={14} /></div>
+                        <div className="min-w-0">
+                          <div className="font-semibold text-sm text-gray-900">{item.label}</div>
+                          <div className="text-[11px] text-gray-500 truncate">{item.sub}</div>
+                        </div>
+                        <CheckCircle2 size={12} className="ml-auto text-green-400 shrink-0" />
                       </div>
-                      <div className="min-w-0">
-                        <div className="font-semibold text-sm text-gray-900">{item.label}</div>
-                        <div className="text-[11px] text-gray-500 truncate">{item.sub}</div>
-                      </div>
-                      <CheckCircle2 size={13} className="ml-auto text-green-400 shrink-0" />
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
 
-                {/* GitHub commit */}
                 <div>
-                  <h3 className="font-semibold text-gray-900 text-sm mb-3">GitHub — What Knack Committed</h3>
+                  <h3 className="text-sm font-semibold text-gray-900 mb-3">GitHub — What Knack Committed</h3>
                   <div className="border border-gray-200 rounded-xl overflow-hidden bg-white">
                     <div className="flex items-center gap-2.5 px-4 py-2.5 bg-gray-50 border-b border-gray-200">
-                      <Github size={13} className="text-gray-500 shrink-0" />
+                      <Github size={12} className="text-gray-500 shrink-0" />
                       <span className="font-mono text-xs text-gray-500">a3f8c12</span>
                       <span className="text-xs text-gray-700 font-medium flex-1">feat: Initial Patient Intake Portal setup — Knack AI Builder</span>
                       <span className="text-[10px] text-gray-400">just now</span>
@@ -154,8 +156,8 @@ export default function LovableAppBuilder() {
                         { name: ".lovable/", desc: "Lovable project config (auto-detected on import)" },
                       ].map((f) => (
                         <div key={f.name} className="flex items-center gap-3 px-4 py-2">
-                          <FileCode2 size={12} className="text-gray-400 shrink-0" />
-                          <span className="font-mono text-xs text-gray-700 w-40 shrink-0">{f.name}</span>
+                          <FileCode2 size={11} className="text-gray-400 shrink-0" />
+                          <span className="font-mono text-xs text-gray-700 w-36 shrink-0">{f.name}</span>
                           <span className="text-[11px] text-gray-400">{f.desc}</span>
                         </div>
                       ))}
@@ -165,43 +167,124 @@ export default function LovableAppBuilder() {
               </div>
 
               {/* Right sidebar */}
-              <div className="space-y-4">
-                <h3 className="font-semibold text-gray-900 text-sm">Quick Actions</h3>
-                <div className="space-y-2">
-                  <Button
-                    className="w-full gap-2 bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-700 hover:to-violet-700 text-white border-0"
-                    onClick={() => handleOpenLovable(LOVABLE_PROMPT)}
-                  >
-                    <Wand2 size={14} /> Open in Lovable
-                  </Button>
-                  <Link href="/app/lovable/1/live" className="block w-full">
-                    <Button variant="outline" className="w-full gap-2">
-                      <MonitorPlay size={14} /> View Live App
-                    </Button>
-                  </Link>
-                  <Button variant="outline" className="w-full gap-2">
-                    <Github size={14} /> Open on GitHub
-                  </Button>
-                  <Button variant="outline" className="w-full gap-2">
-                    <ExternalLink size={14} /> Knack Admin
-                  </Button>
-                </div>
+              <div className="col-span-1 space-y-4">
+                <Card className="border-gray-200 shadow-sm">
+                  <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
+                    <CardTitle className="flex items-center text-sm gap-2 text-gray-800">
+                      <Rocket className="h-4 w-4 text-blue-500" /> Deployment & Security
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-3 px-4 pb-4 space-y-3">
+                    <div className="flex items-center gap-2 p-2.5 bg-green-50 rounded-lg border border-green-200">
+                      <CheckCircle2 size={13} className="text-green-600 shrink-0" />
+                      <div>
+                        <div className="text-xs font-semibold text-green-800">Production — Live</div>
+                        <div className="text-[10px] text-green-600">Deployed 1h ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 p-2 bg-green-50/60 rounded-lg border border-green-100">
+                      <ShieldCheck size={12} className="text-green-600 shrink-0" />
+                      <span className="text-xs font-medium text-green-700">HIPAA Compliant</span>
+                    </div>
+                    {[{ l: "Region", v: "US-East (HIPAA)" }, { l: "BAA", v: "Active" }, { l: "SSL", v: "Valid" }, { l: "Uptime", v: "99.9%" }].map((r) => (
+                      <div key={r.l} className="flex items-center justify-between">
+                        <span className="text-gray-500 text-xs">{r.l}</span>
+                        <span className="font-medium text-gray-800 text-xs">{r.v}</span>
+                      </div>
+                    ))}
+                    <div className="border-t pt-2.5 space-y-2">
+                      <div>
+                        <div className="text-[10px] text-gray-400 mb-0.5">Production URL</div>
+                        <Link href="/app/lovable/9/live" className="text-xs font-medium text-blue-600 hover:underline block">apps.knack.com/patient-intake-portal</Link>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-gray-400 mb-0.5">Last Deployed</div>
+                        <div className="text-xs text-gray-700">1 hour ago via Lovable</div>
+                      </div>
+                    </div>
+                    <button onClick={() => setActiveTab("Deployments")} className="text-xs text-pink-600 font-medium hover:underline">View Audit Log</button>
+                  </CardContent>
+                </Card>
 
-                <div className="border border-gray-200 rounded-xl p-4 bg-white space-y-3 mt-2">
-                  <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide">App Stats</div>
+                <Card className="border-gray-200 shadow-sm">
+                  <CardContent className="pt-4 px-4 pb-4 space-y-2.5">
+                    <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide">App Stats</div>
+                    {[
+                      { label: "Records", value: "512" },
+                      { label: "Storage", value: "18 MB" },
+                      { label: "Tasks run", value: "3,200" },
+                      { label: "Uptime", value: "99.9%" },
+                    ].map((s) => (
+                      <div key={s.label} className="flex justify-between text-sm">
+                        <span className="text-gray-500">{s.label}</span>
+                        <span className="font-semibold text-gray-900">{s.value}</span>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Bottom: Integrations + Recent Activity */}
+            <div className="grid grid-cols-3 gap-5">
+              <Card className="col-span-2 border-gray-200 shadow-sm">
+                <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-5">
+                  <CardTitle className="flex items-center justify-between text-sm text-gray-800">
+                    <span className="flex items-center gap-2"><Plug className="h-4 w-4 text-gray-500" /> Integrations</span>
+                    <div className="flex items-center gap-3">
+                      <span className="text-[10px] font-normal text-gray-400">3 connected · 4 available</span>
+                      <button className="text-[10px] text-pink-600 font-semibold hover:underline" onClick={() => { setActiveDataSection("integrations"); setActiveTab("Data & Workflows"); }}>Manage</button>
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <div className="grid grid-cols-2">
+                    {[
+                      { bg: "#E31837", text: "E", name: "Epic Systems", desc: "EHR patient records & scheduling", connected: true },
+                      { bg: "#F22F46", text: "T", name: "Twilio", desc: "Appointment reminders & 2FA", connected: true },
+                      { bg: "#635BFF", text: "S", name: "Stripe", desc: "Co-pay collection & billing", connected: true },
+                      { bg: "#4C00FF", text: "DS", name: "DocuSign", desc: "Consent forms & HIPAA auth", connected: false },
+                    ].map((intg) => (
+                      <div key={intg.name} className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 odd:border-r hover:bg-gray-50/60 transition-colors">
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: intg.bg }}>
+                          <span className="text-white text-[10px] font-black">{intg.text}</span>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-semibold text-gray-900">{intg.name}</span>
+                            {intg.connected && <span className="inline-flex items-center gap-1 text-[9px] font-medium text-green-700 bg-green-50 border border-green-200 rounded-full px-1.5 py-0.5"><span className="w-1 h-1 rounded-full bg-green-500 inline-block" />Connected</span>}
+                          </div>
+                          <div className="text-[10px] text-gray-400 mt-0.5">{intg.desc}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="col-span-1 border-gray-200 shadow-sm">
+                <CardHeader className="bg-gray-50/50 border-b pb-3 pt-4 px-4">
+                  <CardTitle className="text-sm text-gray-800 flex items-center gap-2">
+                    <Activity className="h-4 w-4 text-gray-500" /> Recent Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
                   {[
-                    { label: "Records", value: "512" },
-                    { label: "Storage", value: "18 MB" },
-                    { label: "Tasks run", value: "3,200" },
-                    { label: "Uptime", value: "99.9%" },
-                  ].map((s) => (
-                    <div key={s.label} className="flex justify-between text-sm">
-                      <span className="text-gray-500">{s.label}</span>
-                      <span className="font-semibold text-gray-900">{s.value}</span>
+                    { icon: Wand2, ib: "bg-pink-100", ic: "text-pink-600", title: "Appointments flow built via Lovable", time: "1h ago" },
+                    { icon: Zap, ib: "bg-yellow-100", ic: "text-yellow-600", title: "Refill workflow connected", time: "3h ago" },
+                    { icon: Database, ib: "bg-blue-100", ic: "text-blue-600", title: "Prescriptions schema updated", time: "5h ago" },
+                    { icon: CheckCircle2, ib: "bg-green-100", ic: "text-green-600", title: "App deployed to production", time: "1d ago" },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-3 px-4 py-3 border-b last:border-0 hover:bg-gray-50 transition-colors">
+                      <div className={`${item.ib} p-1.5 rounded-full shrink-0 mt-0.5`}><item.icon className={`h-3 w-3 ${item.ic}`} /></div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-gray-900 leading-snug">{item.title}</p>
+                        <p className="text-[10px] text-gray-400 mt-0.5">{item.time}</p>
+                      </div>
                     </div>
                   ))}
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         )}
