@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import {
   Github, CheckCircle2, Circle, Loader2, X, ArrowRight,
   Database, Zap, Shield, Key, Users, Terminal, Asterisk,
+  FileText, FileJson, FolderOpen, GitCommit, Copy, MonitorPlay,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -231,60 +232,84 @@ export default function SetupWizard({ open, onClose, onOpenClaude }: Props) {
           {phase === "ready" && (
             <div className="space-y-5">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shrink-0">
-                  <Terminal size={18} className="text-white" />
+                <div className="w-10 h-10 rounded-xl bg-gray-900 flex items-center justify-center shrink-0">
+                  <Github size={20} className="text-white" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-gray-900 text-base">Open in Claude Code to build the frontend</h2>
-                  <p className="text-sm text-gray-500">Claude will connect to your Knack backend via MCP and scaffold the full React app.</p>
+                  <h2 className="font-bold text-gray-900 text-base">Knack pushed your project to GitHub</h2>
+                  <p className="text-sm text-gray-500">8 files committed to <span className="font-mono text-gray-700">mikeswi/patient-portal</span></p>
                 </div>
               </div>
 
-              {/* What's ready */}
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { icon: Database, label: "5 tables", sub: "Knack backend", color: "bg-blue-50 text-blue-600" },
-                  { icon: Zap, label: "5 workflows", sub: "Automated", color: "bg-yellow-50 text-yellow-600" },
-                  { icon: Users, label: "3 roles", sub: "Patients · Staff · Admin", color: "bg-purple-50 text-purple-600" },
-                  { icon: Key, label: "API keys", sub: "MCP configured", color: "bg-green-50 text-green-600" },
-                ].map((item) => (
-                  <div key={item.label} className="flex items-center gap-2.5 border border-gray-200 rounded-xl p-3">
-                    <div className={`p-1.5 rounded-lg ${item.color}`}>
-                      <item.icon size={13} />
+              {/* Commit card */}
+              <div className="border border-gray-200 rounded-xl overflow-hidden">
+                <div className="flex items-center gap-2.5 px-4 py-2.5 bg-gray-50 border-b border-gray-200">
+                  <GitCommit size={13} className="text-gray-400 shrink-0" />
+                  <span className="font-mono text-xs text-gray-500">a3f8c12</span>
+                  <span className="text-xs text-gray-700 font-medium flex-1">feat: Initial Patient Portal setup — Knack AI Builder</span>
+                  <span className="text-[10px] text-gray-400 shrink-0">just now</span>
+                </div>
+                <div className="divide-y divide-gray-100">
+                  {[
+                    { icon: FileText, name: "CLAUDE.md", desc: "Project context, schema & API docs for Claude", color: "text-blue-500" },
+                    { icon: FileJson, name: ".claude/mcp.json", desc: "Knack MCP pre-configured with your API keys", color: "text-yellow-500" },
+                    { icon: FolderOpen, name: ".claude/commands/", desc: "3 slash commands: build-page, add-field, sync-schema", color: "text-purple-500" },
+                    { icon: FolderOpen, name: "src/", desc: "Project scaffold — routing, API client, 4 page stubs", color: "text-green-500" },
+                  ].map((f) => (
+                    <div key={f.name} className="flex items-center gap-3 px-4 py-2">
+                      <f.icon size={12} className={`${f.color} shrink-0`} />
+                      <span className="font-mono text-xs text-gray-800 w-44 shrink-0">{f.name}</span>
+                      <span className="text-[11px] text-gray-400 truncate">{f.desc}</span>
                     </div>
-                    <div>
-                      <div className="text-sm font-semibold text-gray-900">{item.label}</div>
-                      <div className="text-[10px] text-gray-400">{item.sub}</div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bootstrap steps */}
+              <div>
+                <div className="text-xs font-semibold text-gray-700 mb-2.5">Two steps to start building:</div>
+                <div className="space-y-2">
+                  {[
+                    { step: "1", cmd: "git clone git@github.com:mikeswi/patient-portal.git && cd patient-portal", label: "Clone your repo" },
+                    { step: "2", cmd: "claude", label: "Start Claude Code in the project folder" },
+                  ].map((item) => (
+                    <div key={item.step} className="flex items-center gap-3">
+                      <div className="w-5 h-5 rounded-full bg-gray-900 text-white text-[10px] font-bold flex items-center justify-center shrink-0">{item.step}</div>
+                      <div className="flex-1 bg-gray-900 rounded-lg px-3 py-2 font-mono text-xs flex items-center gap-2 min-w-0">
+                        <span className="text-gray-500 shrink-0">$</span>
+                        <span className="text-emerald-400 truncate">{item.cmd}</span>
+                        <button
+                          className="ml-auto text-gray-600 hover:text-gray-300 transition-colors shrink-0"
+                          onClick={() => navigator.clipboard?.writeText(item.cmd)}
+                          title="Copy"
+                        >
+                          <Copy size={10} />
+                        </button>
+                      </div>
                     </div>
-                    <CheckCircle2 size={13} className="ml-auto text-green-400 shrink-0" />
-                  </div>
-                ))}
-              </div>
-
-              {/* MCP command */}
-              <div>
-                <div className="text-xs font-medium text-gray-500 mb-1.5">Claude will run this to connect your backend:</div>
-                <div className="bg-gray-900 rounded-lg px-3 py-2.5 font-mono text-xs flex items-center gap-2">
-                  <span className="text-gray-500">$</span>
-                  <span className="text-green-400">claude mcp add knack-mcp</span>
-                  <span className="ml-auto text-[9px] text-gray-600 font-sans">knack-mcp</span>
+                  ))}
                 </div>
+                <p className="text-[11px] text-gray-400 mt-2.5 leading-relaxed">
+                  Claude will read <span className="font-mono text-gray-500">CLAUDE.md</span> and connect to your Knack backend automatically via <span className="font-mono text-gray-500">.claude/mcp.json</span> — no additional setup needed.
+                </p>
               </div>
 
-              {/* Prompt preview */}
-              <div>
-                <div className="text-xs font-medium text-gray-500 mb-1.5">Prompt that will be sent to Claude:</div>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 text-xs text-gray-600 leading-relaxed italic">
-                  "{CLAUDE_PROMPT.slice(0, 160)}…"
-                </div>
+              {/* CTAs */}
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="flex-1 gap-2 border-gray-200 text-gray-700 hover:bg-gray-50"
+                  onClick={onClose}
+                >
+                  <Github size={14} /> View on GitHub
+                </Button>
+                <Button
+                  className="flex-1 bg-gray-900 hover:bg-gray-800 text-white gap-2"
+                  onClick={() => onOpenClaude(CLAUDE_PROMPT)}
+                >
+                  <MonitorPlay size={14} /> Preview Claude session
+                </Button>
               </div>
-
-              <Button
-                className="w-full bg-[#ff6b35] hover:bg-[#e55a25] text-white gap-2 h-11 text-sm font-semibold"
-                onClick={() => onOpenClaude(CLAUDE_PROMPT)}
-              >
-                <Terminal size={15} /> Open in Claude Code
-              </Button>
             </div>
           )}
         </div>

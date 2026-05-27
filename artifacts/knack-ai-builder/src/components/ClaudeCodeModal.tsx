@@ -291,10 +291,10 @@ export default function ClaudeCodeModal({ open, onClose, initialPrompt }: Props)
   if (!open) return null;
 
   const CONNECT_STEPS = [
-    { label: "claude mcp add knack-mcp", done: connectStep > 0, cmd: true },
-    { label: "Connecting to Knack MCP server…", done: connectStep > 1 },
-    { label: "Reading Patient Portal schema…", done: connectStep > 2 },
-    { label: "MCP connected — 5 tables, 5 workflows, 3 roles", done: connectStep > 3, success: true },
+    { label: "cd patient-portal && claude", done: connectStep > 0, cmd: true },
+    { label: "Reading CLAUDE.md…", done: connectStep > 1 },
+    { label: "Loading MCP config from .claude/mcp.json…", done: connectStep > 2 },
+    { label: "Knack MCP connected — 5 tables, 5 workflows, 3 roles", done: connectStep > 3, success: true },
   ];
 
   return (
