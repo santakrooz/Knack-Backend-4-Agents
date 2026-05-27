@@ -627,7 +627,7 @@ export default function KnackAIBuilder() {
   const isFrontendTab = activeTab === "frontend";
 
   return (
-    <AppLayout sidebarContent={<KnackAISidebar activeTab={activeTab} setActiveTab={setActiveTab} activeDataSection={activeDataSection} setActiveDataSection={setActiveDataSection} activeOverviewSection={activeOverviewSection} setActiveOverviewSection={setActiveOverviewSection} activeTable={activeTable} setActiveTable={setActiveTable} />}>
+    <AppLayout initialCollapsed sidebarContent={<KnackAISidebar activeTab={activeTab} setActiveTab={setActiveTab} activeDataSection={activeDataSection} setActiveDataSection={setActiveDataSection} activeOverviewSection={activeOverviewSection} setActiveOverviewSection={setActiveOverviewSection} activeTable={activeTable} setActiveTable={setActiveTable} />}>
       <div className={`flex flex-col h-full bg-gray-50 ${isFrontendTab ? "overflow-hidden" : ""}`}>
 
         {/* App Header */}

@@ -24,11 +24,12 @@ export function useSidebar() {
 interface AppLayoutProps {
   children: React.ReactNode;
   sidebarContent?: React.ReactNode;
+  initialCollapsed?: boolean;
 }
 
-export function AppLayout({ children, sidebarContent }: AppLayoutProps) {
+export function AppLayout({ children, sidebarContent, initialCollapsed = false }: AppLayoutProps) {
   const [location] = useLocation();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
 
   const defaultSidebarLinks = [
     { name: "Apps", icon: Grid, href: "/" },
